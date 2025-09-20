@@ -7,6 +7,9 @@
 </head>
 <body>
     <a href="public/signIn.php">Sign In</a>
+    <a href="public/forgotPass/forgotPass.php">Forgot Password</a>
+
+
     <a href="public/signUp.php">Sign Up</a>
 </body>
 </html>
