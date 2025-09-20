@@ -1,20 +1,126 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Reset Password</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSU Cart | Reset Password</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../assets/css/signstyles.css">
+
+    <style>
+        main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 120px); 
+        }
+
+        .main-container {
+        background: #fff;
+        padding: 40px;
+        border-radius: 10px;
+        width: 400px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+    </style>
+
 </head>
-<body class="d-flex justify-content-center align-items-center vh-100">
-  <div class="card p-4 shadow" style="width: 350px;">
-    <h4 class="mb-3">Reset Password</h4>
-    <form action="actions/do_reset.php" method="POST">
-      <div class="mb-3">
-        <input type="password" name="password" class="form-control" placeholder="New Password" required>
-      </div>
-      <button class="btn btn-primary w-100">Save Password</button>
-    </form>
-  </div>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg py-1">
+        <div class="container">
+            <a class="navbar-brand nav-link text-white" href="../index.php"><i class="bi bi-cart3"></i> BSU Cart</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"> About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="main-container d-flex flex-column justify-content-center align-items-center">
+            <h2 class="mb-4 text-center">New Password</h2>
+
+            <form action="login.php" method="POST" class="w-100">
+
+        <!-- new password -->
+        <div class="input-group mb-3">
+          <input type="password" class="form-control" placeholder="Enter New Password" name="newpassword" id="newPassword" required>
+          <span class="input-group-text" id="toggleNewPassword" style="cursor: pointer;">
+            <i class="bi bi-eye" id="toggleNewIcon"></i>
+          </span>
+        </div>
+
+        <!-- confirm password with eye icon -->
+        <div class="input-group mb-5">
+          <input type="password" class="form-control" placeholder="Confirm Password" name="confirmpassword" id="confirmPassword" required>
+          <span class="input-group-text" id="toggleConfirmPassword" style="cursor: pointer;">
+            <i class="bi bi-eye" id="toggleConfirmIcon"></i>
+          </span>
+        </div>
+
+
+          <!-- confirm button -->
+          <button type="submit" class="btn btn-danger w-100 mb-3">CONFIRM</button>
+        </form>
+
+
+        </div>
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
+        <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
+    </footer>
+
+
+    <!-- Bootstrap CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+  // New Password toggle
+  const toggleNewPassword = document.querySelector("#toggleNewPassword");
+  const newPasswordInput = document.querySelector("#newPassword");
+  const toggleNewIcon = document.querySelector("#toggleNewIcon");
+
+  toggleNewPassword.addEventListener("click", () => {
+    const type = newPasswordInput.getAttribute("type") === "password" ? "text" : "password";
+    newPasswordInput.setAttribute("type", type);
+
+    toggleNewIcon.classList.toggle("bi-eye");
+    toggleNewIcon.classList.toggle("bi-eye-slash");
+  });
+
+  // Confirm Password toggle
+  const toggleConfirmPassword = document.querySelector("#toggleConfirmPassword");
+  const confirmPasswordInput = document.querySelector("#confirmPassword");
+  const toggleConfirmIcon = document.querySelector("#toggleConfirmIcon");
+
+  toggleConfirmPassword.addEventListener("click", () => {
+    const type = confirmPasswordInput.getAttribute("type") === "password" ? "text" : "password";
+    confirmPasswordInput.setAttribute("type", type);
+
+    toggleConfirmIcon.classList.toggle("bi-eye");
+    toggleConfirmIcon.classList.toggle("bi-eye-slash");
+  });
+</script>
+
+
+
 </body>
 </html>
