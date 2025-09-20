@@ -78,33 +78,29 @@
     <main>
         <div class="main-container d-flex flex-column justify-content-center align-items-center">
             <h3 class="mb-4 text-center">Login</h3>
-
+        
             <form action="login.php" method="POST" class="w-100">
-            <input type="text" class="form-control mb-3" placeholder="SR Code" name="SRcode" required>
-            <input type="password" class="form-control mb-2" placeholder="Password" name="password" required>
+                <input type="text" class="form-control mb-3" placeholder="SR Code" name="SRcode" required>
+                <input type="password" class="form-control mb-2" placeholder="Password" name="password" required>
 
-            <!-- forgot password link -->
-            <a href="forgotpassword.php" class="d-block text-end mb-3 small text-primary">
-                Forgot your password?
-            </a>
+                <a href="forgotpassword.php" class="d-block text-end mb-3 small text-primary">
+                    Forgot your password?
+                </a>
 
-            <!-- login button -->
-            <button type="submit" class="btn btn-danger w-100 mb-3">LOGIN</button>
+                <button type="submit" class="btn btn-danger w-100 mb-1">LOGIN</button>
 
-            <div class="divider my-3">
-            <span>OR</span>
-            </div>
+                <div class="divider my-3">
+                <span>OR</span>
+                </div>
 
-            <!-- google login (optional) -->
-            <button type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
-                <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
-                Log In with Google
-            </button>
+                <button type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
+                    <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
+                    Log In with Google
+                </button>
             </form>
-
-            <!-- signup link -->
-            <p class="text-center mt-3 small">
-            Don't have an account? <a href="signUp.php">Sign Up</a>
+        
+            <p class="text-center mt-2 small">
+                Don't have an account? <a href="signUp.php">Sign Up</a>
             </p>
         </div>
     </main>
