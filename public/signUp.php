@@ -76,7 +76,7 @@
     </nav>
 
     <main>
-      <div class="main-container d-flex flex-column justify-content-center align-items-center">
+      <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
         <h3 class="mb-4 text-center">Create an Account</h3>
         <form action="" method="POST" class="w-100">
           <input type="text" class="form-control mb-3" name="firstname" placeholder="First Name" required>
@@ -108,7 +108,7 @@
         </form>
 
             <p class="text-center small">
-              Already have an account? <a href="">Log In</a>
+              Already have an account? <a href="signIn.php">Log In</a>
             </p>
 
       </div>
