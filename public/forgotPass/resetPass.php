@@ -13,18 +13,18 @@
 
     <style>
         main {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: calc(100vh - 120px); 
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: calc(100vh - 120px); 
         }
 
-        .main-container {
-        background: #fff;
-        padding: 40px;
-        border-radius: 10px;
-        width: 400px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+          .main-container {
+          background: #fff;
+          padding: 40px;
+          border-radius: 10px;
+          width: 500px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
     </style>
@@ -38,7 +38,7 @@
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
                         <a class="nav-link" href="#"> Home</a>
@@ -47,36 +47,33 @@
                         <a class="nav-link" href="#"> About</a>
                     </li>
                 </ul>
-            </div>
+            </div> -->
         </div>
     </nav>
 
     <main>
-        <div class="main-container d-flex flex-column justify-content-center align-items-center">
-            <h2 class="mb-4 text-center">New Password</h2>
+        <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
+            <h2 class="mb-3 text-center">New Password</h2>
 
-            <form action="login.php" method="POST" class="w-100">
+            <form action="../signIn.php" method="POST" class="w-100 m-3">
 
-        <!-- new password -->
-        <div class="input-group mb-3">
-          <input type="password" class="form-control" placeholder="Enter New Password" name="newpassword" id="newPassword" required>
-          <span class="input-group-text" id="toggleNewPassword" style="cursor: pointer;">
-            <i class="bi bi-eye" id="toggleNewIcon"></i>
-          </span>
-        </div>
+              <div class="input-group mb-3">
+                <input type="password" class="form-control" placeholder="Enter New Password" name="newpassword" id="newPassword" required>
+                <span class="input-group-text" id="toggleNewPassword" style="cursor: pointer;">
+                  <i class="bi bi-eye" id="toggleNewIcon"></i>
+                </span>
+              </div>
 
-        <!-- confirm password with eye icon -->
-        <div class="input-group mb-5">
-          <input type="password" class="form-control" placeholder="Confirm Password" name="confirmpassword" id="confirmPassword" required>
-          <span class="input-group-text" id="toggleConfirmPassword" style="cursor: pointer;">
-            <i class="bi bi-eye" id="toggleConfirmIcon"></i>
-          </span>
-        </div>
+              <div class="input-group mb-4">
+                <input type="password" class="form-control" placeholder="Confirm Password" name="confirmpassword" id="confirmPassword" required>
+                <span class="input-group-text" id="toggleConfirmPassword" style="cursor: pointer;">
+                  <i class="bi bi-eye" id="toggleConfirmIcon"></i>
+                </span>
+              </div>
 
+              <button type="submit" class="btn btn-danger w-100 mb-2">Save Password</button>
 
-          <!-- confirm button -->
-          <button type="submit" class="btn btn-danger w-100 mb-3">CONFIRM</button>
-        </form>
+            </form>
 
 
         </div>

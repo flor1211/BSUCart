@@ -83,7 +83,7 @@
                 <input type="text" class="form-control mb-3" placeholder="SR Code" name="SRcode" required>
                 <input type="password" class="form-control mb-2" placeholder="Password" name="password" required>
 
-                <a href="forgotpassword.php" class="d-block text-end mb-3 small text-primary">
+                <a href="forgotPass/forgotPass.php" class="d-block text-end mb-3 small text-primary">
                     Forgot your password?
                 </a>
 
