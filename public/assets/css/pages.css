@@ -1,0 +1,29 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    background-color: white;
+}
+
+
+.navbar {
+    background-color: rgb(220, 53, 69) !important; 
+}
+
+.navbar .nav-link {
+    color: white !important;
+}
+
+.navbar .nav-link:hover {
+    color: #FFD700 !important;
+    font-weight: bold;
+}
+
+
+footer {
+    background-color: rgb(220, 53, 69) !important; 
+}
