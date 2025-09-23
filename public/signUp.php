@@ -12,123 +12,46 @@
     <link rel="stylesheet" href="assets/css/signstyles.css">
 
     <style> 
-     body {
-    background: url('your-bg-image.jpg') no-repeat center center/cover;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
 
-  main {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px 10px;
-  }
+      main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 120px); 
+      }
 
-  .main-container {
-    background: #fff;
-    max-width: 400px;
-    width: 100%;
-    padding: 15px 20px;
-    border-radius: 20px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    text-align: center;
-  }
+      .main-container {
+        background: #fff;
+        padding: 40px;
+        border-radius: 10px;
+        width: 500px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      }
 
-  .main-container h2 {
-    margin-bottom: 12px;
-    font-size: 22px;
-    font-weight: bold;
-    color: #333;
-  }
+      .divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: #666;
+        font-size: 14px;
+      }
 
-  .main-container input {
-    width: 100%;
-    padding: 8px;
-    margin: 4px 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 13px;
-  }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid #ccc;
+      }
 
-  /* ✅ Input with VERIFY link */
-  .input-group {
-    display: flex;
-    align-items: center;
-    margin: 6px 0;
-  }
+      .divider:not(:empty)::before {
+        margin-right: .75em;
+      }
 
-  .input-group input {
-    flex: 1;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 13px;
-  }
+      .divider:not(:empty)::after {
+        margin-left: .75em;
+      }
 
-  .verify-btn {
-  background: none;
-  border: none;
-  color: #007bff; /* blue */
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-left: 15px;  /* ⬅️ added more space before VERIFY */
-  padding: 0;
-}
-
-.verify-btn:hover {
-  text-decoration: underline;
-}
-  .login-text {
-    font-size: 13px;
-    margin: 6px 0;
-  }
-  .login-text a {
-    color: #0056b3;
-    text-decoration: none;
-  }
-  .login-text a:hover {
-    text-decoration: underline;
-  }
-
-  .divider {
-    display: flex;
-    align-items: center;
-    text-align: center;
-    margin: 10px 0;
-  }
-  .divider::before,
-  .divider::after {
-    content: "";
-    flex: 1;
-    border-bottom: 1px solid #ccc;
-  }
-  .divider span {
-    margin: 0 10px;
-    font-size: 12px;
-    color: #666;
-  }
-
-  .google-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 20px;
-    font-size: 13px;
-    background: white;
-    cursor: pointer;
-    transition: background 0.3s ease;
-  }
-  .google-btn:hover {
-    background: #f5f5f5;
-  }
-    </style>
+  </style>
 
 </head>
 <body>
@@ -153,39 +76,41 @@
     </nav>
 
     <main>
-        <div class="main-container my-5">
-            <h2>Create Account</h2>
-      <form>
-        <input type="text" placeholder="First Name" required>
-        <input type="text" placeholder="Last Name" required>
-        <input type="text" placeholder="Sr-code" required>
+      <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
+        <h3 class="mb-4 text-center">Create an Account</h3>
+        <form action="" method="POST" class="w-100">
+          <input type="text" class="form-control mb-3" name="firstname" placeholder="First Name" required>
+          <input type="text" class="form-control mb-2" name="lastname" placeholder="Last Name" required>
+          <input type="text" class="form-control mb-3" name="srcode" placeholder="SR-Code" required>
+          <input type="text" class="form-control mb-3" name="mobilenum" placeholder="Mobile Number (09xxxxxxxxx)" required>
+          <input type="email" class="form-control mb-3" name="email" placeholder="Email" required>
 
-        <!-- ✅ Mobile with VERIFY text -->
-        <div class="input-group">
-          <input type="text" placeholder="Mobile Number" required>
-          <button type="button" class="verify-btn">VERIFY</button>
-        </div>
+          <!-- <div class="input-group">
+            <input type="text" placeholder="Mobile Number" required>
+            <button type="button" class="verify-btn">VERIFY</button>
+          </div>
 
-        <!-- ✅ Email with VERIFY text -->
-        <div class="input-group">
-          <input type="email" placeholder="Email" required>
-          <button type="button" class="verify-btn">VERIFY</button>
-        </div>
+          <div class="input-group">
+            <input type="email" placeholder="Email" required>
+            <button type="button" class="verify-btn">VERIFY</button>
+          </div> -->
 
-        <button type="submit" class="btn btn-danger w-100 mb-3">SIGN UP</button>
-      </form>
+          <button type="submit" class="btn btn-danger w-100 mb-1">Sign Up</button>
 
-      <div class="login-text">
-        Already have an account? <a href="#">Log in</a>
-      </div>
+          <div class="divider my-3">
+          <span>OR</span>
+          </div>
 
-      <div class="divider"><span>or</span></div>
- 
-      <button class="google-btn">
-       <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
-                Continue with Google
+          <button type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
+            <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
+            Sign Up with Google
+          </button>
+        </form>
 
-      </button>
+            <p class="text-center small">
+              Already have an account? <a href="signIn.php">Log In</a>
+            </p>
+
       </div>
     </main>
 

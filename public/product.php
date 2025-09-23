@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BSU Cart | Product</title>
 
     <!-- Bootstrap CDN -->
@@ -124,6 +125,7 @@
       scroll-snap-align: start;
       width: 200px; /* Keep consistent card size */
     }
+
 
     </style>
 
@@ -308,10 +310,16 @@
       if (thumbs.length > 0) thumbs[0].classList.add('active');
     });
     </script>
+
     <!-- FOOTER -->
     <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
         <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
     </footer>
+
+
+
+    <!-- Bootstrap CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
 
 </body>
