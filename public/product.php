@@ -108,7 +108,14 @@
         font-weight: bold;
       }
 
+      .product-info p,
+      .desc-box p {
+        font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+        line-height: 1.6;
+      }
+
       .desc-box ul {
+        font-size: clamp(0.9rem, 1.5vw, 1.1rem);
         columns: 2;
       }
 
@@ -262,6 +269,45 @@
             <li>Tailored seams for a polished finish</li>
           </ul>
         </div>
+
+        <!-- DESCRIPTION SECTION -->
+        <!-- <div class="section-box desc-box">
+          <div class="accordion" id="productDescriptionAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingDescription">
+                <button class="accordion-button collapsed fw-bold" type="button" 
+                        data-bs-toggle="collapse" 
+                        data-bs-target="#collapseDescription" 
+                        aria-expanded="false" 
+                        aria-controls="collapseDescription">
+                  Description
+                </button>
+              </h2>
+              <div id="collapseDescription" class="accordion-collapse collapse" 
+                  aria-labelledby="headingDescription" 
+                  data-bs-parent="#productDescriptionAccordion">
+                <div class="accordion-body">
+                  <p>The Women’s Classic Fit College Uniform Blouse is designed to combine comfort, durability, and a polished appearance, making it the perfect choice for everyday campus wear. Made from premium cotton fabric, this blouse ensures breathability and ease of movement while maintaining a professional look that meets academic standards.</p>
+                  <ul>
+                    <li><strong>Style:</strong> Women’s Classic Fit College Uniform Blouse</li>
+                    <li><strong>Material:</strong> Premium Cotton Fabric</li>
+                    <li><strong>Color:</strong> Classic White</li>
+                    <li><strong>Fit:</strong> Regular fit for all-day comfort</li>
+                    <li><strong>Ideal For:</strong> Daily school wear, formal academic settings, and uniform requirements</li>
+                    <strong>Design Features:</strong>
+                    <li>Short sleeves for breathable comfort</li>
+                    <li>Notched collar for a neat, professional look</li>
+                    <li>Button-down front closure</li>
+                    <li>Tailored seams for a polished finish</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+
+
+
 
         <!-- YOU MIGHT ALSO LIKE -->
         <div class="section-box">
