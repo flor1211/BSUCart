@@ -171,6 +171,43 @@
         width: 200px; 
       }
 
+      /* Quantity selector */
+      .quantity-selector label {
+       margin: 0;
+       margin-right: 10px; /* add spacing after Quantity */
+       font-weight: 600;
+      }
+      .quantity-selector {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin: 15px 0;
+      }
+
+      .quantity-selector input {
+        width: 60px;
+        text-align: center;
+        padding: 5px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      .qty-btn {
+       background: #fff;
+       border: 1px solid #ccc;
+       border-radius: 6px;
+       padding: 5px 12px;
+       cursor: pointer;
+       font-weight: bold;
+       transition: all 0.3s ease;
+      }
+
+      .qty-btn:hover,
+      .qty-btn:active {
+       background: #b10000;
+       color: #fff;
+      }
+
     </style>
 
 </head>
@@ -238,7 +275,15 @@
                 </div>
               </div>
 
-              <!-- Buttons -->
+               <!-- Quantity Selector -->
+              <div class="quantity-selector">
+                <label for="quantity">Quantity</label>
+                <button type="button" class="qty-btn" onclick="decreaseQty()">-</button>
+                <input type="number" id="quantity" value="1" min="1">
+                <button type="button" class="qty-btn" onclick="increaseQty()">+</button>
+              </div>
+
+               <!-- Buttons -->
               <button type="button" class="btn btn-buy">Buy this item</button>
               <button type="button" class="btn btn-cart">Add to cart</button>
             </div>
@@ -354,6 +399,19 @@
 
         if (thumbs.length > 0) thumbs[0].classList.add('active');
       });
+
+      // Quantity functions
+      function increaseQty() {
+        let qty = document.getElementById("quantity");
+        qty.value = parseInt(qty.value) + 1;
+      }
+
+      function decreaseQty() {
+        let qty = document.getElementById("quantity");
+        if (parseInt(qty.value) > 1) {
+          qty.value = parseInt(qty.value) - 1;
+        }
+      }
     </script>
 
     <!-- Bootstrap CDN -->
