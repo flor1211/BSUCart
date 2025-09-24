@@ -68,23 +68,23 @@
   .category.active { border: 2px solid #b30000; }
 
   @media (max-width: 768px) {
-    .categories {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      justify-content: center;
-      padding-bottom: 8px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .categories::-webkit-scrollbar { height: 8px; }
-    .categories::-webkit-scrollbar-thumb {
-      background: #b30000;
-      border-radius: 6px;
-    }
-    .categories::-webkit-scrollbar-track {
-      background: rgba(0,0,0,0.03);
-      border-radius: 6px;
-    }
+  .categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;   /* back to flex-start for proper scroll */
+    padding: 0 20px 8px;           /* 🔹 add horizontal padding so first/last items aren’t cut */
+    -webkit-overflow-scrolling: touch;
   }
+  .categories::-webkit-scrollbar { height: 4px; }
+  .categories::-webkit-scrollbar-thumb {
+    background: #b30000;
+    border-radius: 6px;
+  }
+  .categories::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.03);
+    border-radius: 6px;
+  }
+}
 
   /* Category block separator */
   .category-block {
