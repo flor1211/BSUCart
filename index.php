@@ -17,6 +17,7 @@
     <a class="btn btn-success" href="public/signUp.php">Sign Up</a>
 
     <a class="btn btn-dark" href="public/homepage.php">Homepage</a>
-    <a class="btn btn-warning" href="public/product.php">Product</a>
+    <a class="btn btn-warning" href="public/product.php">Products</a>
+    <a class="btn btn-primary" href="public/cart.php">Cart</a>
 </body>
 </html>
