@@ -8,6 +8,7 @@
   <!-- Bootstrap CDN -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  
   <link rel="stylesheet" href="assets/css/pages.css">
 
   <style>
@@ -324,22 +325,7 @@
 
 <body>
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg py-1">
-    <div class="container">
-      <a class="navbar-brand nav-link text-white" href="../index.php">
-        <i class="bi bi-cart3"></i> BSU Cart
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#"> Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#"> About</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <?php include "includes/topnavbar.php" ?>
 
   <!-- DESKTOP VIEW -->
 <main class="desktop-cart">
@@ -458,7 +444,7 @@
     </div>
 
     <div class="cart-actions">
-      <a href="products.php" class="continue-link">← Continue Shopping</a>
+      <a href="products.php" class="continue-link"><i class="bi bi-arrow-left-square"></i>   Continue Shopping</a>
       <a href="#" class="btn">GO TO CHECKOUT</a>
     </div>
   </div>
@@ -546,7 +532,7 @@
       </div>
     </div>
 
-<div class="cart-summary">
+    <div class="cart-summary">
       <p><strong>Sub Total:</strong> ₱1020.00</p>
       <p>Excl. Handling Charge</p>
     </div>
@@ -561,7 +547,8 @@
 
 
 
-
+    <!-- Botton Navbar -->
+    <?php include "includes/botnavbar.php" ?>
   
 
   <!-- FOOTER -->

@@ -12,8 +12,9 @@
 
      <!-- Google Fonts: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    
     <link rel="stylesheet" href="assets/css/signstyles.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
 
     <style> 
       main {
@@ -219,25 +220,8 @@
 
 </head>
 <body>
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg py-1">
-        <div class="container">
-            <a class="navbar-brand nav-link text-white" href="../index.php"><i class="bi bi-cart3"></i> BSU Cart</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#"> Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#"> About</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+  <!-- NAVBAR -->
+  <?php include "includes/topnavbar.php" ?>
 
     <main>
       <div class="container">
@@ -392,8 +376,12 @@
           </div>
         </div>
 
+
       </div>
     </main>
+
+    <!-- Botton Navbar -->
+    <?php include "includes/botnavbar.php" ?>
 
     <!-- FOOTER -->
     <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">

@@ -34,7 +34,7 @@
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg py-1">
         <div class="container">
-            <a class="navbar-brand nav-link text-white" href="../index.php"><i class="bi bi-cart3"></i> BSU Cart</a>
+            <a class="navbar-brand nav-link text-white" href="../homepage.php"><i class="bi bi-cart3"></i> BSU Cart</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -90,32 +90,33 @@
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script>
-  // New Password toggle
-  const toggleNewPassword = document.querySelector("#toggleNewPassword");
-  const newPasswordInput = document.querySelector("#newPassword");
-  const toggleNewIcon = document.querySelector("#toggleNewIcon");
+      
+        // New Password toggle
+        const toggleNewPassword = document.querySelector("#toggleNewPassword");
+        const newPasswordInput = document.querySelector("#newPassword");
+        const toggleNewIcon = document.querySelector("#toggleNewIcon");
 
-  toggleNewPassword.addEventListener("click", () => {
-    const type = newPasswordInput.getAttribute("type") === "password" ? "text" : "password";
-    newPasswordInput.setAttribute("type", type);
+        toggleNewPassword.addEventListener("click", () => {
+          const type = newPasswordInput.getAttribute("type") === "password" ? "text" : "password";
+          newPasswordInput.setAttribute("type", type);
 
-    toggleNewIcon.classList.toggle("bi-eye");
-    toggleNewIcon.classList.toggle("bi-eye-slash");
-  });
+          toggleNewIcon.classList.toggle("bi-eye");
+          toggleNewIcon.classList.toggle("bi-eye-slash");
+        });
 
-  // Confirm Password toggle
-  const toggleConfirmPassword = document.querySelector("#toggleConfirmPassword");
-  const confirmPasswordInput = document.querySelector("#confirmPassword");
-  const toggleConfirmIcon = document.querySelector("#toggleConfirmIcon");
+        // Confirm Password toggle
+        const toggleConfirmPassword = document.querySelector("#toggleConfirmPassword");
+        const confirmPasswordInput = document.querySelector("#confirmPassword");
+        const toggleConfirmIcon = document.querySelector("#toggleConfirmIcon");
 
-  toggleConfirmPassword.addEventListener("click", () => {
-    const type = confirmPasswordInput.getAttribute("type") === "password" ? "text" : "password";
-    confirmPasswordInput.setAttribute("type", type);
+        toggleConfirmPassword.addEventListener("click", () => {
+          const type = confirmPasswordInput.getAttribute("type") === "password" ? "text" : "password";
+          confirmPasswordInput.setAttribute("type", type);
 
-    toggleConfirmIcon.classList.toggle("bi-eye");
-    toggleConfirmIcon.classList.toggle("bi-eye-slash");
-  });
-</script>
+          toggleConfirmIcon.classList.toggle("bi-eye");
+          toggleConfirmIcon.classList.toggle("bi-eye-slash");
+        });
+      </script>
 
 
 

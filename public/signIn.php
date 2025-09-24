@@ -58,7 +58,7 @@
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg py-1">
         <div class="container">
-            <a class="navbar-brand nav-link text-white" href="../index.php"><i class="bi bi-cart3"></i> BSU Cart</a>
+            <a class="navbar-brand nav-link text-white" href="/homepage.php"><i class="bi bi-cart3"></i> BSU Cart</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -79,9 +79,15 @@
         <div class="main-container d-flex flex-column justify-content-center align-items-center">
             <h3 class="mb-4 text-center">Login</h3>
         
-            <form action="login.php" method="POST" class="w-100">
+            <form action="homepage.php" method="POST" class="w-100">
                 <input type="text" class="form-control mb-3" placeholder="SR Code" name="SRcode" required>
-                <input type="password" class="form-control mb-2" placeholder="Password" name="password" required>
+                <!-- <input type="password" class="form-control mb-2" placeholder="Password" name="password" required> -->
+                <div class="input-group mb-4">
+                <input type="password" class="form-control" placeholder="Password" name="password" id="password" required>
+                    <span class="input-group-text" id="togglePassword" style="cursor: pointer;">
+                    <i class="bi bi-eye" id="toggleIcon"></i>
+                    </span>
+                </div>
 
                 <a href="forgotPass/forgotPass.php" class="d-block text-end mb-3 small text-primary">
                     Forgot your password?
@@ -117,6 +123,22 @@
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+
+        const togglePassword = document.querySelector("#togglePassword");
+        const passwordInput = document.querySelector("#password");
+        const toggleIcon = document.querySelector("#toggleIcon");
+
+        togglePassword.addEventListener("click", () => {
+            const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+            passwordInput.setAttribute("type", type);
+
+            toggleIcon.classList.toggle("bi-eye");
+            toggleIcon.classList.toggle("bi-eye-slash");
+        });
+
+    </script>
 
 </body>
 </html>

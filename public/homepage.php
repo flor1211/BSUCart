@@ -9,7 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="assets/css/signstyles.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
 
     <style>
       /* ================= HERO (Gray) ================= */
@@ -236,74 +236,7 @@
           z-index: 1;
           }
 
-      /* ================= CAMPUSCART (White Footer Section) ================= */
-      .campuscart-white {
-        background: #fff;
-        padding: 50px 90px;
-        border-top: 1px solid #eee;
-        position: relative;
-        z-index: 5;
-        
-      }
-      .cart-inner {
-        max-width: 1300px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 1.3fr 1fr 1fr 1fr;
-        gap: 36px;
-      }
-      .cart-left h4 {
-        font-weight: 800;
-        margin-top: 10px;
-      }
-      .cart-left p {
-        font-size: 14px;
-        color: #444;
-        margin: 10px 0 14px;
-        line-height: 1.5;
-        text-align: justify;
-      }
-      .cart-logo {
-        width: 70px;
-        height: auto;
-      }
-      .cart-social a {
-        font-size: 18px;
-        margin-right: 10px;
-        color: #111;
-        transition: color 0.3s ease;
-      }
-      .cart-social a:hover {
-        color: #C8102E;
-      }
-      .cart-column h5 {
-        font-weight: 700;
-        margin-bottom: 12px;
-      }
-      .cart-column ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-      }
-      .cart-column ul li {
-        margin-bottom: 8px;
-      }
-      .cart-column ul li a {
-        font-size: 14px;
-        text-decoration: none;
-        color: #444;
-        transition: color 0.3s ease;
-      }
-      .cart-column ul li a:hover {
-        color: #C8102E;
-      }
-      .cart-column p {
-        font-size: 14px;
-        color: #444;
-        margin-bottom: 8px;
-        line-height: 1.5;
-        text-align: justify;
-      }
+
 
       /* ================= RESPONSIVE ================= */
       @media (max-width: 991px) {
@@ -360,7 +293,7 @@
 
       @media (max-width: 600px) {
         .cart-inner { grid-template-columns: 1fr; }
-      }
+       }
 
       .hero-image img {
         width: 100%;
@@ -394,26 +327,7 @@
 </head>
 <body>
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg py-1">
-    <div class="container">
-      <a class="navbar-brand nav-link text-white" href="../index.php">
-        <i class="bi bi-cart3"></i> BSU Cart
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="#"> Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#"> About</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <?php include "includes/topnavbar.php" ?>
 
   <main>
   <!-- HERO SECTION -->
@@ -543,62 +457,13 @@
         </div>
     </div>
     </section>
-  
-    <!-- CAMPUSCART INFO (white container) -->
-    <section class="campuscart-white">
-      <div class="cart-inner">
-      
-          <div class="cart-left">
-          <img src="assets/images/BSU-logo.webp" alt="CampusCart Logo" class="cart-logo">
-          <h4><span style="color:#C8102E;">CampusCart</span><span style="color:#111;">.com</span></h4>
-          <p>
-              Affordable essentials, right at your fingertips—making every BatStateU
-              student’s campus journey easier, smarter, and more convenient.
-          </p>
-          <div class="cart-social">
-              <a href="#"><i class="bi bi-facebook"></i></a>
-              <a href="#"><i class="bi bi-instagram"></i></a>
-              <a href="#"><i class="bi bi-envelope-fill"></i></a>
-          </div>
-          </div>
 
-          <!-- MIDDLE: RESOURCES -->
-          <div class="cart-column">
-          <h5>Resources</h5>
-          <ul>
-              <li><a href="#">Campus Announcements</a></li>
-              <li><a href="#">Student Handbook</a></li>
-              <li><a href="#">Events & Activities</a></li>
-              <li><a href="#">Academic Calendar</a></li>
-          </ul>
-          </div>
-
-          <!-- MIDDLE: USEFUL INFO -->
-          <div class="cart-column">
-          <h5>Useful Info</h5>
-          <ul>
-              <li><a href="#">Privacy Policy</a></li>
-              <li><a href="#">FAQs</a></li>
-              <li><a href="#">Terms & Conditions</a></li>
-              <li><a href="#">Frequently Asked Questions</a></li>
-          </ul>
-          </div>
-
-          <!-- RIGHT: CONTACT -->
-          <div class="cart-column">
-          <h5>Contact Us</h5>
-          <p>
-              We’d love to hear from you! For questions, product inquiries, or
-              assistance with your orders, feel free to reach out:
-          </p>
-          <p><strong>Address:</strong> Brgy. Maraouy, Lipa City, Batangas</p>
-          <p><strong>Phone:</strong> (043) 123-4567</p>
-          <p><strong>Email:</strong> campuscart@batstate-u.edu.ph</p>
-          </div>
-      </div>
-    </section>
-
+    <!-- Botton Navbar -->
+    <?php include "includes/botnavbar.php" ?>
+    
 </main>
+
+
 
     <!-- FOOTER -->
     <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">

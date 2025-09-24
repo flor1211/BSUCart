@@ -58,7 +58,7 @@
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg py-1">
         <div class="container">
-            <a class="navbar-brand nav-link text-white" href="../index.php"><i class="bi bi-cart3"></i> BSU Cart</a>
+            <a class="navbar-brand nav-link text-white" href="/homepage.php"><i class="bi bi-cart3"></i> BSU Cart</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -78,7 +78,7 @@
     <main>
       <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
         <h3 class="mb-4 text-center">Create an Account</h3>
-        <form action="" method="POST" class="w-100">
+        <form action="signup/verifyCode.php" method="POST" class="w-100">
           <input type="text" class="form-control mb-3" name="firstname" placeholder="First Name" required>
           <input type="text" class="form-control mb-2" name="lastname" placeholder="Last Name" required>
           <input type="text" class="form-control mb-3" name="srcode" placeholder="SR-Code" required>
