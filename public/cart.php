@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="assets/css/pages.css">
 
   <style>
-  /* Buttons based on your theme */
     .btn {
       background: rgb(220, 53, 69);
       color: #fff;
@@ -138,14 +137,15 @@
       margin-top: 24px;
       text-align: right;
       font-weight: bold;   
-      color: #000;
     }
     .cart-summary p {
       font-size: 16px;
-      margin: 6px 0;
+      margin: 0;
+      color: #444;
     }
     .cart-summary strong {
-      font-size: 18px;
+      font-size: 25px;
+      color: black;
     }
 
     /* Actions */
@@ -153,7 +153,8 @@
       display: flex;
       justify-content: space-between; /* left = continue, right = checkout */
       align-items: center;
-      margin-top: 24px;
+      margin-top: 25px;
+      margin-bottom: 30px;
       flex-wrap: wrap; /* STACK BUTTONS ON SMALL SCREENS */
       gap: 10px;
     }
@@ -213,6 +214,15 @@
       }
       .cart-summary {
         text-align: right; /* fix: align to right sa mobile */
+      }
+
+      .cart-summary strong {
+        font-size: 20px;
+        margin: 0;
+      }
+      .cart-summary p {
+        font-size: 15px;
+        margin: 0;
       }
       .cart-product {
         flex-direction: column;
@@ -281,7 +291,6 @@
         color: rgba(6, 6, 6, 1);
       }
 
-      /* Quantity + remove button sa kanan */
       .mobile-cart .cart-actions-inline {
         display: flex;
         flex-direction: column;
@@ -296,8 +305,10 @@
 
       .mobile-cart .quantity-selector input {
         width: 40px;
-        padding: 4px;
-        font-size: 13px;
+        text-align: center;
+        padding: 5px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
       }
 
       .mobile-cart .remove-btn {
@@ -311,13 +322,7 @@
       font-size: 20px;
       font-weight: bold;
       margin-top: 20px;
-      margin-bottom: 4px; /* maliit lang na space bago sa subtext */
-    }
-
-    .mobile-cart p {
-      font-size: 14px;
-      color: #666;
-      margin-bottom: 16px; /* space bago magsimula yung cart cards */
+      margin-bottom: 4px;
     }
 
   </style>
@@ -330,9 +335,17 @@
   <!-- DESKTOP VIEW -->
 <main class="desktop-cart">
   <div class="cart-container">
-    <h2>Your Cart</h2>
-    <p>You have 4 products in your cart</p>
-
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h2 class="mb-1">Your Cart</h2>
+        <p class="mb-0">You have 4 products in your cart</p>
+      </div>
+      <div>
+        <button class="btn btn-danger">
+          <i class="bi bi-trash"></i> Clear Cart
+        </button>
+      </div>
+    </div>
     <div class="table-responsive">
       <table class="table cart-table">
         <thead>
@@ -439,7 +452,7 @@
     </div>
 
     <div class="cart-summary">
-      <p><strong>Sub Total:</strong> ₱1020.00</p>
+      <p><strong>Sub Total: ₱1020.00</strong></p>
       <p>Excl. Handling Charge</p>
     </div>
 
@@ -454,8 +467,17 @@
 <main>
   <!-- Mobile Cart -->
   <section class="mobile-cart">
-    <h2>Your Cart</h2>
-    <p>You have 4 products in your cart</p>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h2 class="mb-1">Your Cart</h2>
+        <p class="mb-0">You have 4 products in your cart</p>
+      </div>
+      <div>
+        <button class="btn btn-danger btn-sm">
+          <i class="bi bi-trash"></i> Clear Cart
+        </button>
+      </div>
+    </div>
 
     <!-- Product 1 -->
     <div class="cart-card">
@@ -467,7 +489,7 @@
         <p>₱380.00</p>
       </div>
       <div class="cart-actions-inline">
-        <button class="remove-btn">🗑</button>
+        <button class="remove-btn"><i class="bi bi-trash"></i></button>
         <div class="quantity-selector">
           <button class="qty-btn">-</button>
           <input type="number" value="1">
@@ -486,7 +508,7 @@
         <p>₱230.00</p>
       </div>
       <div class="cart-actions-inline">
-        <button class="remove-btn">🗑</button>
+        <button class="remove-btn"><i class="bi bi-trash"></i></button>
         <div class="quantity-selector">
           <button class="qty-btn">-</button>
           <input type="number" value="1">
@@ -504,7 +526,7 @@
         <p>₱300.00</p>
       </div>
       <div class="cart-actions-inline">
-        <button class="remove-btn">🗑</button>
+        <button class="remove-btn"><i class="bi bi-trash"></i></button>
         <div class="quantity-selector">
           <button class="qty-btn">-</button>
           <input type="number" value="1">
@@ -522,14 +544,14 @@
         <p>₱110.00</p>
       </div>
       <div class="cart-actions-inline">
-        <button class="remove-btn">🗑</button>
-        <div class="quantity-selector">
-          <button class="qty-btn">-</button>
-          <input type="number" value="1">
-          <button class="qty-btn">+</button>
-        </div>
-        
+        <button class="remove-btn"><i class="bi bi-trash"></i></button>
+          <div class="quantity-selector">
+            <button type="button" class="qty-btn" onclick="decreaseQty()">-</button>
+            <input type="number" id="quantity" value="1" min="1">
+            <button type="button" class="qty-btn" onclick="increaseQty()">+</button>
+          </div>
       </div>
+
     </div>
 
     <div class="cart-summary">
@@ -547,8 +569,8 @@
 
 
 
-    <!-- Botton Navbar -->
-    <?php include "includes/botnavbar.php" ?>
+  <!-- Botton Navbar -->
+  <?php include "includes/botnavbar.php" ?>
   
 
   <!-- FOOTER -->
@@ -605,16 +627,16 @@
       });
 
       // Quantity functions
-        function increaseQty(btn) {
-        let qty = btn.closest(".quantity-selector").querySelector("input");
-        qty.value = parseInt(qty.value) + 1;
+        function increaseQty() {
+          let qty = document.getElementById("quantity");
+          qty.value = parseInt(qty.value) + 1;
         }
 
-        function decreaseQty(btn) {
-        let qty = btn.closest(".quantity-selector").querySelector("input");
-        if (parseInt(qty.value) > 1) {
+        function decreaseQty() {
+          let qty = document.getElementById("quantity");
+          if (parseInt(qty.value) > 1) {
             qty.value = parseInt(qty.value) - 1;
-        }
+          }
         }
 
     </script>
