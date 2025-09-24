@@ -368,7 +368,26 @@
         max-height: 300px;   /* sakto lang sa maliit na screen */
         object-fit: contain; /* para hindi maputol */
       }
+      .category-card a {
+        display: block;            /* behave like div */
+        text-decoration: none;     /* tanggal underline */
+        color: inherit;            /* keep original text color */
+      }
 
+      .category-card a:hover img {
+        transform: scale(1.05);    /* maliit na hover effect (optional) */
+        transition: 0.2s ease;
+      }
+      .product-card a {
+        display: block;            /* behave like div */
+        text-decoration: none;     /* tanggal underline */
+        color: inherit;            /* keep original text color */
+      }
+
+      .product-card a:hover img {
+        transform: scale(1.05);    /* maliit na hover effect (optional) */
+        transition: 0.2s ease;
+      }
 
     </style>
 
@@ -422,20 +441,28 @@
     <h3 class="section-title">SHOP BY CATEGORY</h3>
     <div class="category-row">
       <div class="category-card">
-        <img src="assets/images/uniform.jpg" alt="Uniforms & Textile">
-        <p>Uniforms & Textile</p>
+        <a href="products.php?category=uniform" class="category-link" aria-label="Uniforms & Textile">
+          <img src="assets/images/uniform.jpg" alt="Uniforms & Textile">
+          <p>Uniforms & Textile</p>
+        </a>
       </div>
       <div class="category-card">
-        <img src="assets/images/pins.jpg" alt="Pins & ID Lace">
-        <p>Pins & ID Lace</p>
+        <a href="products.php?category=pins" class="category-link" aria-label="Pins & ID Lace">
+          <img src="assets/images/pins.jpg" alt="Pins & ID Lace">
+          <p>Pins & ID Lace</p>
+        </a>
       </div>
       <div class="category-card">
-        <img src="assets/images/accessories.jpg" alt="Accessories">
-        <p>Accessories</p>
+        <a href="products.php?category=accessories" class="category-link" aria-label="Accessories">
+          <img src="assets/images/accessories.jpg" alt="Accessories">
+          <p>Accessories</p>
+        </a>
       </div>
       <div class="category-card">
-        <img src="assets/images/student_essential.jpg" alt="Student Essential">
-        <p>Student Essential</p>
+        <a href="products.php?category=essentials" class="category-link" aria-label="Student Essential">
+          <img src="assets/images/student_essential.jpg" alt="Student Essential">
+          <p>Student Essential</p>
+        </a>
       </div>
     </div>
   </section>
@@ -445,28 +472,40 @@
     <h3 class="section-title">STUDENTS PICKS</h3>
     <div class="picks-row">
       <div class="product-card">
-        <img src="assets/images/notebook.jpg" alt="Notebook">
-        <p>Notebook</p>
+        <a href="product.php?category=notebook" class="category-link" aria-label="Notebook">
+          <img src="assets/images/notebook.jpg" alt="Notebook">
+          <p>Notebook</p>
+        </a>
       </div>
       <div class="product-card">
-        <img src="assets/images/id_lace.jpg" alt="ID Lace">
-        <p>ID Lace</p>
+        <a href="product.php?category=id_lace" class="category-link" aria-label="Notebook">
+          <img src="assets/images/id_lace.jpg" alt="ID Lace">
+          <p>ID Lace</p>
+        </a>
       </div>
       <div class="product-card">
-        <img src="assets/images/vacuum_flask.jpg" alt="Vacuum Flask">
-        <p>Vacuum Flask</p>
+        <a href="product.php?category=uniforvacuum_flask" class="category-link" aria-label="Notebook">
+          <img src="assets/images/vacuum_flask.jpg" alt="Vacuum Flask">
+          <p>Vacuum Flask</p>
+        </a>
       </div>
       <div class="product-card">
-        <img src="assets/images/canvas_bag.jpg" alt="Canvas Bag">
-        <p>Canvas Bag</p>
+        <a href="product.php?category=canvas_bag" class="category-link" aria-label="Notebook">
+          <img src="assets/images/canvas_bag.jpg" alt="Canvas Bag">
+          <p>Canvas Bag</p>
+        </a>
       </div>
       <div class="product-card">
-        <img src="assets/images/customized_mug.jpg" alt="Customized Mug">
-        <p>Customized Mug</p>
+        <a href="product.php?category=customized_mug" class="category-link" aria-label="Notebook">
+          <img src="assets/images/customized_mug.jpg" alt="Customized Mug">
+          <p>Customized Mug</p>
+        </a>
       </div>
       <div class="product-card">
-        <img src="assets/images/mini_fan.jpg" alt="Mini Fan">
-        <p>Mini Fan</p>
+        <a href="product.php?category=mini_fan" class="category-link" aria-label="Notebook">
+          <img src="assets/images/mini_fan.jpg" alt="Mini Fan">
+          <p>Mini Fan</p>
+        </a>
       </div>
     </div>
 

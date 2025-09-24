@@ -384,8 +384,22 @@
       }
     }
 
-    // Default
-    renderCategories("uniform");
+        // ✅ Basahin category mula sa URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedCategory = urlParams.get("category") || "uniform";
+
+        // Render default or selected
+        renderCategories(selectedCategory);
+
+        // I-highlight active category
+        categories.forEach(cat => {
+          if (cat.dataset.category === selectedCategory) {
+            cat.classList.add("active");
+          } else {
+            cat.classList.remove("active");
+          }
+        });
+
 
     // Category click
     categories.forEach(cat => {
