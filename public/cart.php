@@ -13,14 +13,14 @@
 
     <style> 
         .btn {
-        background: #b10000;
+        background: rgb(220, 53, 69);
         color: #fff;
         }
 
         .btn:hover {
         background: #fff;
-        color: #b10000;
-        border: 1px solid #b10000;
+        color:rgb(220, 53, 69);
+        border: 1px solid rgb(220, 53, 69);
         }
     </style>
 
