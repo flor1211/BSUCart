@@ -187,11 +187,15 @@
   }
   .btn-cart:hover { background: #f5f5f5; }
 
-  /* 🔹 Responsive scaling */
+  /* Responsive scaling */
   @media (max-width: 992px) {
+
+     main { margin: 0 10px; }
+
     .product-card h4 { font-size: 15px; }
     .product-card p { font-size: 15px; }
     .btn { font-size: 13px; padding: 5px 12px; }
+
   }
   @media (max-width: 768px) {
     .products {
