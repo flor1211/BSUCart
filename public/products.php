@@ -265,44 +265,44 @@
   <!-- NAVBAR -->
   <?php include "includes/topnavbar.php" ?>
    
-    <main>
+  <main>
 
-  <h2 style="text-align: center;" ><strong>AFFORDABLE STUDENT ESSENTIALS,<br>RIGHT AT YOUR FINGERTIPS</strong></h2>
+    <h2 style="text-align: center;" ><strong>AFFORDABLE STUDENT ESSENTIALS,<br>RIGHT AT YOUR FINGERTIPS</strong></h2>
 
-  <!-- Category thumbnails -->
-  <div class="categories">
-    <div class="category active" data-category="uniform">
-      <img src="assets/images/uniform.jpg" alt="Uniforms & Textile">
-      <p>Uniforms & Textile</p>
+    <!-- Category thumbnails -->
+    <div class="categories">
+      <div class="category active" data-category="uniform">
+        <img src="assets/images/uniform.jpg" alt="Uniforms & Textile">
+        <p>Uniforms & Textile</p>
+      </div>
+      <div class="category" data-category="pins">
+        <img src="assets/images/pins.jpg" alt="Pins & Lace">
+        <p>Pins & ID Lace</p>
+      </div>
+      <div class="category" data-category="accessories">
+        <img src="assets/images/accessories.jpg" alt="Accessories">
+        <p>Accessories</p>
+      </div>
+      <div class="category" data-category="essentials">
+        <img src="assets/images/student_essential.jpg" alt="Student Essential">
+        <p>Student Essential</p>
+      </div>
     </div>
-    <div class="category" data-category="pins">
-      <img src="assets/images/pins.jpg" alt="Pins & Lace">
-      <p>Pins & ID Lace</p>
-    </div>
-    <div class="category" data-category="accessories">
-      <img src="assets/images/accessories.jpg" alt="Accessories">
-      <p>Accessories</p>
-    </div>
-    <div class="category" data-category="essentials">
-      <img src="assets/images/student_essential.jpg" alt="Student Essential">
-      <p>Student Essential</p>
-    </div>
-  </div>
 
-  <!-- Product container -->
-  <div id="category-container"></div>
+    <!-- Product container -->
+    <div id="category-container"></div>
 
   </main>
 
-    <!-- Botton Navbar -->
-    <?php include "includes/botnavbar.php" ?>
+  <!-- Botton Navbar -->
+  <?php include "includes/botnavbar.php" ?>
 
-    <!-- FOOTER -->
-    <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
-        <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
-    </footer>
+  <!-- FOOTER -->
+  <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
+      <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
+  </footer>
 
-    <script>
+  <script>
     const products = {
       uniform: [
         { name: "College Blouse", price: "Php 315.00", img: "assets/images/CollegeBlouse.jpg" },
@@ -421,7 +421,8 @@
 
   </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <!-- Bootstrap CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
 </body>
 </html>

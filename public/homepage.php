@@ -330,145 +330,144 @@
   <?php include "includes/topnavbar.php" ?>
 
   <main>
-  <!-- HERO SECTION -->
-  <section class="hero-section">
-    <div class="hero-container">
-      
-      <div class="hero-text">
-        <h2>AFFORDABLE STUDENT ESSENTIALS, RIGHT AT YOUR FINGERTIPS</h2>
-        <p>
-          Your one-stop campus marketplace for school essentials and student services.
-          Discover a wide range of products, from supplies to personal items, all made
-          accessible to every BatStateU student with ease and convenience.
-        </p>
-        <a href="products.php" class="btn-shop">Shop Now</a>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-container">
+        
+        <div class="hero-text">
+          <h2>AFFORDABLE STUDENT ESSENTIALS, RIGHT AT YOUR FINGERTIPS</h2>
+          <p>
+            Your one-stop campus marketplace for school essentials and student services.
+            Discover a wide range of products, from supplies to personal items, all made
+            accessible to every BatStateU student with ease and convenience.
+          </p>
+          <a href="products.php" class="btn-shop">Shop Now</a>
+        </div>
+
+        <div class="hero-image">
+          <img src="assets/images/rgo-univshop.jpg" alt="University Shop">
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP BY CATEGORY (white part) -->
+    <section class="shop-category">
+      <h3 class="section-title">SHOP BY CATEGORY</h3>
+      <div class="category-row">
+        <div class="category-card">
+          <a href="products.php?category=uniform" class="category-link" aria-label="Uniforms & Textile">
+            <img src="assets/images/uniform.jpg" alt="Uniforms & Textile">
+            <p>Uniforms & Textile</p>
+          </a>
+        </div>
+        <div class="category-card">
+          <a href="products.php?category=pins" class="category-link" aria-label="Pins & ID Lace">
+            <img src="assets/images/pins.jpg" alt="Pins & ID Lace">
+            <p>Pins & ID Lace</p>
+          </a>
+        </div>
+        <div class="category-card">
+          <a href="products.php?category=accessories" class="category-link" aria-label="Accessories">
+            <img src="assets/images/accessories.jpg" alt="Accessories">
+            <p>Accessories</p>
+          </a>
+        </div>
+        <div class="category-card">
+          <a href="products.php?category=essentials" class="category-link" aria-label="Student Essential">
+            <img src="assets/images/student_essential.jpg" alt="Student Essential">
+            <p>Student Essential</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENTS PICKS -->
+    <section class="students-picks">
+      <h3 class="section-title">STUDENTS PICKS</h3>
+      <div class="picks-row">
+        <div class="product-card">
+          <a href="product.php?category=notebook" class="category-link" aria-label="Notebook">
+            <img src="assets/images/notebook.jpg" alt="Notebook">
+            <p>Notebook</p>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="product.php?category=id_lace" class="category-link" aria-label="Notebook">
+            <img src="assets/images/id_lace.jpg" alt="ID Lace">
+            <p>ID Lace</p>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="product.php?category=uniforvacuum_flask" class="category-link" aria-label="Notebook">
+            <img src="assets/images/vacuum_flask.jpg" alt="Vacuum Flask">
+            <p>Vacuum Flask</p>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="product.php?category=canvas_bag" class="category-link" aria-label="Notebook">
+            <img src="assets/images/canvas_bag.jpg" alt="Canvas Bag">
+            <p>Canvas Bag</p>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="product.php?category=customized_mug" class="category-link" aria-label="Notebook">
+            <img src="assets/images/customized_mug.jpg" alt="Customized Mug">
+            <p>Customized Mug</p>
+          </a>
+        </div>
+        <div class="product-card">
+          <a href="product.php?category=mini_fan" class="category-link" aria-label="Notebook">
+            <img src="assets/images/mini_fan.jpg" alt="Mini Fan">
+            <p>Mini Fan</p>
+          </a>
+        </div>
       </div>
 
-      <div class="hero-image">
-        <img src="assets/images/rgo-univshop.jpg" alt="University Shop">
+      <div style="text-align:center;">
+        <a href="products.php" class="view-more">View More</a>
       </div>
-    </div>
-  </section>
-
-  <!-- SHOP BY CATEGORY (white part) -->
-  <section class="shop-category">
-    <h3 class="section-title">SHOP BY CATEGORY</h3>
-    <div class="category-row">
-      <div class="category-card">
-        <a href="products.php?category=uniform" class="category-link" aria-label="Uniforms & Textile">
-          <img src="assets/images/uniform.jpg" alt="Uniforms & Textile">
-          <p>Uniforms & Textile</p>
-        </a>
-      </div>
-      <div class="category-card">
-        <a href="products.php?category=pins" class="category-link" aria-label="Pins & ID Lace">
-          <img src="assets/images/pins.jpg" alt="Pins & ID Lace">
-          <p>Pins & ID Lace</p>
-        </a>
-      </div>
-      <div class="category-card">
-        <a href="products.php?category=accessories" class="category-link" aria-label="Accessories">
-          <img src="assets/images/accessories.jpg" alt="Accessories">
-          <p>Accessories</p>
-        </a>
-      </div>
-      <div class="category-card">
-        <a href="products.php?category=essentials" class="category-link" aria-label="Student Essential">
-          <img src="assets/images/student_essential.jpg" alt="Student Essential">
-          <p>Student Essential</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- STUDENTS PICKS -->
-  <section class="students-picks">
-    <h3 class="section-title">STUDENTS PICKS</h3>
-    <div class="picks-row">
-      <div class="product-card">
-        <a href="product.php?category=notebook" class="category-link" aria-label="Notebook">
-          <img src="assets/images/notebook.jpg" alt="Notebook">
-          <p>Notebook</p>
-        </a>
-      </div>
-      <div class="product-card">
-        <a href="product.php?category=id_lace" class="category-link" aria-label="Notebook">
-          <img src="assets/images/id_lace.jpg" alt="ID Lace">
-          <p>ID Lace</p>
-        </a>
-      </div>
-      <div class="product-card">
-        <a href="product.php?category=uniforvacuum_flask" class="category-link" aria-label="Notebook">
-          <img src="assets/images/vacuum_flask.jpg" alt="Vacuum Flask">
-          <p>Vacuum Flask</p>
-        </a>
-      </div>
-      <div class="product-card">
-        <a href="product.php?category=canvas_bag" class="category-link" aria-label="Notebook">
-          <img src="assets/images/canvas_bag.jpg" alt="Canvas Bag">
-          <p>Canvas Bag</p>
-        </a>
-      </div>
-      <div class="product-card">
-        <a href="product.php?category=customized_mug" class="category-link" aria-label="Notebook">
-          <img src="assets/images/customized_mug.jpg" alt="Customized Mug">
-          <p>Customized Mug</p>
-        </a>
-      </div>
-      <div class="product-card">
-        <a href="product.php?category=mini_fan" class="category-link" aria-label="Notebook">
-          <img src="assets/images/mini_fan.jpg" alt="Mini Fan">
-          <p>Mini Fan</p>
-        </a>
-      </div>
-    </div>
-
-    <div style="text-align:center;">
-      <a href="products.php" class="view-more">View More</a>
-    </div>
     </section>
 
     <!-- ABOUT (cream) -->
     <section class="about-cream">
-    <div class="about-inner">
-        
-        <div class="about-text">
-        <h3>ABOUT</h3>
-        <p>
-            CampusCart is your one-stop shop for affordable and reliable university essentials.
-            From uniforms and PE wear to pins, accessories, and everyday student must-haves,
-            we make shopping simple and convenient for every BatStateU student.
-        </p>
-        <p>
-            Our goal is to provide quality products that support your academic journey and campus life—delivered
-            with ease, affordability, and trust. We also aim to make every purchase hassle-free by ensuring
-            accessibility and convenience, whether you’re preparing for classes, events, or day-to-day campus needs.
-            With CampusCart, students can save time and focus more on academics while still having everything they
-            need at their fingertips.
-        </p>
-        <p>
-            At CampusCart, we believe that every student deserves access to essentials that fit their needs,
-            so you can focus on what truly matters: learning, growth, and success.
-        </p>
-        </div>
+      <div class="about-inner">
+          
+          <div class="about-text">
+          <h3>ABOUT</h3>
+          <p>
+              CampusCart is your one-stop shop for affordable and reliable university essentials.
+              From uniforms and PE wear to pins, accessories, and everyday student must-haves,
+              we make shopping simple and convenient for every BatStateU student.
+          </p>
+          <p>
+              Our goal is to provide quality products that support your academic journey and campus life—delivered
+              with ease, affordability, and trust. We also aim to make every purchase hassle-free by ensuring
+              accessibility and convenience, whether you’re preparing for classes, events, or day-to-day campus needs.
+              With CampusCart, students can save time and focus more on academics while still having everything they
+              need at their fingertips.
+          </p>
+          <p>
+              At CampusCart, we believe that every student deserves access to essentials that fit their needs,
+              so you can focus on what truly matters: learning, growth, and success.
+          </p>
+          </div>
 
-        <div class="about-image">
-        <img src="assets/images/rgo-logo.jpg" alt="Resource Generation Office - BatStateU">
-        </div>
-    </div>
+          <div class="about-image">
+          <img src="assets/images/rgo-logo.jpg" alt="Resource Generation Office - BatStateU">
+          </div>
+      </div>
     </section>
 
     <!-- Botton Navbar -->
     <?php include "includes/botnavbar.php" ?>
-    
-</main>
-
-
+      
+  </main>
 
     <!-- FOOTER -->
     <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
         <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
     </footer>
+
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 

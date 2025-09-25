@@ -326,6 +326,7 @@
     }
 
   </style>
+  
 </head>
 
 <body>
@@ -463,9 +464,8 @@
   </div>
 </main>
 
-
+  <!-- MOBILE VIEW -->
 <main>
-  <!-- Mobile Cart -->
   <section class="mobile-cart">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <div>
@@ -567,11 +567,8 @@
   </section>
 </main>
 
-
-
   <!-- Botton Navbar -->
   <?php include "includes/botnavbar.php" ?>
-  
 
   <!-- FOOTER -->
   <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
@@ -580,6 +577,7 @@
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
   <script>
       document.addEventListener('DOMContentLoaded', function () {
         const sizeBtns = document.querySelectorAll('.size-btn');
@@ -639,6 +637,6 @@
           }
         }
 
-    </script>
+  </script>
 </body>
 </html>

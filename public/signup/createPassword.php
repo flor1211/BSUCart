@@ -53,7 +53,7 @@
 
     <main>
         <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
-            <h2 class="mb-3 text-center">New Password</h2>
+            <h2 class="mb-3 text-center">Create Password</h2>
 
             <form action="../signIn.php" method="POST" class="w-100 m-3">
 
@@ -79,13 +79,10 @@
         </div>
     </main>
 
-
-
     <!-- FOOTER -->
     <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
         <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
     </footer>
-
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
@@ -116,9 +113,7 @@
           toggleConfirmIcon.classList.toggle("bi-eye");
           toggleConfirmIcon.classList.toggle("bi-eye-slash");
         });
-      </script>
-
-
+    </script>
 
 </body>
 </html>
