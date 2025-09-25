@@ -1,3 +1,9 @@
+<?php
+  session_start();
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,10 +61,10 @@
         <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
             <h2 class="mb-3 text-center">Create Password</h2>
 
-            <form action="../signIn.php" method="POST" class="w-100 m-3">
+            <form action="../../api/auth/signup.php" method="POST" class="w-100 m-3">
 
               <div class="input-group mb-3">
-                <input type="password" class="form-control" placeholder="Enter New Password" name="newpassword" id="newPassword" required>
+                <input type="password" class="form-control" placeholder="Enter Password" name="password" id="Password" required>
                 <span class="input-group-text" id="toggleNewPassword" style="cursor: pointer;">
                   <i class="bi bi-eye" id="toggleNewIcon"></i>
                 </span>
@@ -71,11 +77,8 @@
                 </span>
               </div>
 
-              <button type="submit" class="btn btn-danger w-100 mb-2">Save Password</button>
-
+              <button type="submit" class="btn btn-danger w-100 mb-2">Confirm</button>
             </form>
-
-
         </div>
     </main>
 

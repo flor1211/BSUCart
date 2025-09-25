@@ -1,3 +1,10 @@
+<?php
+    session_start();
+
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -79,8 +86,8 @@
         <div class="main-container d-flex flex-column justify-content-center align-items-center">
             <h3 class="mb-4 text-center">Login</h3>
         
-            <form action="homepage.php" method="POST" class="w-100">
-                <input type="text" class="form-control mb-3" placeholder="SR Code" name="SRcode" required>
+            <form action="../api/auth/login.php" method="POST" class="w-100">
+                <input type="text" class="form-control mb-3" placeholder="SR Code" name="srcode" required>
                 <!-- <input type="password" class="form-control mb-2" placeholder="Password" name="password" required> -->
                 <div class="input-group mb-4">
                 <input type="password" class="form-control" placeholder="Password" name="password" id="password" required>

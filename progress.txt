@@ -1,0 +1,5 @@
+9/25 11:30pm
+    sign up connected to database without verification code 
+
+9/26 12:45pm
+    log in connected to database without verification code
