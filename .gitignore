@@ -3,3 +3,4 @@ files directory.txt
 database.db
 routines.db
 progress.txt
+vendor/

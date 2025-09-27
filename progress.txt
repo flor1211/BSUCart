@@ -3,3 +3,9 @@
 
 9/26 12:45pm
     log in connected to database without verification code
+
+
+9/27
+    log in and sign up connected to Google API
+
+    

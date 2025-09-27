@@ -1,6 +1,11 @@
 <?php
+    
     session_start();
+    session_unset();
 
+    echo "<pre>";
+    print_r ($_SESSION);
+    echo "</pre>";
 
 ?>
 
@@ -87,7 +92,7 @@
             <h3 class="mb-4 text-center">Login</h3>
         
             <form action="../api/auth/login.php" method="POST" class="w-100">
-                <input type="text" class="form-control mb-3" placeholder="SR Code" name="srcode" required>
+                <input type="text" class="form-control mb-3" placeholder="Email" name="email" required>
                 <!-- <input type="password" class="form-control mb-2" placeholder="Password" name="password" required> -->
                 <div class="input-group mb-4">
                 <input type="password" class="form-control" placeholder="Password" name="password" id="password" required>
@@ -106,10 +111,10 @@
                 <span>OR</span>
                 </div>
 
-                <button type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
+                <a href="../api/auth/google.php" type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
                     <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
                     Log In with Google
-                </button>
+                </a>
             </form>
         
             <p class="text-center mt-2 small">

@@ -93,7 +93,7 @@
       
         // New Password toggle
         const toggleNewPassword = document.querySelector("#toggleNewPassword");
-        const newPasswordInput = document.querySelector("#newPassword");
+        const newPasswordInput = document.querySelector("#Password");
         const toggleNewIcon = document.querySelector("#toggleNewIcon");
 
         toggleNewPassword.addEventListener("click", () => {

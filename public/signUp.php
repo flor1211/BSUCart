@@ -2,7 +2,18 @@
 
     session_start();
 
+    echo "<pre>";
+    print_r ($_SESSION);
+    echo "</pre>";
+
     require_once __DIR__  . '/../controllers/AuthController.php';
+
+    $prefill = $_SESSION['google_signup'] ?? [
+        'firstname' => '',
+        'lastname'  => '',
+        'email'     => ''
+    ];
+
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 
@@ -111,10 +122,10 @@
           <span>OR</span>
           </div>
 
-          <button type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
+          <a href="../api/auth/google.php" type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
             <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
             Sign Up with Google
-          </button>
+          </a>
         </form>
 
             <p class="text-center small">
