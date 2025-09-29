@@ -4,3 +4,4 @@ database.db
 routines.db
 progress.txt
 vendor/
+db.db
