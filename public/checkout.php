@@ -30,6 +30,10 @@ main .form-check-label {
   font-family: "Roboto", sans-serif;
 }
 
+.custom-body {
+  padding: 25px;  /* adjust padding here */
+}
+
 /* Order summary images */
 #order_summary img {
   border-radius: 6px;
@@ -90,6 +94,7 @@ main .form-check-label {
   font-size: 1rem;
   color: #090909ff;
 }
+
 </style>
 </head>
 
@@ -104,7 +109,7 @@ main .form-check-label {
 
       <!-- PERSONAL INFO -->
       <div id="personal_info" class="card shadow-sm mb-4">
-        <div class="card-body">
+        <div class="card-body custom-body">
           <h5 class="card-title fw-bold">Personal Information</h5>
           <form class="row g-3 needs-validation" novalidate>
             <div class="col-md-6">
@@ -137,34 +142,77 @@ main .form-check-label {
       </div>
 
       <!-- PICKUP SCHEDULE -->
-      <div id="pickup_schedule" class="card shadow-sm mb-4">
-        <div class="card-body">
-          <h5 class="card-title fw-bold">Pick up Schedule</h5>
-          <form class="row g-3 needs-validation" novalidate>
-            <div class="col-md-6">
-              <input type="date" class="form-control custom-date" required>
-              <div class="invalid-feedback">Please select a date.</div>
-            </div>
-            <div class="col-md-6">
-              <input type="time" class="form-control custom-date" required>
-              <div class="invalid-feedback">Please select a time.</div>
-            </div>
-            <div class="col-12">
-              <input type="text" class="form-control" placeholder="Note">
-            </div>
-          </form>
+<div id="pickup_schedule" class="card shadow-sm mb-4">
+  <div class="card-body custom-body">
+    <h5 class="card-title fw-bold mb-3">Pick up Schedule</h5>
+    <form class="row g-3 needs-validation" novalidate>
+      
+      <!-- Date Picker -->
+      <div class="col-md-6">
+        <label for="pickupDate" class="form-label fw-semibold">Select Date</label>
+        <div class="input-group">
+          <span class="input-group-text bg-light"><i class="bi bi-calendar-event"></i></span>
+          <input type="text" id="pickupDate" class="form-control flatpickr-date" placeholder="Choose a date" required>
+          <div class="invalid-feedback">Please select a date.</div>
         </div>
       </div>
 
+      <!-- Time Picker -->
+      <div class="col-md-6">
+  <label for="pickupTime" class="form-label fw-semibold">Select Time</label>
+  <div class="input-group">
+    <span class="input-group-text bg-light"><i class="bi bi-clock"></i></span>
+    <select id="pickupTime" class="form-select" required>
+      <option value="">Choose a time</option>
+      <!-- Morning -->
+      <option>8:00 AM</option>
+      <option>8:30 AM</option>
+      <option>9:00 AM</option>
+      <option>9:30 AM</option>
+      <option>10:00 AM</option>
+      <option>10:30 AM</option>
+      <option>11:00 AM</option>
+      <option>11:30 AM</option>
+      <!-- Afternoon -->
+      <option>12:00 PM</option>
+      <option>12:30 PM</option>
+      <option>1:00 PM</option>
+      <option>1:30 PM</option>
+      <option>2:00 PM</option>
+      <option>2:30 PM</option>
+      <option>3:00 PM</option>
+      <option>3:30 PM</option>
+      <option>4:00 PM</option>
+      <option>4:30 PM</option>
+      <option>5:00 PM</option>
+      <option>5:30 PM</option>
+      <!-- Extend as needed -->
+    </select>
+    <div class="invalid-feedback">Please select a time.</div>
+  </div>
+</div>
+
+
+      <!-- Note -->
+      <div class="col-12">
+        <label for="pickupNote" class="form-label fw-semibold">Note (optional)</label>
+        <textarea id="pickupNote" class="form-control" rows="2" placeholder="Any special instructions..."></textarea>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+
       <!-- PAYMENT METHOD -->
       <div id="payment_method" class="card shadow-sm">
-        <div class="card-body">
+        <div class="card-body custom-body">
           <h5 class="card-title fw-bold">Payment Method</h5>
           <form class="needs-validation" novalidate>
             <div class="form-check form-check-inline mt-2">
               <input class="form-check-input" type="radio" name="payment" id="online" required>
               <label class="form-check-label" for="online">
-                <i class="bi bi-paypal"></i> Online Payment
+                <i class="bi bi-credit-card-2-front"></i> Online Payment
               </label>
               <div class="invalid-feedback">Please choose a payment method.</div>
             </div>
@@ -183,7 +231,7 @@ main .form-check-label {
     <div class="col-lg-4">
       <!-- ORDER SUMMARY -->
       <div id="order_summary" class="card shadow-sm mb-4">
-        <div class="card-body">
+        <div class="card-body custom-body">
           <h5 class="card-title fw-bold">Order Summary</h5>
 
           <!-- Sample Items -->
@@ -227,7 +275,7 @@ main .form-check-label {
 
       <!-- CONFIRM ORDER -->
       <div id="confirm_order" class="card shadow-sm">
-        <div class="card-body">
+        <div class="card-body custom-body">
           <div class="d-flex justify-content-between fw-semibold mt-2">
             <span>Sub Total:</span>
             <span>₱1020.00</span>
@@ -264,6 +312,31 @@ main .form-check-label {
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+  // Initialize Flatpickr
+flatpickr("#pickupDate", {
+  dateFormat: "F j, Y", // Example: October 1, 2025
+  minDate: "today",
+});
+
+flatpickr("#pickupTime", {
+  enableTime: true,
+  noCalendar: true,
+  dateFormat: "h:i K", // Example: 1:45 PM
+  time_24hr: false,
+});
+
+</script>
+  
   <script>
   // Bootstrap validation + custom thank you logic
   document.getElementById("confirmBtn").addEventListener("click", function () {
