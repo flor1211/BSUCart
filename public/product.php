@@ -216,6 +216,93 @@
        color: #fff;
       }
 
+      .product-card {
+       background: #fff;
+       border-radius: 12px;
+       padding: 15px;
+       height: 100%;
+       display: flex;
+       flex-direction: column;
+       justify-content: flex-start;
+       box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+       transition: all 0.3s ease;
+       border: 1px solid transparent;
+      }
+
+      .produc t-card:hover {
+        transform: translateY(-5px) scale(1.02); 
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        border-color: #eee; 
+      }
+
+      .product-card img {
+        max-height: 180px;
+        object-fit: contain;
+        margin-bottom: 10px;
+        transition: transform 0.3s ease;
+      }
+
+      .product-card:hover img {
+        transform: scale(1.05); 
+      }
+
+      .product-info {
+        text-align: left;
+      }
+
+      .product-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 5px 0;
+      }
+
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .product-price {
+        font-size: 1rem;
+        font-weight: bold;
+        color: #b10000;
+        margin: 0;
+      }
+
+      .buy-btn {
+        background: #b10000;
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: none;
+        border-radius: 6px;   
+        padding: 8px 0;
+        width: 100%;
+        transition: background 0.3s ease, transform 0.2s ease;
+      }
+
+      .buy-btn:hover {
+        background: #8a0000;
+        color: #fff;
+        transform: scale(1.02);
+      }
+      .cart-btn {
+        border: 2px solid #b10000;
+        color: #b10000;
+        background: transparent;
+        padding: 5px 10px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+      }
+
+      .cart-btn:hover {
+        background: #b10000;
+        color: #fff;
+      }
+
+
     </style>
 
 </head>
@@ -341,41 +428,98 @@
         <!-- YOU MIGHT ALSO LIKE -->
         <div class="section-box">
           <h4 class="mb-3"><strong>You might also like</strong></h4>
+          
           <div class="scroll-row">
-            <div class="col-6 col-md-3">
-              <div class="card text-center shadow-sm">
-                <img src="assets/images/CollegeSkirt.jpg" class="card-img-top" alt="College Skirt">
-                <div class="card-body p-2"><small>College Skirt</small></div>
+            <!-- Product Card: College Skirt -->
+            <div class="product-card h-100">
+              <img src="assets/images/CollegeSkirt.jpg" alt="College Skirt" class="img-fluid">
+              <div class="product-info">
+                <h6 class="product-title">College Skirt</h6>
+                <div class="price-row">
+                  <p class="product-price">₱315.00</p>
+                  <div class="buttons">
+                    <button class="btn btn-danger btn-sm">Buy</button>
+                    <button class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-cart-plus"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
-              <div class="card text-center shadow-sm">
-                <img src="assets/images/CollegePE.jpg" class="card-img-top" alt="PE Uniform">
-                <div class="card-body p-2"><small>PE Uniforms</small></div>
+
+            <!-- Product Card: PE Uniform -->
+            <div class="product-card h-100">
+              <img src="assets/images/CollegePE.jpg" alt="PE Uniform" class="img-fluid">
+              <div class="product-info">
+                <h6 class="product-title">PE Uniform</h6>
+                <div class="price-row">
+                  <p class="product-price">₱400.00</p>
+                  <div class="buttons">
+                    <button class="btn btn-danger btn-sm">Buy</button>
+                    <button class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-cart-plus"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
-              <div class="card text-center shadow-sm">
-                <img src="assets/images/CollegeID.jpg" class="card-img-top" alt="ID Lace">
-                <div class="card-body p-2"><small>ID Lace</small></div>
+
+            <!-- Product Card: ID Lace -->
+            <div class="product-card h-100">
+              <img src="assets/images/CollegePE.jpg" alt="ID Lace" class="img-fluid">
+              <div class="product-info">
+                <h6 class="product-title">ID Lace</h6>
+                <div class="price-row">
+                  <p class="product-price">₱70.00</p>
+                  <div class="buttons">
+                    <button class="btn btn-danger btn-sm">Buy</button>
+                    <button class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-cart-plus"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
-              <div class="card text-center shadow-sm">
-                <img src="assets/images/JuteBag.jpg" class="card-img-top" alt="Jute Bag">
-                <div class="card-body p-2"><small>Jute Bag</small></div>
+
+            <!-- Product Card: Jute Bag -->
+            <div class="product-card h-100">
+              <img src="assets/images/CollegePE.jpg" alt="Jute Bag" class="img-fluid">
+              <div class="product-info">
+                <h6 class="product-title">Jute Bag</h6>
+                <div class="price-row">
+                  <p class="product-price">₱120.00</p>
+                  <div class="buttons">
+                    <button class="btn btn-danger btn-sm">Buy</button>
+                    <button class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-cart-plus"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
-              <div class="card text-center shadow-sm">
-                <img src="assets/images/CollegeBottle.jpg" class="card-img-top" alt="College Bottle">
-                <div class="card-body p-2"><small>Vacuum Tumbler</small></div>
+
+            <!-- Product Card: Vacuum Tumbler -->
+            <div class="product-card h-100">
+              <img src="assets/images/CollegePE.jpg" alt="Vacuum Tumbler" class="img-fluid">
+              <div class="product-info">
+                <h6 class="product-title">Vacuum Tumbler</h6>
+                <div class="price-row">
+                  <p class="product-price">₱250.00</p>
+                  <div class="buttons">
+                    <button class="btn btn-danger btn-sm">Buy</button>
+                    <button class="btn btn-outline-danger btn-sm">
+                      <i class="bi bi-cart-plus"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-            
           </div>
         </div>
 
+
+          </div>
+        </div>
 
       </div>
     </main>
