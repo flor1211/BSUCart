@@ -15,5 +15,6 @@
 
     done fetching Product Info, product.php?id=
 
-    
+    $ composer require vlucas/phpdotenv
+    $ composer require google/apiclient
     
