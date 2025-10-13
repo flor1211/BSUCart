@@ -1,3 +1,4 @@
 .env
 progress.txt
 db.db
+vendor/
