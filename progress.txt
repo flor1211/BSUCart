@@ -1,0 +1,20 @@
+9/25 11:30pm
+    sign up connected to database without verification code 
+
+9/26 12:45pm
+    log in connected to database without verification code
+
+
+9/27
+    log in and sign up connected to Google API
+
+    
+10/13
+    done fetching Categories to ADD PRODUCT
+    done adding products
+
+    done fetching Product Info, product.php?id=
+
+    $ composer require vlucas/phpdotenv
+    $ composer require google/apiclient
+    

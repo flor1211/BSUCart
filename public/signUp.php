@@ -1,3 +1,35 @@
+<?php
+
+    session_start();
+
+    echo "<pre>";
+    print_r ($_SESSION);
+    echo "</pre>";
+
+    require_once __DIR__  . '/../controllers/AuthController.php';
+
+    $prefill = $_SESSION['google_signup'] ?? [
+        'firstname' => '',
+        'lastname'  => '',
+        'email'     => ''
+    ];
+
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+
+      $_SESSION['srcode'] = $_POST['srcode'];
+      $_SESSION['lastname'] = $_POST['lastname'];
+      $_SESSION['firstname'] = $_POST['firstname'];
+      $_SESSION['email'] = $_POST['email'];
+      $_SESSION['mobilenum'] = $_POST['mobilenum'];
+
+      header("Location: signup/createPassword.php");
+      exit;
+   
+    }
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,33 +110,22 @@
     <main>
       <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
         <h3 class="mb-4 text-center">Create an Account</h3>
-        <form action="signup/verifyCode.php" method="POST" class="w-100">
+        <form action="#" method="POST" class="w-100">
           <input type="text" class="form-control mb-3" name="firstname" placeholder="First Name" required>
           <input type="text" class="form-control mb-2" name="lastname" placeholder="Last Name" required>
           <input type="text" class="form-control mb-3" name="srcode" placeholder="SR-Code" required>
           <input type="text" class="form-control mb-3" name="mobilenum" placeholder="Mobile Number (09xxxxxxxxx)" required>
           <input type="email" class="form-control mb-3" name="email" placeholder="Email" required>
-
-          <!-- <div class="input-group">
-            <input type="text" placeholder="Mobile Number" required>
-            <button type="button" class="verify-btn">VERIFY</button>
-          </div>
-
-          <div class="input-group">
-            <input type="email" placeholder="Email" required>
-            <button type="button" class="verify-btn">VERIFY</button>
-          </div> -->
-
           <button type="submit" class="btn btn-danger w-100 mb-1">Sign Up</button>
 
           <div class="divider my-3">
           <span>OR</span>
           </div>
 
-          <button type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
+          <a href="../api/auth/google.php" type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
             <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
             Sign Up with Google
-          </button>
+          </a>
         </form>
 
             <p class="text-center small">

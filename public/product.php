@@ -1,3 +1,43 @@
+<?php
+
+  require_once __DIR__ . '/../controllers/ProductController.php';
+  require_once __DIR__ . '/../config/helpers.php';
+
+  $controller = new ProductController();
+  $product = $controller->fetchProductbyId($_GET['id']);
+
+  if (!$product['success']){
+    echo"aaa";
+    return;
+  }
+  
+  // var_dump($rows);
+  // exit();
+
+  $name = $product['data']['product_name']; 
+  $description = $product['data']['product_description']; 
+  $category = $product['data']['category_id']; 
+
+  $imagesData = $controller->fetchProductImagebyId($_GET['id']);
+  $images = [];
+
+  if ($imagesData['success'] && isset($imagesData['data']['data'])) {
+      foreach ($imagesData['data']['data'] as $img) {
+          $images[] = $img['image'];
+      }
+  }
+
+  $variationData = $controller->fetchProductVariationbyId($_GET['id']);
+
+  if (!$variationData['success']) {
+      echo "aaa";
+      return;
+  }
+
+  $variations = $variationData['data'];
+  
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,11 +75,21 @@
         z-index: 2;
       }
       
+      .product-image {
+        width: 100%;
+        height: 450px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f8f8f8;
+        border-radius: 10px;
+        overflow: hidden;
+      }
 
       .product-image img {
         width: 100%;
-        max-height: 500px;
-        object-fit: contain;
+        height: 100%;
+        object-fit: contain; 
         border-radius: 10px;
       }
 
@@ -216,6 +266,12 @@
        color: #fff;
       }
 
+      input[type=number]::-webkit-inner-spin-button,
+      input[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
       .product-card {
        background: #fff;
        border-radius: 12px;
@@ -319,47 +375,61 @@
             <!-- Left: Image -->
             <div class="col-lg-5">
               <div class="product-image">
-                <img id="mainProductImage" src="assets/images/CollegeBlouse.jpg" alt="College Blouse">
+                <!-- <img id="mainProductImage" src="assets/images/CollegeBlouse.jpg" alt="College Blouse"> -->
+                <img id="mainProductImage" src="<?= image($images[0]) ?>" alt="Product Image">
               </div>
             </div>
 
             <!-- Right: Info -->
             <div class="col-lg-7 product-info">
-              <h3>Women’s Classic Fit College Uniform Blouse in Premium Cotton Fabric</h3>
-              <p class="text-muted">A timeless staple for campus life, this Classic Fit College Uniform Blouse is crafted from premium cotton fabric for all-day comfort and durability.</p>
+              <h3><?= htmlspecialchars($name) ?></h3>
+              <p class="text-muted">Short Description</p>
 
               <!-- Thumbnails -->
               <div class="d-flex gap-2 mb-3">
-                <img src="assets/images/CollegeBlouse.jpg" class="thumb-img" data-src="assets/images/CollegeBlouse.jpg" alt="College Blouse">
-                <img src="assets/images/BlouseSizes.png" class="thumb-img" data-src="assets/images/BlouseSizes.png" alt="Blouse Sizes">
+                  <?php foreach ($images as $imgBlob): ?>
+                      <img src="<?= image($imgBlob) ?>" class="thumb-img" data-src="<?= image($imgBlob) ?>" alt="Product Image">
+                  <?php endforeach; ?>
               </div>
 
-              <h4 id="productPrice">₱315.00</h4>
+              <h4 id="productPrice"></h4>
 
-              <!-- Sizes -->
-              <div class="mb-3">
-                <label class="fw-bold d-block mb-2">Select Size</label>
-                <div class="d-flex flex-wrap gap-2">
-                  <button type="button" class="btn btn-outline-dark size-btn active" data-price="315">S</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="380">M</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="380">L</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="380">XL</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="415">2XL</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="415">3XL</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="415">4XL</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="485">5XL</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="485">6XL</button>
-                  <button type="button" class="btn btn-outline-dark size-btn" data-price="485">Special</button>
-                </div>
-              </div>
+              <?php
+                if ($variationData['success'] && !empty($variationData['data'])):
+                ?>
+                  <!-- Variation -->
+                  <div class="mb-3">
+                    <label class="fw-bold d-block mb-2">Select Variation</label>
+                    <div class="d-flex flex-wrap gap-2">
+                      <?php foreach ($variationData['data'] as $index => $variation): ?>
+                        <?php $isOutofStock = $variation['stock'] <= 0; ?>
+                        <button 
+                          type="button" 
+                          class="btn btn-outline-dark size-btn" 
+                          data-id="<?= htmlspecialchars($variation['id']) ?>"
+                          data-price="<?= htmlspecialchars($variation['price']) ?>"
+                          data-stock="<?= htmlspecialchars($variation['stock']) ?>"
+                          <?= $isOutofStock ? 'disabled style="opacity:0.6; cursor:not-allowed;"' : '' ?>
+                        >
+                          <?= htmlspecialchars($variation['name']) ?>
+                        </button>
+                      <?php endforeach; ?>
+                    </div>
+                  </div>
+              <?php else: ?>
+                <p class="text-muted">No variations available for this product.</p>
+              <?php endif; ?>
 
-               <!-- Quantity Selector -->
+
+               <!-- Quantity Selector & Stock-->
               <div class="quantity-selector">
                 <label for="quantity">Quantity</label>
                 <button type="button" class="qty-btn" onclick="decreaseQty()">-</button>
                 <input type="number" id="quantity" value="1" min="1">
                 <button type="button" class="qty-btn" onclick="increaseQty()">+</button>
+                <span class= "text-muted mx-3" id="productStock">Select a variation</label>
               </div>
+
 
                <!-- Buttons -->
               <button type="button" class="btn btn-buy">Buy this item</button>
@@ -369,7 +439,15 @@
         </div>
 
         <!-- DESCRIPTION SECTION -->
+
         <div class="section-box desc-box">
+          <h5 class="">Description</h5>
+          <div class = "m-2">
+            <?php echo $description ?>
+          </div>
+
+        </div>
+        <!-- <div class="section-box desc-box">
           <h5 class="">Description</h5>
           <p>The Women’s Classic Fit College Uniform Blouse is designed to combine comfort, durability, and a polished appearance, making it the perfect choice for everyday campus wear. Made from premium cotton fabric, this blouse ensures breathability and ease of movement while maintaining a professional look that meets academic standards.</p>
           <ul>
@@ -384,7 +462,7 @@
             <li>Button-down front closure</li>
             <li>Tailored seams for a polished finish</li>
           </ul>
-        </div>
+        </div> -->
 
         <!-- DESCRIPTION SECTION -->
         <!-- <div class="section-box desc-box">
@@ -536,31 +614,23 @@
       document.addEventListener('DOMContentLoaded', function () {
         const sizeBtns = document.querySelectorAll('.size-btn');
         const priceEl = document.getElementById('productPrice');
+        const stockEl = document.getElementById('productStock')
 
-        // Size button handler
+        // Variation button handler
         sizeBtns.forEach(btn => {
           btn.addEventListener('click', function () {
             sizeBtns.forEach(b => b.classList.remove('active'));
             this.classList.add('active');
             const price = this.dataset.price;
-            if (price) priceEl.textContent = "₱" + price + ".00";
+            const stock = this.dataset.stock;
+            if (price) priceEl.textContent = "₱" + price ;
+
+            if (stock > 0) {
+              stockEl.textContent = stock  + " stocks available";
+            } else {
+              stockEl.textContent = "Out of stock";
+            }
           });
-        });
-
-        // Buy / Add buttons
-        const buyBtn = document.querySelector('.btn-buy');
-        const cartBtn = document.querySelector('.btn-cart');
-
-        if (buyBtn) buyBtn.addEventListener('click', function () {
-          const active = document.querySelector('.size-btn.active');
-          const size = active ? active.textContent.trim() : 'N/A';
-          alert('Proceeding to buy — Size: ' + size + ' — ' + priceEl.textContent);
-        });
-
-        if (cartBtn) cartBtn.addEventListener('click', function () {
-          const active = document.querySelector('.size-btn.active');
-          const size = active ? active.textContent.trim() : 'N/A';
-          alert('Added to cart — Size: ' + size + ' — ' + priceEl.textContent);
         });
 
         // Thumbnail switcher

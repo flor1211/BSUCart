@@ -1,4 +1,5 @@
-files directory.txt
 .env
-database.db
-routines.db
+progress.txt
+db.db
+vendor/
+

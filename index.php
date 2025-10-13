@@ -19,5 +19,7 @@
     <a class="btn btn-dark" href="public/homepage.php">Homepage</a>
     <a class="btn btn-warning" href="public/product.php">Products</a>
     <a class="btn btn-primary" href="public/cart.php">Cart</a>
+
+    <a class="btn btn-secondary" href="public/admin/dashboard.php">Admin</a>
 </body>
 </html>
