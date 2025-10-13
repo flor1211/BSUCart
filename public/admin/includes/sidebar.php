@@ -34,41 +34,13 @@
                     <!-- Dropdown Menu-->
                     <ul class="sidebar-dropdown">
                         <li class="nav-item">
-                            <a class="nav-link dropdown-title">Products</a>
+                            <a class="nav-link dropdown-title">Product</a>
                         </li>
                         <li class="nav-item">
-                            <a href="../admin/products.php" class="nav-link dropdown-link">My Products</a>
+                            <a href="../admin/products.php" class="nav-link dropdown-link">Products</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link dropdown-link">Cloud Solutions</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link dropdown-link">Mobile Apps</a>
-                        </li>
-                    </ul>
-                </li>
-
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <span class="material-symbols-rounded">notifications</span>
-                        <span class="nav-label">Notifications</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Notifications</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <span class="material-symbols-rounded">local_library</span>
-                        <span class="nav-label">Resources</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Resources</a>
+                            <a href="../admin/categories.php" class="nav-link dropdown-link">Categories</a>
                         </li>
                     </ul>
                 </li>
@@ -76,37 +48,72 @@
                 <li class="nav-item dropdown-container">
                     <a href="#" class="nav-link sidebar-dropdown-toggle">
                         <span class="material-symbols-rounded">star</span>
-                        <span class="nav-label">Bookmarks</span>
+                        <span class="nav-label">Order</span>
                         <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
                     </a>
                     <!-- Dropdown Menu-->
                     <ul class="sidebar-dropdown">
                         <li class="nav-item">
-                            <a class="nav-link dropdown-title">Bookmarks</a>
+                            <a class="nav-link dropdown-title">Order</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link dropdown-link">IT Consulting</a>
+                            <a href="../admin/orderlogging.php" class="nav-link dropdown-link">Order Logging</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link dropdown-link">Cloud Solutions</a>
+                            <a href="#" class="nav-link dropdown-link">View Orders</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link dropdown-link">Mobile Apps</a>
+                            <a href="#" class="nav-link dropdown-link">Transactions</a>
+                        </li>
+                    </ul>
+                </li>
+                <!-- Dropdown-->
+                <li class="nav-item dropdown-container">
+                    <a href="#" class="nav-link sidebar-dropdown-toggle">
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="nav-label">Users</span>
+                        <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
+                    </a>
+                    <!-- Dropdown Menu-->
+                    <ul class="sidebar-dropdown">
+                        <li class="nav-item">
+                            <a class="nav-link dropdown-title">Users</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../admin/users.php" class="nav-link dropdown-link">Student</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link dropdown-link">Staff</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link dropdown-link">Admin</a>
                         </li>
                     </ul>
                 </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link">
-                        <span class="material-symbols-rounded">extension</span>
-                        <span class="nav-label">Extension</span>
+                        <span class="material-symbols-rounded">notifications</span>
+                        <span class="nav-label">Analytics</span>
                     </a>
                     <!-- Dropdown Menu-->
                     <ul class="sidebar-dropdown">
                         <li class="nav-item">
-                            <a class="nav-link dropdown-title">Extension</a>
+                            <a class="nav-link dropdown-title">Analytics</a>
                         </li>
                     </ul>
                 </li>
+                <!-- <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="material-symbols-rounded">extension</span>
+                        <span class="nav-label">Order</span>
+                    </a>
+                    <Dropdown Menu
+                    <ul class="sidebar-dropdown">
+                        <li class="nav-item">
+                            <a class="nav-link dropdown-title">Order</a>
+                        </li>
+                    </ul>
+                </li> -->
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <span class="material-symbols-rounded">settings</span>
@@ -137,7 +144,7 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
+                    <a href="../homepage.php" class="nav-link">
                         <span class="material-symbols-rounded">logout</span>
                         <span class="nav-label">Sign Out</span>
                     </a>
