@@ -9,3 +9,11 @@
     log in and sign up connected to Google API
 
     
+10/13
+    done fetching Categories to ADD PRODUCT
+    done adding products
+
+    done fetching Product Info, product.php?id=
+
+    
+    

@@ -31,7 +31,7 @@
 
         public function createAccount($srcode, $password, $lname, $fname, $email, $mobile){
             $stmt = $this->conn->prepare("CALL createAccount(?, ?, ?, ?, ?, ?)");
-            return $stmt->execute([$srcode, $password, $lname, $fname, $email, $mobile]);;
+            return $stmt->execute([$srcode, $password, $lname, $fname, $email, $mobile]);
         }
 
         public function createAccountGoogle($srcode, $lname, $fname, $email, $mobile, $googleID){
