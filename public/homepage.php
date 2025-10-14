@@ -8,6 +8,21 @@
   echo "</pre>";
 
 
+  require_once __DIR__ . '/../controllers/CategoryController.php';
+  // require_once __DIR__ . '/../controllers/ProductController.php';
+  require_once __DIR__ . '/../config/helpers.php';
+
+  $categoryController = new CategoryController();
+  $category = $categoryController->fetchCategories();
+
+  if (!$category['success']){
+      echo $category['message'];
+      return;
+  }
+
+  
+
+
 
 ?>
 
@@ -367,30 +382,16 @@
     <section class="shop-category">
       <h3 class="section-title">SHOP BY CATEGORY</h3>
       <div class="category-row">
-        <div class="category-card">
-          <a href="products.php?category=uniform" class="category-link" aria-label="Uniforms & Textile">
-            <img src="assets/images/uniform.jpg" alt="Uniforms & Textile">
-            <p>Uniforms & Textile</p>
-          </a>
-        </div>
-        <div class="category-card">
-          <a href="products.php?category=pins" class="category-link" aria-label="Pins & ID Lace">
-            <img src="assets/images/pins.jpg" alt="Pins & ID Lace">
-            <p>Pins & ID Lace</p>
-          </a>
-        </div>
-        <div class="category-card">
-          <a href="products.php?category=accessories" class="category-link" aria-label="Accessories">
-            <img src="assets/images/accessories.jpg" alt="Accessories">
-            <p>Accessories</p>
-          </a>
-        </div>
-        <div class="category-card">
-          <a href="products.php?category=essentials" class="category-link" aria-label="Student Essential">
-            <img src="assets/images/student_essential.jpg" alt="Student Essential">
-            <p>Student Essential</p>
-          </a>
-        </div>
+
+        <?php foreach($category['data'] as $cat): ?>
+          <div class="category-card">
+            <a href="products.php" class="category-link" aria-label="<?= $cat['category_name'] ?>">
+              <img src="<?= image($cat['category_image']) ?>" alt="<?= $cat['category_name'] ?>">
+              <p><?= $cat['category_name'] ?></p>
+            </a>
+          </div>
+        <?php endforeach; ?>          
+
       </div>
     </section>
 

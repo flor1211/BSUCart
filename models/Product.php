@@ -50,6 +50,13 @@
             $variation = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
             return $variation;
         }
+
+        public function getProductsperCategory(){
+            $stmt = $this->conn->prepare("CALL getProductsperCategory()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
     }
 
 ?>

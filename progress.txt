@@ -21,3 +21,14 @@
 10/13
     fix main
     update admin files
+
+    fix product.php, add backend
+
+** not merged
+ryan: sales.php
+pauleen: adminacc.php
+
+
+10/14
+    fix products.php, add backend
+    fix frontpage.php, add backend to Categories

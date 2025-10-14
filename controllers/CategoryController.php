@@ -43,10 +43,14 @@
         public function fetchCategories(){
             // fetch all categories
             $categories = $this->categoryModel->getAllCategories();
-            if ($categories){
-                return ['success' => true, 'data' => $categories];
+
+            if (!$categories){
+                return ['success' => false, 'message' => 'There is no categories available.'];
             }
 
+            return ['success' => true, 'data' => $categories];
+
+            
             
         }
 

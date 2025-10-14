@@ -108,5 +108,15 @@
 
             return ['success' => true, 'data' => $variation];
         }
+
+        public function fetchProductperCategory(){
+            $products = $this->productModel->getProductsperCategory();
+
+            if (!$products) {
+                return ['success' => false, 'message' => 'There is no available product on this category.'];
+            }
+
+            return ['success' => true, 'data' => $products];
+        }
     }
 ?>

@@ -7,10 +7,10 @@
   $product = $controller->fetchProductbyId($_GET['id']);
 
   if (!$product['success']){
-    echo"aaa";
+    echo $product['message'];
     return;
   }
-  
+
   // var_dump($rows);
   // exit();
 
@@ -30,9 +30,11 @@
   $variationData = $controller->fetchProductVariationbyId($_GET['id']);
 
   if (!$variationData['success']) {
-      echo "aaa";
+      echo "No variations";
       return;
   }
+
+  
 
   $variations = $variationData['data'];
   
@@ -77,7 +79,7 @@
       
       .product-image {
         width: 100%;
-        height: 450px;
+        height: auto;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -132,8 +134,10 @@
         padding: 10px;
         margin-bottom: 10px;
       }
+      
       .btn-buy:hover {
         background: #8a0000;
+        color: white;
       }
 
       .btn-cart {
@@ -147,7 +151,8 @@
       }
       
       .btn-cart:hover {
-        background: #f5f5f5;
+        background: #8a0000;
+        color: white;
       }
 
       .desc-box h5 {
@@ -183,7 +188,6 @@
       }
       .card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
       }
       .card-body small {
         font-weight: bold;
@@ -285,7 +289,7 @@
        border: 1px solid transparent;
       }
 
-      .produc t-card:hover {
+      .product-card:hover {
         transform: translateY(-5px) scale(1.02); 
         box-shadow: 0 8px 20px rgba(0,0,0,0.15);
         border-color: #eee; 
@@ -296,10 +300,6 @@
         object-fit: contain;
         margin-bottom: 10px;
         transition: transform 0.3s ease;
-      }
-
-      .product-card:hover img {
-        transform: scale(1.05); 
       }
 
       .product-info {
@@ -376,7 +376,7 @@
             <div class="col-lg-5">
               <div class="product-image">
                 <!-- <img id="mainProductImage" src="assets/images/CollegeBlouse.jpg" alt="College Blouse"> -->
-                <img id="mainProductImage" src="<?= image($images[0]) ?>" alt="Product Image">
+                <img id="mainProductImage" src="<?= image($images[0] ?? null) ?>" alt="Product Image">
               </div>
             </div>
 
@@ -387,9 +387,9 @@
 
               <!-- Thumbnails -->
               <div class="d-flex gap-2 mb-3">
-                  <?php foreach ($images as $imgBlob): ?>
-                      <img src="<?= image($imgBlob) ?>" class="thumb-img" data-src="<?= image($imgBlob) ?>" alt="Product Image">
-                  <?php endforeach; ?>
+                <?php foreach ($images as $imgBlob): ?>
+                    <img src="<?= image($imgBlob) ?>" class="thumb-img" data-src="<?= image($imgBlob) ?>" alt="Product Image">
+                <?php endforeach; ?>
               </div>
 
               <h4 id="productPrice"></h4>
