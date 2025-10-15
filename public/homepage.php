@@ -13,7 +13,7 @@
   require_once __DIR__ . '/../config/helpers.php';
 
   $categoryController = new CategoryController();
-  $category = $categoryController->fetchCategories();
+  $category = $categoryController->fetchCategorieswithImage();
 
   if (!$category['success']){
       echo $category['message'];

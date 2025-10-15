@@ -57,6 +57,13 @@
             $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
             return $data;
         }
+
+        public function getAdminProducts(){
+            $stmt = $this->conn->prepare("CALL getAdminProducts()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
     }
 
 ?>

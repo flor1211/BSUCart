@@ -48,10 +48,31 @@
                 return ['success' => false, 'message' => 'There is no categories available.'];
             }
 
-            return ['success' => true, 'data' => $categories];
+            return ['success' => true, 'data' => $categories]; 
+            
+        }
 
+        
+        public function fetchCategorieswithImage(){
+            // fetch all categories with image
+            $categories = $this->categoryModel->getAllCategorieswithImage();
+
+            if (!$categories){
+                return ['success' => false, 'message' => 'There is no categories available.'];
+            }
+
+            return ['success' => true, 'data' => $categories]; 
             
-            
+        }
+        
+        public function fetchAdminCategories(){
+            $categories = $this->categoryModel->getAdminCategories();
+
+            if (!$categories) {
+                return ['success' => false, 'message' => 'There is no categories available.'];
+            }
+
+            return ['success' => true, 'data' => $categories];
         }
 
 

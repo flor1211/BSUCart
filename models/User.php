@@ -39,6 +39,20 @@
             return $stmt->execute([$srcode, $lname, $fname, $email, $mobile, $googleID]);
         }
 
+
+
+        // UserController
+
+        public function getUserStudents(){
+            $stmt = $this->conn->prepare("CALL getUserStudents()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
+
+
+
     }
 
 ?>

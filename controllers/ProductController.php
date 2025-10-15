@@ -118,5 +118,15 @@
 
             return ['success' => true, 'data' => $products];
         }
+
+        public function fetchAdminProducts(){
+            $products = $this->productModel->getAdminProducts();
+
+            if (!$products) {
+                return ['success' => false, 'message' => 'There is no products available.'];
+            }
+
+            return ['success' => true, 'data' => $products];
+        }
     }
 ?>
