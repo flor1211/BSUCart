@@ -80,7 +80,7 @@
                             <a class="nav-link dropdown-title">Users</a>
                         </li>
                         <li class="nav-item">
-                            <a href="../admin/users.php" class="nav-link dropdown-link">Student</a>
+                            <a href="../admin/students.php" class="nav-link dropdown-link">Student</a>
                         </li>
                         <li class="nav-item">
                             <a href="#" class="nav-link dropdown-link">Staff</a>

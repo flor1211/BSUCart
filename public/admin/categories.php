@@ -18,6 +18,9 @@
     <!-- TinyMCE CDN -->
     <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
+    <!-- DataTables css -->
+    <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
     <style>
         .content {
@@ -51,15 +54,27 @@
                         <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
                     </button>
                     <div class="vr mx-2"></div>
-                    <button class="btn btn-danger btn-sm " data-bs-toggle="modal" data-bs-target="#addProductModal">
-                        <i class="bi bi-plus-lg"></i><span> Add Categories</span>
+                    <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                        <i class="bi bi-plus-lg"></i><span> Add Category</span>
                     </button>
                 </div>
             </div>
 
             <div class="content">
-                <div class="container-fluid">
-                    <p class="text-white">This is inside the content area.</p>
+                <div class="container-fluid p-4">
+                    <table id="categoriesTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Category Name</th>
+                                <th>No. of Products</th>
+                                <!-- <th>Stocks Available</th> -->
+                                <th>Created at</th>
+                                <th>Actions</th> 
+                            </tr>
+                        </thead>
+                    </table>
                 </div>
             </div>
 
@@ -71,12 +86,116 @@
 
 
     <!-- Modals -->
-    <?php include "modal/manageProduct.php" ?>
     <?php include "modal/manageCategory.php" ?>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- DataTables and Buttons -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+
+    <!-- File generators -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+        
     <script src="../assets/js/admin.js"></script>
+
+
+    <!-- Display -->
+    <script>
+        $(document).ready(function() {
+            const table = $('#categoriesTable').DataTable({
+                ajax: {
+                    url: '../../api/admin/fetchAdminCategories.php',
+                    dataSrc: ''
+                },
+                columns: [
+                    {data: 'category_id'},
+                    {   
+                        data: 'category_image',
+                        render: function(data, type, row){
+                            return '<img src="'+data+'" width="60" height="60" class="rounded">';
+                        },
+                        orderable: false,
+                        searchable: false
+                    },
+                    {data: 'category_name'},
+                    {data: 'products'},
+                    {data: 'created_at'},
+                    {
+                        data: null,
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            return `
+                                <button class="btn btn-sm btn-primary me-1 editProduct" data-id="${row.category_id}">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger deleteProduct" data-id="${row.category_id}">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            `;
+                        }
+                    }
+                ],
+                dom: `
+                    <'row mb-3'
+                        <'col-sm-6 d-flex align-items-center'f>
+                        <'col-sm-6 text-end'B>
+                    >
+                    <'row'<'col-sm-12'tr>>
+                    <'row mt-3'
+                        <'col-sm-4 mt-2'l>
+                        <'col-sm-4 text-center'i>
+                        <'col-sm-4 mt-0 text-end'p>
+                    >
+                `,
+                lengthMenu: [[5, 10, 25, 50, 100], [5, 10, 25, 50, "All"]],
+                buttons: [
+                    { extend: 'excel', text: '<i class="bi bi-file-earmark-excel"></i> Excel', className: 'btn btn-success btn-sm me-2' },
+                    { extend: 'pdf', text: '<i class="bi bi-filetype-pdf"></i> PDF', className: 'btn btn-danger btn-sm me-2' },
+                    { extend: 'csv', text: '<i class="bi bi-filetype-csv"></i> CSV', className: 'btn btn-secondary btn-sm me-2' },
+                    // { extend: 'print', text: '<i class="bi bi-printer"></i> Print', className: 'btn btn-primary btn-sm me-2' },
+                    {
+                        extend: 'print',
+                        text: '<i class="bi bi-printer"></i> Print',
+                        className: 'btn btn-primary btn-sm me-2',
+                        exportOptions: {
+                            columns: [0, 2, 3, 4],
+                            stripHtml: false  
+                        },
+                        customize: function (win) {
+                            $(win.document.body).find('table')
+                                .addClass('table table-bordered table-striped')
+                                .css('width', '80%%');
+
+                            $(win.document.body).find('img').css({
+                                'width': '60px',
+                                'height': '60px',
+                                'border-radius': '0'
+                            });
+                        }
+                    },
+
+                    { extend: 'copy', text: '<i class="bi bi-clipboard"></i> Copy', className: 'btn btn-dark btn-sm' }
+                ]
+            });
+
+            $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
+            $('div.dataTables_filter input').addClass('form-control form-control-sm ms-2').attr('placeholder', 'Search...');
+        });
+
+        
+    </script>
+
+
 </body>
 </html>

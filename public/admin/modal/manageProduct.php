@@ -132,90 +132,6 @@
             </div>
             
         </form>
-
-        <!-- Image Upload -->
-        <script>
-            document.querySelectorAll('.image-slot-wrapper').forEach(wrapper => {
-            const slot = wrapper.querySelector('.image-slot');
-            const fileInput = slot.querySelector('input[type="file"]');
-            const plusIcon = slot.querySelector('.bi-plus-lg');
-            const removeBtn = wrapper.querySelector('.remove-btn');
-
-            // Open file dialog only if slot is empty
-            slot.addEventListener('click', () => {
-                if (!fileInput.value) {
-                fileInput.click();
-                }
-            });
-
-            // Preview uploaded image
-            fileInput.addEventListener('change', (event) => {
-                const file = event.target.files[0];
-                if (file) {
-                const allowedTypes = ["image/jpeg", "image/png", "image/gif"];
-                if (!allowedTypes.includes(file.type)) {
-                    alert("Only JPG, PNG, and GIF files are allowed.");
-                    fileInput.value = "";
-                    return;
-                }
-
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    slot.style.backgroundImage = `url(${e.target.result})`;
-                    slot.style.backgroundSize = 'cover';
-                    slot.style.backgroundPosition = 'center';
-                    plusIcon.style.display = 'none';
-                    removeBtn.classList.remove('d-none');
-                };
-                reader.readAsDataURL(file);
-                }
-            });
-
-            // Remove image
-            removeBtn.addEventListener('click', () => {
-                fileInput.value = "";
-                slot.style.backgroundImage = "none";
-                plusIcon.style.display = "block";
-                removeBtn.classList.add('d-none');
-            });
-            });
-        </script>
-
-        <!-- Variation --> 
-        <script>
-            const variationContainer = document.getElementById("variationContainer");
-            const addVariationBtn = document.getElementById("addVariation");
-
-            addVariationBtn.addEventListener("click", () => {
-                const variationRow = document.createElement("div");
-                variationRow.classList.add("d-flex", "gap-3", "align-items-end", "mb-3", "variation-row");
-
-                variationRow.innerHTML = `
-                    <div class="flex-grow-2">
-                        <input type="text" class="form-control shadow-sm" name="variationName[]" placeholder="Variation name" required>
-                    </div>
-                    <div class="flex-grow-1">
-                        <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
-                    </div>
-                    <div class="flex-grow-1">
-                        <input type="number" class="form-control shadow-sm" name="variationStock[]" placeholder="0" required>
-                    </div>
-                    <div style="width: 50px;">
-                        <button type="button" class="btn btn-danger w-100 remove-variation">
-                            <i class="bi bi-trash"></i>
-                        </button>
-                    </div>
-                `;
-
-
-                variationContainer.appendChild(variationRow);
-
-                variationRow.querySelector(".remove-variation").addEventListener("click", () => {
-                    variationRow.remove();
-                });
-            });
-        </script>
-
       </div>
       
       <div class="modal-footer">
@@ -227,87 +143,171 @@
   </div>
 </div>
 
-<script>
-    tinymce.init({
-    selector: '#productDescription',
-    height: 300,
-    menubar: false,
-    plugins: 'lists link image table code',
-    toolbar: 'undo redo | bold italic underline | bullist numlist | alignleft aligncenter alignright | link image | code',
-    branding: false
-    });
-</script>
 
 
-<script>
+    <!-- Description TinyMCE -->
+    <script>
+        tinymce.init({
+        selector: '#productDescription',
+        height: 300,
+        menubar: false,
+        plugins: 'lists link image table code',
+        toolbar: 'undo redo | bold italic underline | bullist numlist | alignleft aligncenter alignright | link image | code',
+        branding: false
+        });
+    </script>
+    
+    <!-- Image Upload -->
+    <script>
+        document.querySelectorAll('.image-slot-wrapper').forEach(wrapper => {
+        const slot = wrapper.querySelector('.image-slot');
+        const fileInput = slot.querySelector('input[type="file"]');
+        const plusIcon = slot.querySelector('.bi-plus-lg');
+        const removeBtn = wrapper.querySelector('.remove-btn');
 
-    document.getElementById('addProductModal').addEventListener('hidden.bs.modal', function () {
-        this.querySelector('form').reset();
+        // Open file dialog only if slot is empty
+        slot.addEventListener('click', () => {
+            if (!fileInput.value) {
+            fileInput.click();
+            }
+        });
 
-        const categorySelect = document.getElementById("productCategory");
-        if (categorySelect) categorySelect.value = '';
-    });
+        // Preview uploaded image
+        fileInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+            const allowedTypes = ["image/jpeg", "image/png", "image/gif"];
+            if (!allowedTypes.includes(file.type)) {
+                alert("Only JPG, PNG, and GIF files are allowed.");
+                fileInput.value = "";
+                return;
+            }
 
-</script>
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                slot.style.backgroundImage = `url(${e.target.result})`;
+                slot.style.backgroundSize = 'cover';
+                slot.style.backgroundPosition = 'center';
+                plusIcon.style.display = 'none';
+                removeBtn.classList.remove('d-none');
+            };
+            reader.readAsDataURL(file);
+            }
+        });
 
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const categorySelect = document.getElementById("productCategory");
+        // Remove image
+        removeBtn.addEventListener('click', () => {
+            fileInput.value = "";
+            slot.style.backgroundImage = "none";
+            plusIcon.style.display = "block";
+            removeBtn.classList.add('d-none');
+        });
+        });
+    </script>
 
-        window.loadCategories = function() {
-            fetch("../../api/category/fetchCategory.php")
-                .then(response => response.json())
-                .then(data => {
-                    // Clear all options first
-                    categorySelect.innerHTML = '';
+    <!-- Variation --> 
+    <script>
+        const variationContainer = document.getElementById("variationContainer");
+        const addVariationBtn = document.getElementById("addVariation");
 
-                    // "Select Category" placeholder (disabled and selected)
-                    const selectOption = document.createElement("option");
-                    selectOption.value = '';
-                    selectOption.disabled = true;
-                    selectOption.selected = true;
-                    selectOption.textContent = 'Select Category';
-                    categorySelect.appendChild(selectOption);
+        addVariationBtn.addEventListener("click", () => {
+            const variationRow = document.createElement("div");
+            variationRow.classList.add("d-flex", "gap-3", "align-items-end", "mb-3", "variation-row");
 
-                    // "+ Add Category" option
-                    const addOption = document.createElement("option");
-                    addOption.value = "addCategory";
-                    addOption.textContent = "+ Add Category";
+            variationRow.innerHTML = `
+                <div class="flex-grow-2">
+                    <input type="text" class="form-control shadow-sm" name="variationName[]" placeholder="Variation name" required>
+                </div>
+                <div class="flex-grow-1">
+                    <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
+                </div>
+                <div class="flex-grow-1">
+                    <input type="number" class="form-control shadow-sm" name="variationStock[]" placeholder="0" required>
+                </div>
+                <div style="width: 50px;">
+                    <button type="button" class="btn btn-danger w-100 remove-variation">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            `;
 
-                    if (data.success && data.data.length > 0) {
-                        // Add fetched categories
-                        data.data.forEach(cat => {
-                            const option = document.createElement("option");
-                            option.value = cat.category_id;
-                            option.textContent = cat.category_name;
-                            categorySelect.appendChild(option);
-                        });
-                    }
 
-                    // Always add "+ Add Category" last
-                    categorySelect.appendChild(addOption);
-                })
-                .catch(err => {
-                    console.error("Error loading categories:", err);
-                    // On error, show only placeholder + "+ Add Category"
-                    categorySelect.innerHTML = '';
-                    const selectOption = document.createElement("option");
-                    selectOption.value = '';
-                    selectOption.disabled = true;
-                    selectOption.selected = true;
-                    selectOption.textContent = 'Select Category';
-                    categorySelect.appendChild(selectOption);
+            variationContainer.appendChild(variationRow);
 
-                    const addOption = document.createElement("option");
-                    addOption.value = "addCategory";
-                    addOption.textContent = "+ Add Category";
-                    categorySelect.appendChild(addOption);
-                });
-        }
+            variationRow.querySelector(".remove-variation").addEventListener("click", () => {
+                variationRow.remove();
+            });
+        });
+    </script>
 
-        // Load categories when modal is shown
-        const addProductModal = document.getElementById("addProductModal");
-        addProductModal.addEventListener("show.bs.modal", loadCategories);
-    });
+    <script>
+        document.getElementById('addProductModal').addEventListener('hidden.bs.modal', function () {
+            this.querySelector('form').reset();
 
-</script>
+            const categorySelect = document.getElementById("productCategory");
+            if (categorySelect) categorySelect.value = '';
+        });
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const categorySelect = document.getElementById("productCategory");
+
+            window.loadCategories = function() {
+                fetch("../../api/admin/fetchCategories.php")
+                    .then(response => response.json())
+                    .then(data => {
+                        // Clear all options first
+                        categorySelect.innerHTML = '';
+
+                        // "Select Category" placeholder (disabled and selected)
+                        const selectOption = document.createElement("option");
+                        selectOption.value = '';
+                        selectOption.disabled = true;
+                        selectOption.selected = true;
+                        selectOption.textContent = 'Select Category';
+                        categorySelect.appendChild(selectOption);
+
+                        // "+ Add Category" option
+                        const addOption = document.createElement("option");
+                        addOption.value = "addCategory";
+                        addOption.textContent = "+ Add Category";
+
+                        if (data.success && data.data.length > 0) {
+                            // Add fetched categories
+                            data.data.forEach(cat => {
+                                const option = document.createElement("option");
+                                option.value = cat.category_id;
+                                option.textContent = cat.category_name;
+                                categorySelect.appendChild(option);
+                            });
+                        }
+
+                        // Always add "+ Add Category" last
+                        categorySelect.appendChild(addOption);
+                    })
+                    .catch(err => {
+                        console.error("Error loading categories:", err);
+                        // On error, show only placeholder + "+ Add Category"
+                        categorySelect.innerHTML = '';
+                        const selectOption = document.createElement("option");
+                        selectOption.value = '';
+                        selectOption.disabled = true;
+                        selectOption.selected = true;
+                        selectOption.textContent = 'Select Category';
+                        categorySelect.appendChild(selectOption);
+
+                        const addOption = document.createElement("option");
+                        addOption.value = "addCategory";
+                        addOption.textContent = "+ Add Category";
+                        categorySelect.appendChild(addOption);
+                    });
+            }
+
+            // Load categories when modal is shown
+            const addProductModal = document.getElementById("addProductModal");
+            addProductModal.addEventListener("show.bs.modal", loadCategories);
+        });
+
+    </script>

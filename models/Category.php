@@ -28,6 +28,20 @@
             return $result ?: [];
         }
 
+        public function getAllCategorieswithImage() {
+            $stmt = $this->conn->prepare("CALL getAllCategorieswithImage()");
+            $stmt->execute();
+            $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $result ?: [];
+        }
+
+        public function getAdminCategories(){
+            $stmt = $this->conn->prepare("CALL getAdminCategories()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
 
     }
 

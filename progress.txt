@@ -32,3 +32,14 @@ pauleen: adminacc.php
 10/14
     fix products.php, add backend
     fix frontpage.php, add backend to Categories
+
+
+10/15
+    Integrate Data Table with Export Features
+    admin:
+        backend of
+            - Products Table, fix Add Product
+            - Categories Table, Add Category Modal
+            - Students Table
+
+    Integrate Data Table
