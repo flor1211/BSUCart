@@ -452,7 +452,7 @@
 
     <div class="cart-actions">
       <a href="products.php" class="continue-link"><i class="bi bi-arrow-left-square"></i>  Continue Shopping</a>
-      <a href="#" class="btn">GO TO CHECKOUT</a>
+      <a href="checkout.php" class="btn">GO TO CHECKOUT</a>
     </div>
   </div>
 </main>

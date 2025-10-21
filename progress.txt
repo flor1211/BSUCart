@@ -59,4 +59,7 @@ pauleen: adminacc.php
         - working quantity change, connected to database
         - working delete product
     
+    Checkout page 
+        - fetch Data
     
+    to do: checkout api
