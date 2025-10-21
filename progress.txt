@@ -62,5 +62,23 @@ pauleen: adminacc.php
         in database, I add user_username --- for staffs
 
 
-    
+   
+10/20
+    Working add to Cart
+    working Cart page
 
+    problem: in addtoCart(), solution: get first the cart_id using the user_id
+
+    
+10/21
+    Account page
+        display User Info
+
+    Cart page 
+        - working quantity change, connected to database
+        - working delete product
+    
+    Checkout page 
+        - fetch Data
+    
+    to do: checkout api

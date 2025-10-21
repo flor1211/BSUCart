@@ -1,5 +1,7 @@
 <?php
 
+  session_start();
+
   require_once __DIR__ . '/../controllers/ProductController.php';
   require_once __DIR__ . '/../config/helpers.php';
 
@@ -34,9 +36,12 @@
       return;
   }
 
-  
-
   $variations = $variationData['data'];
+
+  // echo "<pre>";
+  // print_r ($variations);
+  // echo "</pre>";
+
   
 ?>
 
@@ -661,6 +666,49 @@
         }
       }
     </script>
+
+    <!-- Add to Cart -->
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const addToCartBtn = document.querySelector('.btn-cart');
+
+          addToCartBtn.addEventListener('click', function () {
+
+            const selectedVariation = document.querySelector('.size-btn.active');
+            const quantity = document.getElementById('quantity').value;
+
+            if (!selectedVariation) {
+              alert('Please select a variation.');
+              return;
+            }
+
+            const variationId = selectedVariation.dataset.id;
+
+            fetch('../api/cart/addToCart.php', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                variation_id: variationId,
+                quantity: quantity
+              })
+            })
+            .then(response => response.json())
+            .then(data => {
+                  if (data.success) {
+                    alert(data.message || 'Item added to cart!');
+                  } else {
+                    alert(data.message || 'Failed to add to cart.');
+                  }
+                })
+                .catch(error => {
+                  console.error('Error:', error);
+                });
+              });
+            });
+        </script>
+
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>

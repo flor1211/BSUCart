@@ -39,6 +39,11 @@
             return $stmt->execute([$srcode, $lname, $fname, $email, $mobile, $googleID]);
         }
 
+        public function getUserProfile($userID){
+            $stmt = $this->conn->prepare("CALL getUserProfile(?)");
+            $stmt->execute([$userID]);
+            return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+        }   
 
 
         // UserController
