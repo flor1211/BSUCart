@@ -1,3 +1,25 @@
+<?php
+    session_start();
+
+    echo "<pre>";
+    print_r ($_SESSION);
+    echo "</pre>";
+
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: signIn.php");
+        exit();
+    }
+
+    require_once __DIR__ . '/../controllers/UserController.php';
+    
+    $userController = new UserController();
+
+    $userID = $_SESSION['user_id'];
+
+    $profile = $userController->fetchUserProfile($userID);
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -206,23 +228,23 @@
             <form class="row g-3 w-100">
               <div class="col-md-6" style="margin: 0;">
                 <label class="form-label">First Name</label>
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" value="<?= htmlspecialchars($profile['data']['profile_firstname'])?>" disabled>
               </div>
               <div class="col-md-6" style="margin: 0;">
-                <label class="form-label">Last Name</label>
-                <input type="text" class="form-control">
+                <label class="form-label">Last Name</label> 
+                <input type="text" class="form-control" value= "<?= htmlspecialchars($profile['data']['profile_lastname'])?>" disabled>
               </div>
               <div class="col-md-6" style="margin: 0;">
                 <label class="form-label">Mobile Number</label>
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" value= "<?= htmlspecialchars($profile['data']['profile_number'])?>" disabled>
               </div>
               <div class="col-md-6" style="margin: 0;">
                 <label class="form-label">Email</label>
-                <input type="email" class="form-control">
+                <input type="email" class="form-control" value= "<?= htmlspecialchars($profile['data']['user_email'])?>" disabled>
               </div>
               <div class="col-md-6" style="margin: 0;">
                 <label class="form-label">SR-Code</label>
-                <input type="text" class="form-control">
+                <input type="text" class="form-control" value= "<?= htmlspecialchars($profile['data']['profile_srcode'])?>" disabled>
               </div>
             </form>
           </div>

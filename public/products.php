@@ -320,27 +320,31 @@
         <div>
             <?php foreach($category['data'] as $cat):
                 $catName = $cat['category_name'];
-                if(!isset($productsByCategory[$catName])) continue;
             ?>
                 <div class="category-block">
                     <h3><?= $catName ?></h3>
                     <div class="products">
-                        <?php foreach($productsByCategory[$catName] as $prod): ?>
-                            <div class="product-card" onclick="window.location.href='product.php?id=<?= $prod['product_id'] ?>'">
-                                <img src="<?= image($prod['image']) ?>" alt="<?= $prod['product_name'] ?>">
-                                <h4><?= $prod['product_name'] ?></h4>
-                                <div class="price-row">
-                                    <p><?= $prod['price'] ?></p>
-                                    <div class="buttons">
-                                        <button class="btn btn-buy">Buy</button>
-                                        <button class="btn btn-cart"><i class="bi bi-cart-plus"></i></button>
+                        <?php if (!empty($productsByCategory[$catName])): ?>
+                            <?php foreach($productsByCategory[$catName] as $prod): ?>
+                                <div class="product-card" onclick="window.location.href='product.php?id=<?= $prod['product_id'] ?>'">
+                                    <img src="<?= image($prod['image']) ?>" alt="<?= $prod['product_name'] ?>">
+                                    <h4><?= $prod['product_name'] ?></h4>
+                                    <div class="price-row">
+                                        <p><?= $prod['price'] ?></p>
+                                        <div class="buttons">
+                                            <button class="btn btn-buy">Buy</button>
+                                            <button class="btn btn-cart"><i class="bi bi-cart-plus"></i></button>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        <?php endforeach; ?>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <p style="color: #b30000; font-style: italic;">No Available Products</p>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endforeach; ?>
+
         </div>
 
         

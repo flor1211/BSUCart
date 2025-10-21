@@ -9,6 +9,16 @@
             $this->userModel = new User();
 
         }
+        
+        public function fetchUserProfile($userID){
+            $profile = $this->userModel->getUserProfile($userID);
+
+            if (!$profile) {
+                return ['success' => false, 'message' => 'User profile not found.'];
+            }
+
+            return ['success' => true, 'data' => $profile];
+        }
 
         public function fetchUserStudents(){
             $students = $this->userModel->getUserStudents();
