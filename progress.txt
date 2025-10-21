@@ -43,3 +43,24 @@ pauleen: adminacc.php
             - Students Table
 
     Integrate Data Table
+
+10/17
+
+    setup staff dashboard
+
+    composer require twilio/sdk
+    composer require infobip
+
+    integrating SMS failed
+
+
+    admin:
+        backend of
+            - Staff Accounts table
+            - working Add Staff
+            
+        in database, I add user_username --- for staffs
+
+
+    
+

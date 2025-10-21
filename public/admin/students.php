@@ -68,7 +68,7 @@
                                 <th>SR Code</th>
                                 <th>Email</th>
                                 <th>Mobile</th>
-                                <th>Created at</th>
+                                <!-- <th>Created at</th> -->
                                 <th>Action</th> 
                             </tr>
                         </thead>
@@ -122,7 +122,7 @@
                     {data: 'profile_srcode'},
                     {data: 'user_email'},
                     {data: 'profile_number'},
-                    {data: 'created_at'},
+                    // {data: 'created_at'},
                     {
                         data: null,
                         orderable: false,
