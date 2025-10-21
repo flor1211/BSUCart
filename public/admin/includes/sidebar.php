@@ -83,7 +83,7 @@
                             <a href="../admin/students.php" class="nav-link dropdown-link">Student</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link dropdown-link">Staff</a>
+                            <a href="../admin/staff.php" class="nav-link dropdown-link">Staff</a>
                         </li>
                         <li class="nav-item">
                             <a href="#" class="nav-link dropdown-link">Admin</a>
