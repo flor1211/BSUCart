@@ -4,7 +4,8 @@
     session_unset();
     session_destroy();
 
-    header('Content-Type: application/json');
+
+    header("Location: ../../public/signIn.php");
     echo json_encode(['success' => true, 'message' => 'Logged out successfully.']);
 
 ?>

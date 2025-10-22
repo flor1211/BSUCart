@@ -378,7 +378,15 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
       <div>
         <h2 class="mb-1">Your Cart</h2>
-        <p class="mb-0">You have 4 products in your cart</p>
+        <?php
+          $count= 0;
+          if (!empty($items['data'])):
+            foreach ($items['data'] as $item):
+              $count += 1;
+            endforeach; 
+          endif
+        ?>
+        <p class="mb-0">You have <?= $count ?> product/s in your cart</p>
       </div>
       <div>
         <button class="btn btn-danger">
@@ -452,7 +460,7 @@
 
     <div class="cart-actions">
       <a href="products.php" class="continue-link"><i class="bi bi-arrow-left-square"></i>  Continue Shopping</a>
-      <a href="checkout.php" class="btn">GO TO CHECKOUT</a>
+      <a href="checkout/checkout.php" class="btn">GO TO CHECKOUT</a>
     </div>
   </div>
 </main>
@@ -462,8 +470,16 @@
   <section class="mobile-cart">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <div>
+        <?php
+          $count= 0;
+          if (!empty($items['data'])):
+            foreach ($items['data'] as $item):
+              $count += 1;
+            endforeach; 
+          endif
+        ?>
         <h2 class="mb-1">Your Cart</h2>
-        <p class="mb-0">You have 4 products in your cart</p>
+        <p class="mb-0">You have <?= $count ?> product/s in your cart</p>
       </div>
       <div>
         <button class="btn btn-danger btn-sm">
@@ -519,7 +535,7 @@
 
     <div class="cart-actions">
       <a href="products.php" class="continue-link">  Continue Shopping</a>
-      <a href="#" class="btn">GO TO CHECKOUT</a>
+      <a href="checkout/checkout.php" class="btn">GO TO CHECKOUT</a>
     </div>
 
   </section>

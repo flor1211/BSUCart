@@ -83,5 +83,24 @@
             
         }
 
+        public function clearCartItems($userID){
+
+            $cart = $this->cartModel->getCartId($userID);
+
+            if (!$cart) {
+                return ['success' => false, 'message' => 'Cart not found for user.'];
+            }
+
+            $cartID = $cart['cart_id'];
+
+            $result = $this->cartModel->clearCart($cartID);
+
+            if (!$result) {
+                return ['success' => false, 'message' => 'Failed to clear cart.'];
+            }
+
+            return ['success' => true, 'message' => 'Cart cleared successfully.'];
+        }
+
     }
 ?>

@@ -41,6 +41,11 @@
             return $result ?: [];
         }
 
+        public function clearCart($userID) {
+            $stmt = $this->conn->prepare("CALL clearCart(?)");
+            return $stmt->execute([$userID]);
+        }
+
     }
 
 ?>

@@ -82,3 +82,15 @@ pauleen: adminacc.php
         - fetch Data
     
     to do: checkout api
+
+
+
+10/22
+    redesign checkoout page
+
+    working Checkout process, addOrders to clearCart 
+
+    to do: update stocks
+    to do: verification in onsite payment
+
+10/23
