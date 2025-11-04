@@ -21,7 +21,15 @@
 
             $cartID = $cart['cart_id'];
 
-            $result = $this->cartModel->addtoCart($cartID, $productID, $quantity);
+            // Check if item is existing
+            $exist = $this->cartModel->getCartItem($cartID, $productID);
+
+            if ($exist) {
+                $newQuantity = $quantity + $exist['quantity'];
+                $result = $this->cartModel->updateQuantity($cartID, $exist['items_id'], $newQuantity);
+            } else if (!$exist){
+                $result = $this->cartModel->addtoCart($cartID, $productID, $quantity);
+            }
 
             if (!$result) {
                 return ['success' => false, 'message' => 'Failed to add product to cart.'];
@@ -41,8 +49,10 @@
 
             $cartID = $cart['cart_id'];
 
-            $result = $this->cartModel->updateQuantity($cartID, $productID, $quantity);
 
+
+            $result = $this->cartModel->updateQuantity($cartID, $productID, $quantity);
+            
             if (!$result) {
                 return ['success' => false, 'message' => 'Failed to update quantity.'];
             }

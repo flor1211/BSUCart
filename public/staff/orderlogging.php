@@ -1,3 +1,10 @@
+<?php
+
+    require_once __DIR__ . '/../../controllers/OrderController.php';
+    $orderController = new OrderController();
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -342,15 +349,14 @@
 
                     <!-- Title Row -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
-                    <div>
-                        <h2 class="order-logging-title">Order Logging</h2>
-                        <p class="order-subtitle">Online Payment</p>
-                    </div>
-                    <div>
-                        <label for="orderCode" class="me-2 fw-semibold">ORDER CODE:</label>
-                        <input type="text" id="orderCode" class="form-control d-inline-block" style="width:220px;">
-                        <button class="btn btn-light ms-1"><i class="bi bi-search"></i></button>
-                    </div>
+                        <div>
+                            <h2 class="order-logging-title">Order Logging</h2>
+                        </div>
+                        <div>
+                            <label for="orderCode" class="me-2 fw-semibold">ORDER CODE:</label>
+                            <input type="text" id="orderCode" class="form-control d-inline-block" style="width:220px;">
+                            <button class="btn btn-light ms-1"><i class="bi bi-search"></i> Search</button>
+                        </div>
                     </div>
 
                     <!-- Order Detail Container -->

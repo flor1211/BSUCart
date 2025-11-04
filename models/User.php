@@ -39,11 +39,27 @@
             return $stmt->execute([$srcode, $lname, $fname, $email, $mobile, $googleID]);
         }
 
+
+        // Log In
+
+        public function signIn($email){
+            $stmt = $this->conn->prepare("CALL logIn(?)");
+            $stmt->execute([$email]);
+            return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+        }
+
         public function getUserProfile($userID){
             $stmt = $this->conn->prepare("CALL getUserProfile(?)");
             $stmt->execute([$userID]);
             return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
         }   
+
+        // Forgot Pass
+        public function updatePassword($email, $password){
+            $stmt = $this->conn->prepare("CALL updatePassword(?, ?)");
+            return $stmt->execute([$email, $password]);
+        }
+
 
 
         // UserController

@@ -6,8 +6,12 @@
         exit();
     }
 
-    $order_reference = $_SESSION['order_reference'];
-
+    if (!isset($_SESSION['message'])){
+        $_SESSION['message'] = '';
+    }
+    
+    $message = $_SESSION['message'];
+    unset($_SESSION['message']);
 ?>
 
 <!DOCTYPE html>
@@ -51,13 +55,8 @@
 
                 <h2 class="mb-2">Order Failed!</h2>
                 <p class="text-muted mb-4">Unfortunately, your order could not be processed. Please try again later.</p>
-
-            <div class="text-center mb-3">
-                <p><strong>Order Reference:</strong> <?= htmlspecialchars($order_reference) ?></p>
-
-            </div>
-
-            <a href="account.php" class="btn btn-outline-danger">Go to My Orders</a>
+                <p style="color: red"><?= $message ?></p>
+            <a href="../account.php" class="btn btn-outline-danger">Go to My Orders</a>
         </div>
     </div>
 

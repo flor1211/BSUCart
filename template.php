@@ -11,7 +11,7 @@
         <div style="font-family: Arial, sans-serif; color: #333; background-color: #f4f4f4; padding: 20px;">
             <div style="background: #ffffff; padding: 20px; border-radius: 8px; max-width: 600px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
                 <h3 style="margin-top: 0;">Hello $name!</h3>
-                <p>You recently tried to log in to your BatStateU Cart account.</p>
+                <p>You recently tried to log in to your BatStateU Cart account. To verify it was you, use the verification code below.</p>
                 <p>Your verification code is:</p>
                 <p style="font-size: 24px; font-weight: bold; color: #e53935; letter-spacing: 4px;">$code</p>
                 <p>This code will expire in 10 minutes. Do not share it with anyone.</p>

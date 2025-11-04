@@ -22,28 +22,29 @@
             $result = $auth->signUpGoogle($srcode, $lname, $fname, $email, $mobile, $googleID);
 
         } else {
-            $srcode = $_SESSION['srcode'];
+            $srcode = $_POST['srcode'];
             $password = $_POST['password'];
-            $lname = $_SESSION['lastname'];
-            $fname = $_SESSION['firstname'];
-            $email = $_SESSION['email'];
-            $mobile = $_SESSION['mobilenum'];
+            $lname = $_POST['lastname'];
+            $fname = $_POST['firstname'];
+            $email = $_POST['email'];
+            $mobile = $_POST['mobilenum'];
 
             $result = $auth->signUp($srcode, $password, $lname, $fname, $email, $mobile);
-
         }
     
         if ($result['success']){
-            $_SESSION['user_id'] = $result['user']['id'];
-            $_SESSION['user_role'] = $result['user']['role'];
-            $_SESSION['message'] = $result['message'];
+
             session_destroy();
+            session_start();
+            $_SESSION['message'] = $result['message'];
             header("Location: ../../public/signIn.php");
+            exit();
+    
         } else {
             session_destroy();
             session_start();
             $_SESSION['message'] = $result['message'];
-            header("Location: ../../public/failed.php");
+            header("Location: ../../public/signUp.php");
         }
     
     }

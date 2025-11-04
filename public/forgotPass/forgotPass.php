@@ -1,3 +1,13 @@
+<?php
+  session_start();
+
+    if (isset($_SESSION['forgotPassPAGE']) == true) {
+        header("Location: resetPass.php");
+        exit();
+    }
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,15 +74,18 @@
         <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
             <h2 class="text-center mb-4">Forgot Password</h2>
 
-            <form action="verifyCode.php" method="POST" class="w-100 m-3">
-                <input type="email" class="form-control mb-4" placeholder="Email address" name="Email" required>
-                <button type="submit" class="btn btn-danger w-100 mb-3">NEXT</button>
+            <form method="POST" class="w-100 m-3">
+                <input type="email" class="form-control mb-4" placeholder="Email address" name="Email" id="email" required>
+                <button type="submit" class="btn btn-danger w-100 mb-3" id="btnNext">NEXT</button>
             </form>
 
             <a href="../signIn.php" class="back-link">Back to Log In</a>
             
         </div>  
     </main>
+    <!-- VERIFY MODALS -->
+    <?php include 'verifyCode.php'; ?>
+    
 
     <!-- FOOTER -->
     <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
@@ -81,6 +94,65 @@
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const verifyEmailBtn = document.getElementById('btnNext');
+
+      verifyEmailBtn.addEventListener('click', async function() {
+        const emailInput = document.querySelector('input[name="Email"]').value.trim();
+        if (!emailInput) {
+          alert('Please enter your email first.');
+          return;
+        }
+
+        btnNext.disabled = true;
+        const originalText = btnNext.innerHTML;
+        btnNext.innerHTML = `
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          NEXT
+        `;
+
+        try {
+          const checkResponse = await fetch('../../api/auth/forgotPass/checkEmail.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ email: emailInput })
+          });
+
+          const checkData = await checkResponse.json();
+
+          if (!checkData.success) {
+            alert(checkData.message || 'Email not found.');
+            return;
+          }
+
+          const sendResponse = await fetch('../../api/auth/forgotPass/sendCode.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ type: 'email', value: emailInput })
+          });
+
+          const sendData = await sendResponse.json();
+
+          if (sendData.success) {
+            const emailModal = new bootstrap.Modal(document.getElementById('verifyEmailModal'));
+            emailModal.show();
+          } else {
+            alert(sendData.message || 'Failed to send verification code. Please try again.');
+          }
+        } catch (error) {
+          alert('Error verifying email. Please try again.');
+          console.error(error);
+        } finally {
+          btnNext.disabled = false;
+          btnNext.innerHTML = originalText;
+        }
+      });
+
+
+      });
+    </script>
+
 
 </body>
 </html>

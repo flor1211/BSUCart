@@ -10,7 +10,7 @@
       
       <div class="modal-body p-0">
 
-        <form id="productForm" class="p-3" method="POST" action="../../api/product/addProduct.php" enctype="multipart/form-data">
+        <form id="productForm" class="p-3" method="POST" action="../../api/admin/product/addProduct.php" enctype="multipart/form-data">
 
             <!-- Product Information --> 
             <div class="m-3">

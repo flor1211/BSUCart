@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,5 +83,27 @@
         <p class="text-muted">Please wait while we finalize your checkout.</p>
         </div>
     </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            fetch("../../api/checkout/saveOrder.php", {
+                method: "POST"
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log(data);
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    window.location.href = "../../public/checkout/failedCheckout.php";
+                }
+            })
+            .catch(() => {
+                window.location.href = "../../public/checkout/failedCheckout.php";
+            });
+
+        });
+    </script>
 </body>
 </html>

@@ -23,33 +23,6 @@
     <a class="btn btn-secondary" href="public/admin/dashboard.php">Admin</a>
     <a class="btn btn-danger" href="public/staff/dashboard.php">Staff</a>
 
-    <a class="btn btn-warming" href="api/sendSMS.php">Send</a>
-
-    <form id="smsForm">
-        <input type="text" name="to" placeholder="+639XXXXXXXXX" required>
-        <input type="text" name="message" placeholder="Your message" required>
-        <button type="submit">Send SMS</button>
-    </form>
-
-    <div id="response"></div>
-
-    <script>
-        document.getElementById('smsForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const formData = new FormData(e.target);
-
-            const res = await fetch('api/sendSMS.php', {
-                method: 'POST',
-                body: formData
-            });
-
-            const data = await res.json();
-            document.getElementById('response').innerHTML = data.success
-                ? '<span style="color:green;">SMS sent successfully!</span>'
-                : '<span style="color:red;">Error: ' + data.response + '</span>';
-        });
-    </script>
-
 
 </body>
 </html>

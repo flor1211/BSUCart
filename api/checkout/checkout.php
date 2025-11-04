@@ -7,20 +7,40 @@
     }
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $_SESSION['orderInfo']= $_POST;
+        $_SESSION['orderInfo'] = $_POST;
 
-        if ($_SESSION['orderInfo']['payment'] === 'onsite') {
+        $payment = $_SESSION['orderInfo']['payment'] ?? null;
+
+        $date = date('Y-m-d', strtotime($_SESSION['orderInfo']['date']));
+        $_SESSION['orderInfo']['date'] = $date;
+
+        // Check stocks
+        if ($payment === 'onsite') {
+
+            $sendCode = include 'sendCode.php';
+
+            if (!$sendCode['success']){
+                $_SESSION['message'] = "Failed to send verification code. Try again!";
+                unset($_SESSION['orderInfo']);
+                unset($_SESSION['buy_now']);
+                header("Location: ../../public/checkout/failedCheckout.php");  
+                exit();
+            } 
+
             header("Location: ../../public/checkout/verifyCheckout.php");
-        } else if ($_SESSION['orderInfo']['payment'] === 'online') {
+            exit();
+
+        } elseif ($payment === 'online') {
             header("Location: ../../public/checkout/onlinePayment.php");
+            exit();
+
         } else {
             header("Location: ../../public/cart.php");
+            exit();
         }
-
 
     } else {
         header("Location: ../../public/cart.php");
         exit();
     }
-
 ?>

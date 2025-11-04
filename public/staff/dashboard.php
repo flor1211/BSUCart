@@ -1,3 +1,12 @@
+<?php
+
+    session_start();
+
+    require_once '../../config/auth.php';
+    checkRole(['staff']);
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>

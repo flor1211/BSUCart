@@ -9,8 +9,16 @@
   $product = $controller->fetchProductbyId($_GET['id']);
 
   if (!$product['success']){
-    echo $product['message'];
+    header("Location: products.php");
     return;
+  }
+
+  if (!isset($_SESSION['loggedIn'])){
+    $_SESSION['loggedIn'] = false;
+  }
+
+  if (isset($_SESSION['buy_now'])){
+    unset($_SESSION['buy_now']);
   }
 
   // var_dump($rows);
@@ -27,9 +35,9 @@
       foreach ($imagesData['data']['data'] as $img) {
           $images[] = $img['image'];
       }
-  }
+  } 
 
-  $variationData = $controller->fetchProductVariationbyId($_GET['id']);
+  $variationData = $controller->fetchProductVariationsbyId($_GET['id']);
 
   if (!$variationData['success']) {
       echo "No variations";
@@ -435,10 +443,15 @@
                 <span class= "text-muted mx-3" id="productStock">Select a variation</label>
               </div>
 
-
-               <!-- Buttons -->
-              <button type="button" class="btn btn-buy">Buy this item</button>
-              <button type="button" class="btn btn-cart">Add to cart</button>
+              <?php if ($_SESSION['loggedIn'] && isset($_SESSION['user_id'])){?>
+                <!-- Buttons -->
+                <button type="button" class="btn btn-buy">Buy this item</button>
+                <button type="button" class="btn btn-cart">Add to cart</button>  
+                
+              <?php } else { ?>
+                <!-- Buttons -->
+                <a href="signIn.php"type="button" class="btn btn-buy">Log In to buy</a>
+              <?php } ?>
             </div>
           </div>
         </div>
@@ -504,7 +517,6 @@
             </div>
           </div>
         </div> -->
-
 
 
 
@@ -707,8 +719,52 @@
                 });
               });
             });
-        </script>
+      </script>
 
+    <!-- Buy Now -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const buyNowBtn = document.querySelector('.btn-buy');
+
+        if (!buyNowBtn) return;
+
+        buyNowBtn.addEventListener('click', function () {
+          const selectedVariation = document.querySelector('.size-btn.active');
+          const quantity = document.getElementById('quantity').value;
+
+          if (!selectedVariation) {
+            alert('Please select a variation first.');
+            return;
+          }
+
+          const variationId = selectedVariation.dataset.id;
+
+          fetch('../api/order/buyNow.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              variation_id: variationId,
+              quantity: quantity
+            })
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.success && data.redirect) {
+              window.location.href = data.redirect;
+            } else {
+              alert(data.message || 'Something went wrong. Please try again.');
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('Unable to proceed. Try again later.');
+          });
+        });
+      });
+
+    </script>
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>

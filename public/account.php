@@ -1,22 +1,26 @@
 <?php
     session_start();
 
-    echo "<pre>";
-    print_r ($_SESSION);
-    echo "</pre>";
+    // echo "<pre>";
+    // print_r ($_SESSION);
+    // echo "</pre>";
 
     if (!isset($_SESSION['user_id'])) {
         header("Location: signIn.php");
         exit();
     }
-
+    require_once __DIR__ . '/../config/helpers.php';
     require_once __DIR__ . '/../controllers/UserController.php';
+    require_once __DIR__ . '/../controllers/OrderController.php';
     
     $userController = new UserController();
 
     $userID = $_SESSION['user_id'];
 
     $profile = $userController->fetchUserProfile($userID);
+
+    $orderController = new OrderController();
+    $orders = $orderController->fetchUserOrders($userID);
 
 ?>
 
@@ -132,12 +136,16 @@
       color: #fff;
       white-space: nowrap;
     }
-    .status-ready { background: #28a745; }
-    .status-completed { background: #ffc107; color: #000; }
+    .status-pending { background: #ffc107; color: #000; }
+    .status-ready { background: #ff6207ff; color; }
+    .status-completed { background: #28a745;}
+    .status-cancelled { background: #d50f0fff;}
+   
     .order-item {
       display: flex;
-      gap: 12px;
+      justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 25px;
       border-bottom: 1px solid #ddd;
     }
@@ -154,16 +162,12 @@
     .order-item small { display: block; font-size: 0.9rem; color: #555; }
     .order-footer {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
       align-items: center;
       padding: 12px 15px;
       border-top: 1px solid #ccc;
       background: #fff;
-    }
-    .order-footer .total {
-      font-weight: 600;
-      color: #000;
-      font-size: 0.95rem;
+      color: black;
     }
     .cart-section .order-item {
       display: flex !important;
@@ -215,7 +219,7 @@
 <body>
   <?php include "includes/topnavbar.php" ?>
   <main>
-    <div class="container">
+    <div class="container col-sm-12 col-md-10 col-lg-8 col-xl-7">
       <div class="section-card account-section">
         <h5><i class="bi bi-person-circle"></i> My Account</h5>
         <div class="profile-box">
@@ -252,48 +256,52 @@
       </div>
       <div class="section-card">
         <h5><i class="bi bi-bag"></i> My Orders</h5>
-        <div class="order-box">
-          <div class="order-header">
-            <div><strong>Order #264813672</strong></div>
-            <div class="status-pill status-ready">Ready to Pick Up</div>
-          </div>
-          <div class="order-item">
-            <img src="assets/images/CollegeBlouse.jpg" alt="College Blouse">
-            <div>
-              <strong>Women’s Classic Fit College Uniform Blouse in Premium Cotton Fabric</strong>
-              <small>Color: Classic White &nbsp; Size: Medium</small>
-              <small>₱380.00</small>
+
+        <?php foreach ($orders['data'] as $order): ?>
+          <div class="order-box">
+            <div class="order-header">
+              <div><strong><u>Order Code: <?=  htmlspecialchars($order['order_reference'])?></u></strong></div>
+              <div class="status-pill <?php
+              
+              $orderID = $order['order_id'];
+              $status = $order['status'];
+
+              if ($status == "Pending"){
+                echo "status-pending";
+              } else if ($status == "Ready to Pickup"){
+                echo "status-ready";
+              } else if ($status == "Completetd"){
+                echo "status-completed";
+              } else if ($status == "Cancelled"){
+                echo "status-cancelled";
+              }       
+              
+              ?>"><?=  htmlspecialchars($order['status'])?></div>
+            </div>
+            
+            <?php
+                $items = $orderController->fetchUserOrderItems($userID, $order['order_id']);
+                foreach ($items['data'] as $item):
+            ?>
+              <div class="order-item">
+                <div>
+                  <img src="<?= image($item['image']) ?>" alt="<?= htmlspecialchars($item['product_name']) ?>">
+                  <strong><?= htmlspecialchars($item['product_name'])?></strong>
+                  <small><?= htmlspecialchars($item['variation_name'])?></small>
+                </div>
+                <div>
+                  <small>₱<?= htmlspecialchars($item['price'])?>&nbsp; x &nbsp; <?= htmlspecialchars($item['quantity'])?></small>
+                </div>
+              </div>
+            <?php endforeach; ?>
+
+            <div class="order-footer">
+              <span><a style="text-decoration: none; color: black;" href="order.php?<?= $orderID ?>">View Details</a></span>
+              <span style="font-weight: bold">Total: ₱<?= htmlspecialchars($order['total_amount'])?></span>
             </div>
           </div>
-          <div class="order-item">
-            <img src="assets/images/id_lace.jpg" alt="ID Lace">
-            <div>
-              <strong>BatStateU ID Lace</strong>
-              <small>Type: Version 1</small>
-              <small>₱60.00</small>
-            </div>
-          </div>
-          <div class="order-footer">
-            <span class="total">Total: ₱440.00</span>
-          </div>
-        </div>
-        <div class="order-box">
-          <div class="order-header">
-            <div><strong>Order #264813165</strong></div>
-            <div class="status-pill status-completed">Completed</div>
-          </div>
-          <div class="order-item">
-            <img src="assets/images/pins.jpg" alt="Pin">
-            <div>
-              <strong>BatStateU Pin</strong>
-              <small>Type: Version 2</small>
-              <small>₱65.00</small>
-            </div>
-          </div>
-          <div class="order-footer">
-            <span class="total">Total: ₱65.00</span>
-          </div>
-        </div>
+        <?php endforeach; ?>
+
       </div>
     </div>
   </main>

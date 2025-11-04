@@ -2,6 +2,7 @@
     session_start();
 
     require_once __DIR__ . '/../../controllers/CartController.php';
+    require_once __DIR__ . '/../../controllers/ProductController.php';
     header('Content-Type: application/json');
 
     $input = json_decode(file_get_contents("php://input"), true);
@@ -23,6 +24,20 @@
         ]);
         exit;
     }
+
+    $productController = new ProductController();
+    $variation = $productController->fetchProductVariationInfobyId($variationId);
+
+    // Check stock 
+    if ($variation['data']['variation_stock'] < $quantity){
+
+        echo json_encode([
+            'success' => false,
+            'message' => 'Not enough stocks.'
+        ]);
+        exit;
+    }
+
 
     $controller = new CartController();
 
