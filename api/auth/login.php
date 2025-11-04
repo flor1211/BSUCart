@@ -8,12 +8,13 @@
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 
-        // $srcode = $_POST['srcode'];
-        $email = $_POST['email'];
+        $srcode = $_POST['srcode'];
+        // $email = $_POST['email'];
         $password = $_POST['password'];
 
         $auth = new AuthController();
-        $result = $auth->signIn($email, $password);
+        $result = $auth->signIn($srcode, $password);
+
 
         if ($result['success']){
             $_SESSION['user_id'] = $result['user']['id'];

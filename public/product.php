@@ -120,11 +120,11 @@
         margin: 15px 0;
       }
 
-      .size-btn, .btn-buy, .btn-cart {
+      .var-btn, .btn-buy, .btn-cart {
         cursor: pointer; 
       }
 
-      .size-btn {
+      .var-btn {
         min-width: 50px;
         padding: 8px 14px;
         border-radius: 6px;
@@ -132,7 +132,7 @@
         font-weight: 600;
         transition: all 0.3s ease;
       }
-      .size-btn.active {
+      .var-btn.active {
         background: #b10000;
         color: #fff;
         border-color: #b10000; 
@@ -416,9 +416,9 @@
                     <div class="d-flex flex-wrap gap-2">
                       <?php foreach ($variationData['data'] as $index => $variation): ?>
                         <?php $isOutofStock = $variation['stock'] <= 0; ?>
-                        <button 
+                        <button
                           type="button" 
-                          class="btn btn-outline-dark size-btn" 
+                          class="btn btn-outline-dark var-btn" 
                           data-id="<?= htmlspecialchars($variation['id']) ?>"
                           data-price="<?= htmlspecialchars($variation['price']) ?>"
                           data-stock="<?= htmlspecialchars($variation['stock']) ?>"
@@ -435,17 +435,21 @@
 
 
                <!-- Quantity Selector & Stock-->
-              <div class="quantity-selector">
+              <div class="quantity-selector d-none">
                 <label for="quantity">Quantity</label>
-                <button type="button" class="qty-btn" onclick="decreaseQty()">-</button>
+                <button type="button" id="decreaseBtn" class="qty-btn" onclick="decreaseQty()">-</button>
                 <input type="number" id="quantity" value="1" min="1">
-                <button type="button" class="qty-btn" onclick="increaseQty()">+</button>
+                <button type="button" id="increaseBtn" class="qty-btn" onclick="increaseQty()">+</button>
                 <span class= "text-muted mx-3" id="productStock">Select a variation</label>
               </div>
 
               <?php if ($_SESSION['loggedIn'] && isset($_SESSION['user_id'])){?>
                 <!-- Buttons -->
-                <button type="button" class="btn btn-buy">Buy this item</button>
+                <button type="button" class="btn btn-buy">
+                  <span><i class="bi bi-bag"></i> Buy this item</span>
+                  <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="buySpinner"></span>
+                </button>
+
                 <button type="button" class="btn btn-cart">Add to cart</button>  
                 
               <?php } else { ?>
@@ -457,7 +461,7 @@
         </div>
 
         <!-- DESCRIPTION SECTION -->
-
+      
         <div class="section-box desc-box">
           <h5 class="">Description</h5>
           <div class = "m-2">
@@ -629,17 +633,25 @@
 
     <script>
       document.addEventListener('DOMContentLoaded', function () {
-        const sizeBtns = document.querySelectorAll('.size-btn');
+        const varBtns = document.querySelectorAll('.var-btn');
         const priceEl = document.getElementById('productPrice');
-        const stockEl = document.getElementById('productStock')
+        const stockEl = document.getElementById('productStock');
+        const qtySelector = document.querySelector('.quantity-selector');
+        const qty = document.getElementById("quantity");
 
         // Variation button handler
-        sizeBtns.forEach(btn => {
+        varBtns.forEach(btn => {
           btn.addEventListener('click', function () {
-            sizeBtns.forEach(b => b.classList.remove('active'));
+            varBtns.forEach(b => b.classList.remove('active'));
             this.classList.add('active');
             const price = this.dataset.price;
             const stock = this.dataset.stock;
+            console.log(stock);
+
+            qtySelector.classList.remove('d-none');
+
+            qty.value = 1;
+            
             if (price) priceEl.textContent = "₱" + price ;
 
             if (stock > 0) {
@@ -665,18 +677,53 @@
         if (thumbs.length > 0) thumbs[0].classList.add('active');
       });
 
+      const increaseBtn = document.getElementById('increaseBtn');
+      const decreaseBtn = document.getElementById('decreaseBtn');
+
       // Quantity functions
       function increaseQty() {
+        let selectedVar = document.querySelector('.var-btn.active');
+        let stock = selectedVar.dataset.stock;
         let qty = document.getElementById("quantity");
+        if (stock <= parseInt(qty.value)) {
+          increaseBtn.disabled = true;
+        }
         qty.value = parseInt(qty.value) + 1;
+        console.log(qty.value);
       }
 
       function decreaseQty() {
         let qty = document.getElementById("quantity");
         if (parseInt(qty.value) > 1) {
+          if (increaseBtn.disabled){
+            increaseBtn.disabled = false;
+          }
           qty.value = parseInt(qty.value) - 1;
         }
       }
+
+      const qty = document.getElementById("quantity");
+      // Input Quantity
+      qty.addEventListener("blur", function() {
+        console.log("User left the input field with value:", qty.value);
+        checkQuantity(qty.value);
+      });
+
+      function checkQuantity(value) {
+        let selectedVar = document.querySelector('.var-btn.active');
+        let stock = selectedVar.dataset.stock;
+        if (value <= 0) {
+          alert("Quantity must be at least 1");
+          qty.value = 1;
+        }
+
+        if (value > parseInt(stock)){
+          alert("No enough stocks");
+          qty.value = 1;
+        }
+      }
+
+
     </script>
 
     <!-- Add to Cart -->
@@ -684,10 +731,13 @@
         document.addEventListener('DOMContentLoaded', function () {
           const addToCartBtn = document.querySelector('.btn-cart');
 
+          if (!addToCartBtn) return;
+
           addToCartBtn.addEventListener('click', function () {
 
-            const selectedVariation = document.querySelector('.size-btn.active');
+            const selectedVariation = document.querySelector('.var-btn.active');
             const quantity = document.getElementById('quantity').value;
+            const quantityField = document.getElementById('quantity');
 
             if (!selectedVariation) {
               alert('Please select a variation.');
@@ -712,10 +762,12 @@
                     alert(data.message || 'Item added to cart!');
                   } else {
                     alert(data.message || 'Failed to add to cart.');
+                    quantityField.value = 1;
                   }
                 })
                 .catch(error => {
                   console.error('Error:', error);
+                  alert(error || 'Failed to add to cart.');
                 });
               });
             });
@@ -725,17 +777,21 @@
     <script>
       document.addEventListener('DOMContentLoaded', function () {
         const buyNowBtn = document.querySelector('.btn-buy');
+        const buySpinner = document.getElementById('buySpinner');
 
         if (!buyNowBtn) return;
 
         buyNowBtn.addEventListener('click', function () {
-          const selectedVariation = document.querySelector('.size-btn.active');
+          const selectedVariation = document.querySelector('.var-btn.active');
           const quantity = document.getElementById('quantity').value;
 
           if (!selectedVariation) {
             alert('Please select a variation first.');
             return;
           }
+
+          buyNowBtn.disabled = true;
+          buySpinner.classList.remove('d-none');
 
           const variationId = selectedVariation.dataset.id;
 
@@ -760,6 +816,8 @@
           .catch(error => {
             console.error('Error:', error);
             alert('Unable to proceed. Try again later.');
+            buyNowBtn.disabled = false;
+            buySpinner.classList.add('d-none');
           });
         });
       });

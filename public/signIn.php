@@ -95,7 +95,7 @@
             <h3 class="mb-4 text-center">Login</h3>
         
             <form action="../api/auth/login.php" method="POST" class="w-100">
-                <input type="text" class="form-control mb-3" placeholder="Email" name="email" required>
+                <input type="text" class="form-control mb-3" placeholder="SR-Code " name="srcode" required>
                 <!-- <input type="password" class="form-control mb-2" placeholder="Password" name="password" required> -->
                 <div class="input-group mb-4">
                 <input type="password" class="form-control" placeholder="Password" name="password" id="password" required>
@@ -109,18 +109,20 @@
                 </a>
 
                 <button type="submit" class="btn btn-danger w-100 mb-1" id="loginBtn">
-                    <span id="btnText">LOGIN</span>
                     <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="btnSpinner"></span>
+                    <span id="btnText">LOGIN</span>
                 </button>
 
                 <div class="divider my-3">
                 <span>OR</span>
                 </div>
 
-                <a href="../api/auth/googleSignIn.php" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
+                <a href="../api/auth/googleSignIn.php" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3" id="googleSignInBtn">
                     <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
                     Log In with Google
+                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="btnGoogleSpinner"></span>
                 </a>
+
             </form>
         
             <p class="text-center mt-2 small">
@@ -167,9 +169,21 @@
             // Disable button to prevent multiple clicks
             loginBtn.disabled = true;
             
-            btnText.classList.add('d-none');
+            // btnText.classList.add('d-none');
             btnSpinner.classList.remove('d-none');
         });
+
+
+        // const googleBtn = document.getElementById('googleSignInBtn');
+        // const googleSpinner = document.getElementById('btnGoogleSpinner');
+
+        // googleBtn.onclick = function() {
+        //     googleBtn.disabled = true;
+        //     console.log('hey');
+        //     googelBtn.style.backgroundColor = 'red';
+        //     // googleSpinner.classlist.remove('d-none');
+        // };
+
     </script>
 
 

@@ -3,6 +3,7 @@
     // require_once __DIR__ . '/../services/GoogleAuthService.php';
     require_once __DIR__ . '/../services/GoogleSignInService.php';
     require_once __DIR__ . '/../services/GoogleSignUpService.php';
+    require_once __DIR__ . '/../controllers/UserController.php';
 
    class AuthController {
         private $userModel; 
@@ -23,9 +24,9 @@
             return ['success' => true, 'message' => "Email is registered"];
         }
 
-        public function signIn($email, $password){
+        public function signIn($srcode, $password){
             // Check if Google Sign In
-            $user = $this->userModel->signIn($email);
+            $user = $this->userModel->signIn($srcode);
 
             // if ($user['user_googleID'] != null) {
             //     return ['success' => false, 'message' => 'The email is connected to a Google account. Try to sign in with your Google account.'];
@@ -34,6 +35,7 @@
             if (!$user){
                 return ['success' => false, 'message' => 'Account not found. Try to create an account'];
             }
+
             
             // Check password
             if (!password_verify($password, $user['user_password'])){
@@ -77,7 +79,7 @@
 
         }
 
-        public function signUpGoogle($srcode, $lname, $fname, $email, $mobile, $googleID){
+        public function signUpGoogle($srcode, $lname, $fname, $email, $mobile, $googleID, $password){
 
             // Check if email already exist
             if ($this->userModel->findByEmail($email)){
@@ -89,9 +91,12 @@
                 return ['success' => false, 'message' => 'SR Code already registered.'];
             }
 
+            // Hash password
+            $hashedPass = password_hash($password, PASSWORD_DEFAULT);
+
             // Add User
             try {
-                $userId = $this->userModel->createAccountGoogle($srcode, $lname, $fname, $email, $mobile, $googleID);
+                $userId = $this->userModel->createAccountGoogle($srcode, $lname, $fname, $email, $mobile, $googleID, $hashedPass);
                 if ($userId) {
                     return ['success' => true, 'message' => 'Successfully registered.'];
                 } else {
@@ -132,7 +137,7 @@
                     $_SESSION['user_role'] = $user['user_role'];
                     $_SESSION['message'] = "Logged In";
                     $getProfile = new UserController();
-                    $profile = $getProfile->getUserProfile($result['user']['id']);
+                    $profile = $getProfile->fetchUserProfile($user['user_id']);
 
                     $_SESSION['user_fullname'] = $profile['data']['profile_firstname'] . " " . $profile['data']['profile_lastname'];
 
@@ -156,7 +161,7 @@
                 //     exit;
                 // }
 
-                $_SESSION['message'] = "Account Not Registered. Try to Sign In";
+                $_SESSION['message'] = "Account Not Registered. Try to Sign Up";
                 header("Location: ../../public/signIn.php");
                 exit;
 
@@ -195,6 +200,7 @@
                 if ($byGoogleId) {
                     $_SESSION['message'] = "This email is already linked to a Google account. Please sign in with Google ton continue";
                     header("Location: ../../public/signUp.php");
+                    exit;
                 }
 
                 $byEmail = $this->userModel->findbyEmail($email);
@@ -202,6 +208,7 @@
                 if ($byEmail) {
                     $_SESSION['message'] = "This email is already registered. Please log in instead or use Google Sign-In.";
                     header("Location: ../../public/signUp.php");
+                    exit;
                 }
 
                 // Store Google info temporarily for signup
@@ -212,7 +219,7 @@
                     'google_id' => $googleId
                 ];
 
-                header("Location: ../../public/signup/signUpGoogle.php");
+                header("Location: ../../public/signUp.php");
                 exit;
 
             } catch (Exeption $e) {

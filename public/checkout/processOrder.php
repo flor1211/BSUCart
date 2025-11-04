@@ -80,7 +80,7 @@
             <span class="visually-hidden">Loading...</span>
         </div>
         <h4 class="mt-4">Processing your order...</h4>
-        <p class="text-muted">Please wait while we finalize your checkout.</p>
+        <p class="text-muted">Please wait while we finalize your checkout. Do not refresh or leave the site!</p>
         </div>
     </div>
 

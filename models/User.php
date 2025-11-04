@@ -34,17 +34,17 @@
             return $stmt->execute([$srcode, $password, $lname, $fname, $email, $mobile]);
         }
 
-        public function createAccountGoogle($srcode, $lname, $fname, $email, $mobile, $googleID){
-            $stmt = $this->conn->prepare("CALL createAccountGoogle(?, ?, ?, ?, ?, ?)");
-            return $stmt->execute([$srcode, $lname, $fname, $email, $mobile, $googleID]);
+        public function createAccountGoogle($srcode, $lname, $fname, $email, $mobile, $googleID, $password){
+            $stmt = $this->conn->prepare("CALL createAccountGoogle(?, ?, ?, ?, ?, ?, ?)");
+            return $stmt->execute([$srcode, $lname, $fname, $email, $mobile, $googleID, $password]);
         }
 
 
         // Log In
 
-        public function signIn($email){
+        public function signIn($srcode){
             $stmt = $this->conn->prepare("CALL logIn(?)");
-            $stmt->execute([$email]);
+            $stmt->execute([$srcode]);
             return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
         }
 

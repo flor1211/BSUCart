@@ -58,7 +58,7 @@
     <?php include "../includes/topnavbar.php"; ?>
 
     <div class="container d-flex justify-content-center align-items-center success-container">
-        <div class="text-center p-4 col-md-6">
+        <div class="text-center p-4 col-md-9">
             <div class="check-icon mb-3">
                 <i class="bi bi-check-circle-fill"></i>
             </div>

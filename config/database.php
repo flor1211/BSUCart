@@ -2,7 +2,7 @@
 
 class Database {
     private $host = 'localhost';
-    private $db_name = 'bsucart2';
+    private $db_name = 'bsucart';
     private $username = 'root';
     private $password = '';
     private $port = '3306';

@@ -11,26 +11,27 @@
 
         $googleSignUp = $_SESSION['google_signUp']['google_id'] ?? null;
 
-        if ($googleSignUp){
+        // if ($googleSignUp){
             $srcode = $_POST['srcode'];
             $lname = $_SESSION['google_signUp']['lastname'];
             $fname = $_SESSION['google_signUp']['firstname'];
             $email = $_SESSION['google_signUp']['email'];
             $mobile = $_POST['mobilenum'];
             $googleID = $_SESSION['google_signUp']['google_id'];
+            $password = $_POST['confirmpassword'];
         
-            $result = $auth->signUpGoogle($srcode, $lname, $fname, $email, $mobile, $googleID);
+            $result = $auth->signUpGoogle($srcode, $lname, $fname, $email, $mobile, $googleID, $password);
 
-        } else {
-            $srcode = $_POST['srcode'];
-            $password = $_POST['password'];
-            $lname = $_POST['lastname'];
-            $fname = $_POST['firstname'];
-            $email = $_POST['email'];
-            $mobile = $_POST['mobilenum'];
+        // } else {
+        //     $srcode = $_POST['srcode'];
+        //     $password = $_POST['password'];
+        //     $lname = $_POST['lastname'];
+        //     $fname = $_POST['firstname'];
+        //     $email = $_POST['email'];
+        //     $mobile = $_POST['mobilenum'];
 
-            $result = $auth->signUp($srcode, $password, $lname, $fname, $email, $mobile);
-        }
+        //     $result = $auth->signUp($srcode, $password, $lname, $fname, $email, $mobile);
+        // }
     
         if ($result['success']){
 
@@ -44,7 +45,7 @@
             session_destroy();
             session_start();
             $_SESSION['message'] = $result['message'];
-            header("Location: ../../public/signUp.php");
+            header("Location: ../../public/signIn.php");
         }
     
     }

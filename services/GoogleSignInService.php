@@ -18,6 +18,7 @@
             $this->client->setRedirectUri($_ENV['GOOGLE_SIGNIN_REDIRECT_URI']);
             $this->client->addScope("email");
             $this->client->addScope("profile");
+            $this->client->setPrompt('select_account');
             
         }
 
