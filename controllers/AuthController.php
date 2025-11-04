@@ -1,6 +1,8 @@
 <?php
     require_once __DIR__  . '/../models/User.php';
-    require_once __DIR__ . '/../services/GoogleAuthService.php';
+    // require_once __DIR__ . '/../services/GoogleAuthService.php';
+    require_once __DIR__ . '/../services/GoogleSignInService.php';
+    require_once __DIR__ . '/../services/GoogleSignUpService.php';
 
    class AuthController {
         private $userModel; 
@@ -11,20 +13,34 @@
         }
 
 
-        public function signIn($email, $password){
+        public function findUserbyEmail($email){
             $user = $this->userModel->findbyEmail($email);
 
             if (!$user){
-                return ['success' => false, 'message' => 'Account not found. Try to Google Sign In'];
+                return ['success' => false, 'message' => 'Email not found. Try again'];
             }
 
+            return ['success' => true, 'message' => "Email is registered"];
+        }
+
+        public function signIn($email, $password){
+            // Check if Google Sign In
+            $user = $this->userModel->signIn($email);
+
+            // if ($user['user_googleID'] != null) {
+            //     return ['success' => false, 'message' => 'The email is connected to a Google account. Try to sign in with your Google account.'];
+            // } 
+
+            if (!$user){
+                return ['success' => false, 'message' => 'Account not found. Try to create an account'];
+            }
             
             // Check password
             if (!password_verify($password, $user['user_password'])){
                 return ['success' => false, 'message' => 'Invalid credentials.'];
             }
 
-            return ['success' => true, 'user' => ['id' => $user['user_id'], 'role' => $user['role']], 'message' => 'sakses'];
+            return ['success' => true, 'user' => ['id' => $user['user_id'], 'role' => $user['user_role']], 'message' => 'sakses'];
             
         }
 
@@ -65,7 +81,7 @@
 
             // Check if email already exist
             if ($this->userModel->findByEmail($email)){
-                return ['success' => false, 'message' => 'Email already registered.'];
+                return ['success' => false, 'message' => 'This email is already registered. Please log in instead or use Google Sign-In'];
             }
 
             // Check if srcode already exist
@@ -89,42 +105,106 @@
 
         }
 
-        public function googleLogin(){
-            $google = new GoogleAuthService();
+        /*
+            Google Sign In
+        */
+        public function googleSignIn() {
+
+            $google = new GoogleSignInService();
             header("Location: " . $google->getAuthUrl());
             exit;
         }
 
-        public function googleCallBack($code){
-
+        public function googleSignInCallBack($code){
+            $google = new GoogleSignInService();
+            
             try { 
-                $google = new GoogleAuthService();
+                $googleUser = $google->getUserData($code);
+
+                $email = $googleUser->email;
+                $googleId = $googleUser->id;     
+
+                // Check by GoogleID
+                $user = $this->userModel->findbyGoogleID($googleId);
+
+                if ($user) {   
+                    $_SESSION['user_id'] = $user['user_id'];
+                    $_SESSION['user_role'] = $user['user_role'];
+                    $_SESSION['message'] = "Logged In";
+                    $getProfile = new UserController();
+                    $profile = $getProfile->getUserProfile($result['user']['id']);
+
+                    $_SESSION['user_fullname'] = $profile['data']['profile_firstname'] . " " . $profile['data']['profile_lastname'];
+
+
+                    // echo "<pre>";
+                    // print_r ($profile);
+                    // echo "</pre>";
+                    // exit;
+
+                    header("Location: ../../public/homepage.php");
+                    exit;
+                } 
+
+                // Check by Email
+                // $byEmail = $this->userModel->findbyEmail($email);
+                // if ($byEmail) {
+                //     $_SESSION['user_id'] = $user['user_id'];
+                //     $_SESSION['user_role'] = $user['user_role'];
+                //     $_SESSION['message'] = "Logged In";
+                //     header("Location: ../../public/homepage.php");
+                //     exit;
+                // }
+
+                $_SESSION['message'] = "Account Not Registered. Try to Sign In";
+                header("Location: ../../public/signIn.php");
+                exit;
+
+            } catch (Exception $e) {
+                // Handle OAuth errors gracefully
+                $_SESSION['message'] = "Google Sign-In failed: " . $e->getMessage();
+                header("Location: ../../public/signIn.php");
+                exit;
+            }
+        }
+
+
+        /*
+            Google Sign Up
+        */
+        public function googleSignUp() {
+
+            $google = new GoogleSignUpService();
+            header("Location: " . $google->getAuthUrl());
+            exit;
+        }
+
+        public function googleSignUpCallback($code){
+            $google = new GoogleSignUpService();
+
+            try {
                 $googleUser = $google->getUserData($code);
 
                 $email = $googleUser->email;
                 $firstname = $googleUser->givenName;
                 $lastname = $googleUser->familyName;
-                $googleId = $googleUser->id;       
+                $googleId = $googleUser->id;
 
-                // Check if google id already exist
-                $user = $this->userModel->findbyGoogleID($googleId);
+                $byGoogleId = $this->userModel->findbyGoogleID($googleID);
 
-                if ($user){   
-                    $_SESSION['user_id'] = $user['user_id'];
-                    $_SESSION['user_role'] = $user['user_role'];
-
-                    $_SESSION['message'] = "Logged In";
-                    header("Location: ../../public/homepage.php");
-                    exit;
-                } 
-                
-                // Check if email already exist
-                if ($this->userModel->findbyEmail($email)){
-                    $_SESSION['message'] = "Email already registered." ;
-                    header("Location: ../../public/failed.php");
-                    exit;
+                if ($byGoogleId) {
+                    $_SESSION['message'] = "This email is already linked to a Google account. Please sign in with Google ton continue";
+                    header("Location: ../../public/signUp.php");
                 }
-            
+
+                $byEmail = $this->userModel->findbyEmail($email);
+
+                if ($byEmail) {
+                    $_SESSION['message'] = "This email is already registered. Please log in instead or use Google Sign-In.";
+                    header("Location: ../../public/signUp.php");
+                }
+
+                // Store Google info temporarily for signup
                 $_SESSION['google_signUp'] = [
                     'firstname' => $firstname,
                     'lastname'  => $lastname,
@@ -133,18 +213,15 @@
                 ];
 
                 header("Location: ../../public/signup/signUpGoogle.php");
-
                 exit;
 
-            } catch (Exception $e) {
-                // Handle OAuth errors gracefully
-                $_SESSION['message'] = "Google Sign-In failed: " . $e->getMessage();
-                header("Location: ../../public/failed.php");
+            } catch (Exeption $e) {
+                $_SESSION['message'] = "Google Sign-Up failed: " . $e->getMessage();
+                header("Location: ../../public/signIn.php");
                 exit;
             }
-
-
         }
+
 
    }
 

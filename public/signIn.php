@@ -1,11 +1,14 @@
 <?php
     
     session_start();
-    session_unset();
 
     echo "<pre>";
     print_r ($_SESSION);
     echo "</pre>";
+
+    $message = $_SESSION['message'] ?? null;
+
+    session_unset();
 
 ?>
 
@@ -105,13 +108,16 @@
                     Forgot your password?
                 </a>
 
-                <button type="submit" class="btn btn-danger w-100 mb-1">LOGIN</button>
+                <button type="submit" class="btn btn-danger w-100 mb-1" id="loginBtn">
+                    <span id="btnText">LOGIN</span>
+                    <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="btnSpinner"></span>
+                </button>
 
                 <div class="divider my-3">
                 <span>OR</span>
                 </div>
 
-                <a href="../api/auth/google.php" type="button" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
+                <a href="../api/auth/googleSignIn.php" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
                     <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="20" class="me-2">
                     Log In with Google
                 </a>
@@ -119,6 +125,10 @@
         
             <p class="text-center mt-2 small">
                 Don't have an account? <a href="signUp.php">Sign Up</a>
+            </p>
+            
+            <p class="text-center small" style="color:red;">
+                <?= htmlspecialchars($message) ?>
             </p>
         </div>
     </main>
@@ -146,6 +156,22 @@
         });
 
     </script>
+
+    <script>
+        const form = document.querySelector('form');
+        const loginBtn = document.getElementById('loginBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        form.addEventListener('submit', () => {
+            // Disable button to prevent multiple clicks
+            loginBtn.disabled = true;
+            
+            btnText.classList.add('d-none');
+            btnSpinner.classList.remove('d-none');
+        });
+    </script>
+
 
 </body>
 </html>

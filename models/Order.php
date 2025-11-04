@@ -11,6 +11,26 @@
             $this->conn = $db->getConnection();
         }
 
+        public function getUserOrders($userID){
+            $stmt = $this->conn->prepare("CALL getUserOrders(?)");
+            $stmt->execute([$userID]);
+            $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $result ?: [];
+        }
+
+        public function getUserOrderItems($userID, $orderID){
+            $stmt = $this->conn->prepare("CALL getUserOrderItems(?, ?)");
+            $stmt->execute([$userID, $orderID]);
+            $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $result ?: [];
+        }
+
+        public function getOrderbyReference($reference){
+            $stmt = $this->conn->prepare("CALL getOrderbyReference(?)");
+            $stmt->execute([$reference]);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;   
+        }
 
         public function createOrder($userID, $orderInfo, $items) {
             try {

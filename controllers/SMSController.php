@@ -1,23 +1,30 @@
 <?php
-
     require_once __DIR__ . '/../services/SMSService.php';
 
     class SMSController {
-        private $service;
+        private $smsService;
 
-        public function __construct(){
-            $this->service = new SMSService();
+        public function __construct() {
+            $this->smsService = new SMSService();
         }
 
-        public function sendOTP($to) {
-            $otp = random_int(100000, 999999);
-            $message = "Your OTP code is $otp. DEDMA sayo.";
-            return $this->service->send($to, $message);
+        // Sign-up verification
+        public function sendSignUpVerCode($to, $code) {
+            $type = "Sign Up Verification";
+            $message = "Verification Code: {$code}";
+            return $this->smsService->send($to, $type, $message);
         }
 
-        public function sendNotif($to, $message) {
-            return $this->service->send($to, $message);
+        // Order confirmation
+        public function sendOrderConfirmation($number, $name, $orderReference) {
+            $type = "Order Confirmation";
+            $message = "Hello" . ($name ? " {$name}" : "") . "!\n\n"
+                . "Your order has been successfully placed with BSU Cart.\n\n"
+                . "Order Reference: {$orderReference}\n\n"
+                . "We’ll notify you once it’s ready for pickup.\n\n"
+                . "Thank you for shopping with us!\n\n"
+                . "— The BSU Cart Team \n\n";
+
+            return $this->smsService->send($number, $type, $message);
         }
     }
-
-?>

@@ -1,6 +1,6 @@
 <?php
     session_start();
-    require_once __DIR__ . '/../../controllers/ProductController.php';
+    require_once __DIR__ . '/../../../controllers/ProductController.php';
 
     $controller = new ProductController();
 
@@ -8,7 +8,7 @@
 
     if ($response['success']) {
         $_SESSION['message'] = $response['message'];
-        header("Location: ../../public/admin/products.php");
+        header("Location: ../../../public/admin/products.php");
         exit();
     } 
 

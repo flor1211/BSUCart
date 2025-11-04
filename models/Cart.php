@@ -34,6 +34,13 @@
             return $result ?: null;
         }
 
+        public function getCartItem($cartID, $productID) {
+            $stmt = $this->conn->prepare("CALL getCartItem(?, ?)");
+            $stmt->execute([$cartID, $productID]);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;
+        }
+
         public function getCartItems($userID) {
             $stmt = $this->conn->prepare("CALL getCartItems(?)");
             $stmt->execute([$userID]);

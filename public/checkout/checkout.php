@@ -7,6 +7,7 @@
   }
 
   require_once __DIR__ . '/../../controllers/UserController.php';
+  require_once __DIR__ . '/../../controllers/ProductController.php';
   require_once __DIR__ . '/../../controllers/CartController.php';
   require_once __DIR__ . '/../../config/helpers.php';
 
@@ -16,9 +17,42 @@
 
   $profile = $userController->fetchUserProfile($userID);
 
-
   $cartController = new CartController();
-  $items = $cartController->fetchCartItems($userID);
+  $items = [];
+
+  if (isset($_GET['buy_now']) || isset($_SESSION['buy_now'])) {
+
+    $productController = new ProductController();
+    $variation = $productController->fetchProductVariationInfobyId($_SESSION['buy_now']['variation_id']);
+
+    // Check stock 
+    if ($variation['data']['variation_stock'] < $_SESSION['buy_now']['quantity']){
+        unset($_SESSION['buy_now']);
+
+        $_SESSION['message'] = "Not enough stock for " . $variation['data']['product_name'] . ".";
+        header("Location: failedCheckout.php");
+        exit();
+    }
+
+    $singleItem = $variation['data'];
+    $singleItem['quantity'] = $_SESSION['buy_now']['quantity'];
+    $items['data'] = [$singleItem];
+
+  } else {
+    $items = $cartController->fetchCartItems($userID);
+
+    // Check stock
+    if (!empty($items['data']) && is_array($items['data'])) {
+        foreach ($items['data'] as $item) {
+            if ($item['quantity'] > $item['variation_stock']) {
+                $_SESSION['message'] = "Not enough stock for {$item['product_name']}.";
+                header("Location: failedCheckout.php");
+                exit();
+            }
+        }
+    }
+  }
+
 
 ?>
 
@@ -259,9 +293,6 @@
                     <option value="15:00:00">3:00 PM</option>
                     <option value="15:30:00">3:30 PM</option>
                     <option value="16:00:00">4:00 PM</option>
-                    <option value="16:30:00">4:30 PM</option>
-                    <option value="17:00:00">5:00 PM</option>
-                    <option value="17:30:00">5:30 PM</option>
 
                   </select>
                   <div class="invalid-feedback">Please select a pick-up time.</div>
@@ -354,8 +385,12 @@
               <span>₱ <?= number_format($grandTotal, 2) ?></span>
             </div>
             <button id="confirmBtn" class="btn btn-danger w-100 mt-4 fw-bold" type="button">
-              CONFIRM ORDER
+              <span id="btnText">CONFIRM ORDER</span>
+              <div id="btnSpinner" class="spinner-border spinner-border-sm text-light ms-2 d-none" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
             </button>
+
           </div>
         </div>
 
@@ -385,22 +420,33 @@
   
   <!-- Checkout -->
   <script>
-    // Bootstrap validation + custom thank you logic
     document.getElementById("confirmBtn").addEventListener("click", function () {
-      const forms = document.querySelectorAll(".needs-validation");
       const form = document.getElementById("checkoutForm");
-      let allValid = true;
+      const forms = document.querySelectorAll(".needs-validation");
 
-      forms.forEach(form => {
-        if (!form.checkValidity()) {
-          form.classList.add("was-validated");
+      let allValid = true;
+      forms.forEach(f => {
+        if (!f.checkValidity()) {
+          f.classList.add("was-validated");
           allValid = false;
         }
       });
-      if (allValid) {
-        form.submit();
-      }
+
+      if (!allValid) return;
+
+      // Show spinner & disable button
+      const btn = this;
+      const spinner = document.getElementById("btnSpinner");
+      const btnText = document.getElementById("btnText");
+
+      btn.disabled = true;
+      spinner.classList.remove("d-none");
+      btnText.textContent = "Processing...";
+
+      // Submit the form
+      form.submit();
     });
   </script>
+
 </body>
 </html>

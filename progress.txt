@@ -50,7 +50,9 @@ pauleen: adminacc.php
 
     composer require twilio/sdk
     composer require infobip
-
+    
+    composer require phpmailer/phpmailer
+    
     integrating SMS failed
 
 
@@ -83,8 +85,6 @@ pauleen: adminacc.php
     
     to do: checkout api
 
-
-
 10/22
     redesign checkoout page
 
@@ -93,4 +93,43 @@ pauleen: adminacc.php
     to do: update stocks
     to do: verification in onsite payment
 
-10/23
+10/23  
+    sms integ
+    email integ
+
+    reflow the sign up
+
+    last stop, verifying code
+
+
+10/27
+    signup done.    to do: via google, mobile verif // done
+    forgotpass done.  to do: resend code 
+
+    logIn using email  to do: via google // done
+
+-----------
+done cart Features
+done onsite Checkout // to  do: verification , sms notif
+done product stock decrease after checkout
+
+done sms logging
+done email logging
+
+to do: sign up & forgot pass
+
+done fixing DATA saves in Order Processing
+
+11/02
+    done onsite checkout: verification, and email/sms confirmation
+
+    done Buy Now
+        in checkout, done VALIDATION for checking stocks before going to Checkout page & another validation for saving Order
+        in add to cart, checking stocks VALIDATION
+
+    done Account page, order displaying
+    created order.php page, not functional
+
+    on staff pages
+        created products and categories page, not full
+        orderlogging, SP (getOrderbyReference, getOrderItemsbyReference)

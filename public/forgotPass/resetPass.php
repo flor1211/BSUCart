@@ -1,3 +1,19 @@
+<?php
+
+  session_start();
+
+    if (!isset($_SESSION['forgotPassPAGE']) == true) {
+        header("Location: ../signIn.php");
+        exit();
+    }
+
+
+  echo "<pre>";
+  print_r($_SESSION);
+  echo "</pre>";
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,7 +71,7 @@
         <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
             <h2 class="mb-3 text-center">New Password</h2>
 
-            <form action="../signIn.php" method="POST" class="w-100 m-3">
+            <form id="resetPasswordForm" method="POST" class="w-100 m-3">
 
               <div class="input-group mb-3">
                 <input type="password" class="form-control" placeholder="Enter New Password" name="newpassword" id="newPassword" required>
@@ -71,9 +87,11 @@
                 </span>
               </div>
 
-              <button type="submit" class="btn btn-danger w-100 mb-2">Save Password</button>
+              <button type="submit" id="resetBtn" class="btn btn-danger w-100 mb-2">Save Password</button>
 
             </form>
+
+            <p id="resetPasswordError" style="color: red"></p>
 
 
         </div>
@@ -114,6 +132,53 @@
           toggleConfirmIcon.classList.toggle("bi-eye-slash");
         });
     </script>
+
+    <script>
+      const resetForm = document.getElementById("resetPasswordForm");
+      const resetBtn = document.getElementById("resetBtn");
+      const errorEl = document.getElementById("resetPasswordError");
+
+      resetForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorEl.textContent = "";
+
+        const newPassword = document.getElementById("newPassword").value.trim();
+        const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+        if (newPassword !== confirmPassword) {
+          errorEl.textContent = "Passwords do not match.";
+          return;
+        }
+
+        // Show loading spinner in button
+        resetBtn.disabled = true;
+        resetBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Saving...`;
+
+        try {
+          const response = await fetch("../../api/auth/forgotPass/resetPass.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ newpass: newPassword })
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            alert("Password reset successfully!");
+            window.location.href = "../signIn.php";
+          } else {
+            errorEl.textContent = data.message || "Failed to reset password.";
+          }
+        } catch (err) {
+          console.error(err);
+          errorEl.textContent = "Error resetting password. Please try again.";
+        } finally {
+          resetBtn.disabled = false;
+          resetBtn.innerHTML = "Save Password";
+        }
+      });
+    </script>
+
 
 </body>
 </html>

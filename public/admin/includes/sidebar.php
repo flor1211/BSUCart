@@ -90,6 +90,29 @@
                         </li>
                     </ul>
                 </li>
+                <!-- Dropdown-->
+                <li class="nav-item dropdown-container">
+                    <a href="#" class="nav-link sidebar-dropdown-toggle">
+                        <span class="material-symbols-rounded">star</span>
+                        <span class="nav-label">Logs</span>
+                        <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
+                    </a>
+                    <!-- Dropdown Menu-->
+                    <ul class="sidebar-dropdown">
+                        <li class="nav-item">
+                            <a class="nav-link dropdown-title">Logs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../admin/logs.php" class="nav-link dropdown-link">SMS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../admin/staff.php" class="nav-link dropdown-link">Staff</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link dropdown-link">Admin</a>
+                        </li>
+                    </ul>
+                </li>
                 <li class="nav-item">
                     <a href="#" class="nav-link">
                         <span class="material-symbols-rounded">notifications</span>

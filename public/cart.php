@@ -1,9 +1,9 @@
 <?php
   session_start();
 
-  // echo "<pre>";
-  // print_r ($_SESSION);
-  // echo "</pre>";
+  echo "<pre>";
+  print_r ($_SESSION);
+  echo "</pre>";
 
   require_once __DIR__ . '/../controllers/CartController.php';
   require_once __DIR__ . '/../config/helpers.php';
@@ -26,6 +26,7 @@
   // echo "<pre>";
   // print_r ($items);
   // echo "</pre>";
+
 
 
 ?>

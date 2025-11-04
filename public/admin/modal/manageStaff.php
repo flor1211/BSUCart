@@ -1,5 +1,5 @@
 <!-- Add Product Modal -->
-<div class="modal fade" id="addStaffModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="addStaffModalLabel" aria-hidden="true">
+<div class="modal fade" id="addStaffModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="addStaffModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       

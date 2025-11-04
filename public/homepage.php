@@ -3,13 +3,12 @@
   
   unset($_SESSION['google_signUp']);
 
-  
   echo "<pre>";
   print_r ($_SESSION);
   echo "</pre>";
 
-  $_SESSION['user_id'] = 1;
-  $_SESSION['user_role'] = 'student';
+  // $_SESSION['user_id'] = 1;
+  // $_SESSION['user_role'] = 'student';
             
   require_once __DIR__ . '/../controllers/CategoryController.php';
   // require_once __DIR__ . '/../controllers/ProductController.php';
@@ -39,7 +38,7 @@
     <link rel="stylesheet" href="assets/css/pages.css">
 
     <style>
-      /* ================= HERO (Gray) ================= */
+      /* Hero Section */
 
       .hero-section {
         background-color: #E1E1E1;

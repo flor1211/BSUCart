@@ -22,7 +22,6 @@
     if ($quantity < 1) $quantity = 1;
 
     $cartController = new CartController();
-
     $result = $cartController->updateQuantity($userID, $itemID, $quantity);
 
     if ($result['success']) {

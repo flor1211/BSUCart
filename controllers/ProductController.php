@@ -79,6 +79,30 @@
             }
         }
 
+        public function updateProductStockCheckout($cartItems){
+            foreach ($cartItems['data'] as $item) {
+                $items[] = [
+                    'product_id' => $item['product_id'],
+                    'variation_id' => $item['variation_id'],
+                    'quantity'   => $item['quantity']
+                ];
+            }
+
+            try {
+                $result = $this->productModel->updateProductStockCheckout($items);
+                if ($result) {
+                
+                    return ['success' => true, 'message' => 'Product stocks successfully.'];
+                } else {
+                    return ['success' => false, 'message' => 'Failed to update stocks.'];
+                }
+
+            } catch (Exception $e) {
+                return ['success' => false, 'message' => 'An error occurred. ' . $e->getMessage()];
+            }
+
+        }
+
         public function fetchProductbyId($id){
             $product = $this->productModel->getProductbyId($id);
 
@@ -99,14 +123,24 @@
             return ['success' => true, 'data' => $images];
         }
 
-        public function fetchProductVariationbyId($id){
-            $variation = $this->productModel->getProductVariationbyId($id);
+        public function fetchProductVariationsbyId($id){
+            $variation = $this->productModel->getProductVariationsbyId($id);
 
             if (!$variation){
                 return ['success' => false, 'message' => 'Product not exist. Try to search a new one.'];
             }
 
             return ['success' => true, 'data' => $variation];
+        }
+
+        public function fetchProductVariationInfobyId($id){
+            $product = $this->productModel->getProductVariationInfobyId($id);
+
+            if (!$product){
+                return ['success' => false, 'message' => 'Product not exist.'];
+            }
+
+            return ['success' => true, 'data' => $product];
         }
 
         public function fetchProductperCategory(){
