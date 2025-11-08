@@ -2,8 +2,8 @@
     session_start();
 
     require_once __DIR__ . '../../../../controllerS/AccountController.php';
-    require_once __DIR__ . '../../../../services/EmailService.php';
-    require_once __DIR__ . '../../../../services/SMSService.php';
+    require_once __DIR__ . '../../../../controllers/EmailController.php';
+    require_once __DIR__ . '../../../../controllers/SMSController.php';
 
     header('Content-Type: application/json');
 
@@ -17,8 +17,8 @@
     $password = trim($input['newpass']);
 
     $account = new AccountController();
-    $emailService = new EmailService();
-    $sms = new SMSService();
+    $emailService = new EmailController();
+    $sms = new SMSController();
 
     $user = $account->changePassword($email, $password);
 

@@ -40,6 +40,28 @@
 
         }
 
+        public function updateCategory($id, $name){
+
+            if (empty($id) || empty($name)) {
+                return ['success' => false, 'message' => 'Category name and image are required.'];
+            }
+
+            try {
+                $result = $this->categoryModel->updateCategory($id, $name);
+
+                if ($result){
+                    return ['success' => true, 'message' => 'Category updated successfully.'];
+                } else {
+                    return ['success' => false, 'message' => 'An error occurred. '];
+                }   
+            } catch (Exception $e) {
+                // Error
+                return ['success' => false, 'message' => 'An error occured. ' . $e->getMessage()];
+            }
+     
+
+        }
+
         public function fetchCategories(){
             // fetch all categories
             $categories = $this->categoryModel->getAllCategories();
@@ -75,6 +97,17 @@
             return ['success' => true, 'data' => $categories];
         }
 
+        public function fetchCategorybyId($id){
+            // fetch category
+            $category = $this->categoryModel->getCategorybyId($id);
+
+            if (!$category){
+                return ['success' => false, 'message' => 'Category not found.'];
+            }
+
+            return ['success' => true, 'data' => $category]; 
+            
+        }
 
    }
 

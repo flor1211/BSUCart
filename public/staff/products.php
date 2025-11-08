@@ -1,92 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>BSU Cart | Products</title>
-    
-    <!-- Bootstrap CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <!-- Bootstrap Icon CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
+        <title>BatStateU Cart | Dashboard</title>
+        <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+        <link rel="stylesheet" href="../assets/css/staff/newstaff.css">
+        <!-- Google Fonts Icons-->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
-    <link rel="stylesheet" href="../assets/css/staff/staff.css">
+        <!-- TinyMCE CDN -->
+        <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
-    <!-- Google Fonts Icons-->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+        <!-- Bootstrap CDN -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <!-- Bootstrap Icon CDN -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <!-- TinyMCE CDN -->
-    <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
-    <!-- DataTables css -->
-    <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
-
-    <style>
-        .content {
-            background-color: var(--bs-light);
-            min-height: calc(100vh - 60px);
-        }
-        
-    </style>
-
-</head>
-
+        <!-- DataTables css -->
+        <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+        <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
+    </head>
 <body>
 
-    <div class="layout">
+    <?php include 'includes/sidebar.php'; ?>
 
-        <!-- Sidebar -->
-        <?php include "includes/sidebar.php" ?>
+    <header>
+        <div class="menu-toggle">
+            <label for="sidebar-toggle">
+                <span class="las la-bars"></span>
+            </label>
+        </div>
 
-        <main class="main-content">
-            <div class="page-header d-flex align-items-center">
-                <button class="sidebar-menu-button me-2">
-                    <span class="material-symbols-rounded">menu</span>
+        <div class="header-icons">
+            <span class="las la-search"></span>
+            <span class="las la-bookmark"></span>
+            <span class="las la-sms"></span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header d-flex align-items-center">
+            <h1 class="mb-0">Products</h1>
+
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
-                <h1 class="mb-0">Products</h1>
-
-                <div class="ms-auto d-flex align-items-center gap-2">
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-download"></i><span><strong> Import</strong></span> 
-                    </button>
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                    </button>
-                    <div class="vr mx-2"></div>
-                    <button class="btn btn-danger btn-sm " data-bs-toggle="modal" data-bs-target="#addProductModal">
-                        <i class="bi bi-plus-lg"></i><span> Add Product</span>
-                    </button>
-                </div>
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
+                </button>
+                <div class="vr mx-2"></div>
+                <button class="btn btn-danger btn-sm " data-bs-toggle="modal" data-bs-target="#addProductModal">
+                    <i class="bi bi-plus-lg"></i><span> Add Product</span>
+                </button>
             </div>
+        </div>
 
-            <div class="content">
-                <div class="container-fluid p-4">
-                    <table id="productsTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>ID</th>
-                                <!-- <th>Image</th> -->
-                                <th>Category</th>
-                                <th>Product Name</th>
-                                <th>Stocks Available</th>
-                                <th>Starting Price</th>
-                                <th>Created at</th>
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
+        <div class="content">
+            <div class="container-fluid p-4">
+                <table id="productsTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <!-- <th>Image</th> -->
+                            <th>Category</th>
+                            <th>Product Name</th>
+                            <th>Stocks Available</th>
+                            <th>Starting Price</th>
+                            <th>Created at</th>
+                        </tr>
+                    </thead>
+                </table>
             </div>
+        </div>
 
 
-            
+        
         </main>
 
-    </div>
+  <div>
+    <label for="sidebar-toggle"></label>
+  </div>
 
-
-    <!-- Modals -->
-
+  
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -173,7 +171,6 @@
 
         
     </script>
-
-
 </body>
 </html>
+

@@ -28,6 +28,68 @@
             }
         }
 
+        public function updateProduct($product) {
+            try {
+                // Encode the entire product array as JSON
+                $productJSON = json_encode($product);
+                $stmt = $this->conn->prepare("CALL updateProduct(:productJSON)");
+                $stmt->bindParam(':productJSON', $productJSON, PDO::PARAM_STR);
+                $stmt->execute();
+
+                $stmt->closeCursor();
+
+                return true;
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                return false;
+            }
+        }
+
+
+        public function updateVariationStock($id, $newStock){
+            try {
+                $stmt = $this->conn->prepare("CALL updateVariationStock(?, ?)");
+                $stmt->execute([$id, $newStock]);
+
+                $stmt->closeCursor();
+
+                return true;
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                return false;
+            }  
+        }
+
+        public function updateVariationPrice($id, $newPrice){
+            try {
+                $stmt = $this->conn->prepare("CALL updateVariationPrice(?, ?)");
+                $stmt->execute([$id, $newPrice]);
+
+                $stmt->closeCursor();
+
+                return true;
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                return false;
+            }  
+        }
+
+        public function updateVariationStatus($id, $status){
+            try {
+                $stmt = $this->conn->prepare("CALL updateVariationStatus(?, ?)");
+                $stmt->execute([$id, $status]);
+
+                $stmt->closeCursor();
+
+                return true;
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                return false;
+            }  
+        }
+
+
+
         public function updateProductStockCheckout ($items){
             try {
                 // Encode the entire product array as JSON
@@ -51,6 +113,12 @@
             return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
         }
 
+        public function getProductNames($name){
+            $stmt = $this->conn->prepare("CALL getProductNames(?)");
+            $stmt->execute([$name]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+        }
+
         public function getProductImagebyId($id){
             $stmt = $this->conn->prepare("CALL getProductImagebyId(?)");
             $stmt->execute([$id]);
@@ -63,6 +131,13 @@
 
         public function getProductVariationsbyId($id){
             $stmt = $this->conn->prepare("CALL getProductVariationsbyId(?)");
+            $stmt->execute([$id]);
+            $variation = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $variation;
+        }
+
+        public function getAdminProductVariationsbyId($id){
+            $stmt = $this->conn->prepare("CALL getAdminProductVariationsbyId(?)");
             $stmt->execute([$id]);
             $variation = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
             return $variation;
@@ -87,6 +162,13 @@
             $stmt = $this->conn->prepare("CALL getAdminProducts()");
             $stmt->execute();
             $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
+        public function getProductDetails($id){
+            $stmt = $this->conn->prepare("CALL getProductDetails(?)");
+            $stmt->execute([$id]);
+            $data = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
             return $data;
         }
     }

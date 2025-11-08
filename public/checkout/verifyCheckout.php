@@ -45,7 +45,7 @@
                 <div class="verification-box p-4 shadow-sm border rounded bg-white">
                     <h2 class="mb-3 text-center"><strong>Verification</strong></h2>
                     <p class="text-muted small text-center">
-                    We've sent a verification code to your mobile number. Please enter the code below to verify your checkout.
+                    We've sent a verification code to your email address. Please enter the code below to verify your checkout.
                     </p>
 
                     <form action="../../api/checkout/verifyCheckout.php" method="POST" id="codeVerifyForm">

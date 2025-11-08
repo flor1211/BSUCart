@@ -22,12 +22,12 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="accountDropdown"
               role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="bi bi-person-circle me-1"></i>W
-              <?php echo htmlspecialchars($_SESSION['user_role'] ?? 'Account'); ?>
+              <i class="bi bi-person-circle me-1"></i>
+              <?php echo htmlspecialchars($_SESSION['user_fullname'] ?? 'Student'); ?>
             </a>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown" style="min-width: 200px;">
               <li class="dropdown-header text-center fw-bold">
-                <?php echo htmlspecialchars($_SESSION['user_role'] ?? 'Account Name'); ?>
+                <?php echo htmlspecialchars($_SESSION['user_fullname'] ?? 'Student'); ?>
               </li>
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="./account.php"><i class="bi bi-bag"></i> My Orders</a></li>

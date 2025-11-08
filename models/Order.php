@@ -54,6 +54,13 @@
             }
         }
 
+        public function getAdminOrders(){
+            $stmt = $this->conn->prepare("CALL getAdminOrders()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
 
     }
 

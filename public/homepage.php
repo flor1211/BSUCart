@@ -3,9 +3,9 @@
   
   unset($_SESSION['google_signUp']);
 
-  echo "<pre>";
-  print_r ($_SESSION);
-  echo "</pre>";
+  // echo "<pre>";
+  // print_r ($_SESSION);
+  // echo "</pre>";
 
   // $_SESSION['user_id'] = 1;
   // $_SESSION['user_role'] = 'student';

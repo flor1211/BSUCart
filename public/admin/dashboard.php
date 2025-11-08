@@ -2,8 +2,12 @@
 
     session_start();
 
-    require_once '../../config/auth.php';
-    checkRole(['admin']);
+    // include 'includes/auth.php';
+
+    // require_once '../../config/auth.php';
+    // checkRole(['admin']);
+
+    
 ?>
 
 <!DOCTYPE html>

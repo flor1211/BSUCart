@@ -1,3 +1,11 @@
+<?php
+    session_start();
+
+    // include 'includes/auth.php';
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,14 +92,16 @@
 
     </div>
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <!-- Modals -->
-    <?php include "modal/manageCategory.php" ?>
+    <?php include "modal/addCategory.php" ?>
+    <?php include "modal/editCategory.php" ?>
 
+    
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <!-- DataTables and Buttons -->
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -136,10 +146,10 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-primary me-1 editProduct" data-id="${row.category_id}">
+                                <button class="btn btn-sm btn-primary me-1 editCategory" data-id="${row.category_id}">
                                     <i class="bi bi-pencil"></i>
                                 </button>
-                                <button class="btn btn-sm btn-danger deleteProduct" data-id="${row.category_id}">
+                                <button class="btn btn-sm btn-danger deleteCategory" data-id="${row.category_id}">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             `;
@@ -196,6 +206,38 @@
         
     </script>
 
+    <!-- Edit Category -->
+    <script>
+
+        let categoryID = 0;
+
+        $(document).on('click', '.editCategory', function() {
+            categoryID = $(this).data('id');
+
+            $.ajax({
+                url: '../../api/admin/category/fetchCategoryDetails.php',
+                type: 'GET',
+                data: { id: categoryID },
+                dataType: 'json',
+                success: function(res) {
+                    if (!res.success) {
+                        alert('Category not found.');
+                        return;
+                    }
+                    const data = res.data;
+
+                    $('#editcategoryID').val(data.category_id);
+                    $('#editcategoryName').val(data.category_name);
+        
+                    $('#editCategoryModal').modal('show');
+                },
+                error: function(err){
+                    console.error(err);
+                    alert('Failed to fetch product data.');
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
