@@ -408,6 +408,7 @@
               <h4 id="productPrice"></h4>
 
               <?php
+                $productStock = 0;
                 if ($variationData['success'] && !empty($variationData['data'])):
                 ?>
                   <!-- Variation -->
@@ -415,7 +416,8 @@
                     <label class="fw-bold d-block mb-2">Select Variation</label>
                     <div class="d-flex flex-wrap gap-2">
                       <?php foreach ($variationData['data'] as $index => $variation): ?>
-                        <?php $isOutofStock = $variation['stock'] <= 0; ?>
+                        <?php $isOutofStock = $variation['stock'] <= 0;
+                              $productStock = $productStock +  $variation['stock'];?>
                         <button
                           type="button" 
                           class="btn btn-outline-dark var-btn" 
@@ -442,8 +444,10 @@
                 <button type="button" id="increaseBtn" class="qty-btn" onclick="increaseQty()">+</button>
                 <span class= "text-muted mx-3" id="productStock">Select a variation</label>
               </div>
-
-              <?php if ($_SESSION['loggedIn'] && isset($_SESSION['user_id'])){?>
+              <?php if ($productStock <= 0){?>   
+                <p>Out of Stock</p>           
+                <!-- <button type="button" class="btn btn-secondary" disabled>Out of Stock</button>   -->
+              <?php } elseif ($_SESSION['loggedIn'] && isset($_SESSION['user_id'])){?>
                 <!-- Buttons -->
                 <button type="button" class="btn btn-buy">
                   <span><i class="bi bi-bag"></i> Buy this item</span>
@@ -521,8 +525,6 @@
             </div>
           </div>
         </div> -->
-
-
 
         <!-- YOU MIGHT ALSO LIKE -->
         <div class="section-box">
@@ -646,7 +648,7 @@
             this.classList.add('active');
             const price = this.dataset.price;
             const stock = this.dataset.stock;
-            console.log(stock);
+            const onSale = this.dataset.status;
 
             qtySelector.classList.remove('d-none');
 
@@ -687,6 +689,7 @@
         let qty = document.getElementById("quantity");
         if (stock <= parseInt(qty.value)) {
           increaseBtn.disabled = true;
+          return;
         }
         qty.value = parseInt(qty.value) + 1;
         console.log(qty.value);
@@ -743,6 +746,7 @@
               alert('Please select a variation.');
               return;
             }
+
 
             const variationId = selectedVariation.dataset.id;
 

@@ -16,6 +16,11 @@
             return $stmt->execute([$name, $image]);
         }
 
+        public function updateCategory($id, $name) {
+            $stmt = $this->conn->prepare("CALL updateCategory(?, ?)");
+            return $stmt->execute([$id, $name]);
+        }
+
         public function findCategory($name){
             $stmt = $this->conn->prepare("CALL findCategory(?)");
             return $stmt->execute([$name]);
@@ -40,6 +45,12 @@
             $stmt->execute();
             $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
             return $data;
+        }
+
+        public function getCategorybyId($id) {
+            $stmt = $this->conn->prepare("CALL getCategorybyId(?)");
+            $stmt->execute([$id]);
+            return $result = $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
 

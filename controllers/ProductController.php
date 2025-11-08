@@ -79,6 +79,52 @@
             }
         }
 
+        public function updateProduct($postData) {
+
+            $id = trim($postData['id']);
+            $name = trim($postData['name']);
+            $description = trim($postData['description']);
+            $category = trim($postData['category']);
+
+            if (empty($name) || empty($category)) {
+                return ['success' => false, 'message' => 'Product name and category are required.'];
+            }
+
+            // Variations
+            $variations = [];
+            if (!empty($postData['newVariations'])) {
+                foreach ($postData['newVariations'] as $v) {
+                    $variations[] = [
+                        'name'  => trim($v['name']),
+                        'price' => floatval($v['price']),
+                        'stock' => intval($v['stock'])
+                    ];
+                }
+            }
+
+            $productArray = [
+                'id' => $id,
+                'name' => $name,
+                'description' => $description,
+                'category' => $category,
+                'variations' => $variations,
+                // 'images' => $images
+            ];
+
+            // DEBUG
+            // echo "<pre>";
+            // print_r($productArray);
+            // echo "</pre>";
+            // exit;
+
+            try {
+                $result = $this->productModel->updateProduct($productArray);
+                return ['success' => true, 'message' => 'Product updated successfully.'];
+            } catch (Exception $e) {
+                return ['success' => false, 'message' => 'An error occurred. ' . $e->getMessage()];
+            }
+        }
+
         public function updateProductStockCheckout($cartItems){
             foreach ($cartItems['data'] as $item) {
                 $items[] = [
@@ -92,7 +138,7 @@
                 $result = $this->productModel->updateProductStockCheckout($items);
                 if ($result) {
                 
-                    return ['success' => true, 'message' => 'Product stocks successfully.'];
+                    return ['success' => true, 'message' => 'Product stock update successfully.'];
                 } else {
                     return ['success' => false, 'message' => 'Failed to update stocks.'];
                 }
@@ -113,6 +159,16 @@
             return ['success' => true, 'data' => $product];
         }
 
+        public function fetchProductNames($name){
+            $result = $this->productModel->getProductNames($name);
+
+            if (!$result){
+                return ['success' => false, 'data' => $result];
+            }
+
+            return ['success' => true, 'data' => $result];
+        }
+
         public function fetchProductImagebyId($id) {
             $images = $this->productModel->getProductImagebyId($id);
 
@@ -125,6 +181,16 @@
 
         public function fetchProductVariationsbyId($id){
             $variation = $this->productModel->getProductVariationsbyId($id);
+
+            if (!$variation){
+                return ['success' => false, 'message' => 'Product not exist. Try to search a new one.'];
+            }
+
+            return ['success' => true, 'data' => $variation];
+        }
+
+        public function fetchAdminProductVariationsbyId($id){
+            $variation = $this->productModel->getAdminProductVariationsbyId($id);
 
             if (!$variation){
                 return ['success' => false, 'message' => 'Product not exist. Try to search a new one.'];
@@ -162,5 +228,63 @@
 
             return ['success' => true, 'data' => $products];
         }
+
+
+        public function fetchProductDetails($id) {
+            $product = $this->productModel->getProductDetails($id);
+
+            if (!$product){
+                return ['success' => false, 'message' => 'Product not exist.'];
+            }
+
+            return ['success' => true, 'data' => $product];
+        }
+
+        // Update
+        public function updateVariationStock($id, $newStock){
+            try {
+                $result = $this->productModel->updateVariationStock($id, $newStock);
+                if ($result) {
+                
+                    return ['success' => true, 'message' => 'Variation stock updated successfully.'];
+                } else {
+                    return ['success' => false, 'message' => 'Failed to update stocks.'];
+                }
+
+            } catch (Exception $e) {
+                return ['success' => false, 'message' => 'An error occurred. ' . $e->getMessage()];
+            }
+        }
+
+        public function updateVariationPrice($id, $newPrice){
+            try {
+                $result = $this->productModel->updateVariationPrice($id, $newPrice);
+                if ($result) {
+                
+                    return ['success' => true, 'message' => 'Variation price updated successfully.'];
+                } else {
+                    return ['success' => false, 'message' => 'Failed to update stocks.'];
+                }
+
+            } catch (Exception $e) {
+                return ['success' => false, 'message' => 'An error occurred. ' . $e->getMessage()];
+            }
+        }
+
+
+        public function updateVariationStatus($id, $status){
+            try {
+                $result = $this->productModel->updateVariationStatus($id, $status);
+                if ($result) {
+                
+                    return ['success' => true, 'message' => 'Variation status updated successfully.'];
+                } else {
+                    return ['success' => false, 'message' => 'Failed to update status.'];
+                }
+
+            } catch (Exception $e) {
+                return ['success' => false, 'message' => 'An error occurred. ' . $e->getMessage()];
+            }
+        }
+
     }
-?>

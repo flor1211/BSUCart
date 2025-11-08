@@ -1,3 +1,10 @@
+<?php
+    session_start();
+
+    // include 'includes/auth.php';
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,12 +28,24 @@
     <!-- DataTables css -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
 
     <style>
         .content {
             background-color: var(--bs-light);
             min-height: calc(100vh - 60px);
         }
+
+        /* .modal-body {
+            overflow: visible !important;
+        }
+        #productNameSuggestions.show {
+            display: block;
+        }
+        #productNameSuggestions li a {
+            cursor: pointer;
+        } */
+
         
     </style>
 
@@ -69,6 +88,7 @@
                                 <!-- <th>Image</th> -->
                                 <th>Category</th>
                                 <th>Product Name</th>
+                                <th>Description</th>
                                 <th>Stocks Available</th>
                                 <th>Starting Price</th>
                                 <th>Created at</th>
@@ -78,22 +98,27 @@
                     </table>
                 </div>
             </div>
-
-
             
         </main>
 
     </div>
 
 
-    <!-- Modals -->
-    <?php include "modal/manageProduct.php" ?>
-    <?php include "modal/addCategory.php" ?>
-
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+    <!-- Modals -->
+    <?php include "modal/addProduct.php" ?>
+    <?php include "modal/editProduct.php" ?>
+    <?php include "modal/addCategory.php" ?>
+
+    <?php include "modal/updateStock.php" ?>
+    <?php include "modal/updatePrice.php" ?>
+    <?php include "modal/updateStatus.php" ?>
+
 
     <!-- DataTables and Buttons -->
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -103,6 +128,11 @@
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
 
+    <!-- DataTables Responsive JS -->
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
+
     <!-- File generators -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
@@ -111,79 +141,24 @@
     <script src="../assets/js/admin.js"></script>
 
     <script>
-        // $(document).ready(function() {
-        //     $('#productsTable').DataTable({
-        //         ajax: {
-        //             url: '../../api/admin/fetchAdminProducts.php',
-        //             dataSrc: ''
-        //         },
-        //         columns: [
-        //             {data: 'product_id'},
-        //             {data: 'category_name'},
-        //             // {   
-        //             //     data: 'image',
-        //             //     render: function(data, type, row){
-        //             //         return '<img src="'+data+'" width="50" height="50" class="rounded">';
-        //             //     },
-        //             //     orderable: false,
-        //             //     searchable: false
-        //             // },
-        //             {data: 'product_name'},
-        //             {data: 'total_stock'},
-        //             {data: 'price'},
-        //             {data: 'created_at'},
-        //             {
-        //                 data: null,
-        //                 orderable: false,
-        //                 searchable: false,
-        //                 render: function(data, type, row) {
-        //                     return `
-        //                         <button class="btn btn-sm btn-primary me-1 editProduct" data-id="${row.product_id}">
-        //                             <i class="bi bi-pencil"></i>
-        //                         </button>
-        //                         <button class="btn btn-sm btn-danger deleteProduct" data-id="${row.product_id}">
-        //                             <i class="bi bi-trash"></i>
-        //                         </button>
-        //                     `;
-        //                 }
-        //             }
-        //         ],
-        //         columnDefs: [
-        //             // { targets: 1, orderable: false, searchable: false}
-        //         ],
-        //         dom: "<'row mb-3'<'col-sm-6 d-flex align-items-center'f><'col-sm-6 text-end'B>>" + // top: search left, buttons right
-        //             "<'row'<'col-sm-12'tr>>" + // table
-        //             "<'row mt-3'<'col-sm-4 mt-2'l><'col-sm-4 text-center'i><'col-sm-4 mt-0 text-end'p>>", // bottom: entries left, info center, pagination righ
-        //         lengthMenu: [ [5, 10, 25, 50, 100], [5, 10, 25, 50, "All"] ],
-        //         buttons: [
-        //             { extend: 'excel', text: '<i class="bi bi-file-earmark-excel"></i> Excel', className: 'btn btn-success btn-sm me-2' },
-        //             { extend: 'pdf', text: '<i class="bi bi-filetype-pdf"></i> PDF', className: 'btn btn-danger btn-sm me-2' },
-        //             { extend: 'csv', text: '<i class="bi bi-filetype-csv"></i> CSV', className: 'btn btn-secondary btn-sm me-2' },
-        //             { extend: 'print', text: '<i class="bi bi-printer"></i> Print', className: 'btn btn-primary btn-sm me-2' },
-        //             { extend: 'copy', text: '<i class="bi bi-clipboard"></i> Copy', className: 'btn btn-dark btn-sm' },
-                    
-        //         ],
-        //         responsive: {
-        //             details: true
-        //         }
-        //     });
-        // });
-
         $(document).ready(function() {
             const table = $('#productsTable').DataTable({
+                responsive: true,
                 ajax: {
                     url: '../../api/admin/fetchAdminProducts.php',
                     dataSrc: ''
                 },
                 columns: [
-                    {data: 'product_id'},
-                    {data: 'category_name'},
-                    {data: 'product_name'},
-                    {data: 'total_stock'},
-                    {data: 'price'},
-                    {data: 'created_at'},
+                    {data: 'product_id', responsivePriority: 1},
+                    {data: 'category_name', responsivePriority: 2},
+                    {data: 'product_name', responsivePriority: 3},
+                    {data: 'product_description', responsivePriority: 999, orderable: false},
+                    {data: 'total_stock', responsivePriority: 5},
+                    {data: 'price', responsivePriority: 4},
+                    {data: 'created_at', responsivePriority: 6},
                     {
                         data: null,
+                        responsivePriority: 1,
                         orderable: false,
                         searchable: false,
                         render: function(data, type, row) {
@@ -244,11 +219,239 @@
             });
 
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
-            $('div.dataTables_filter input').addClass('form-control form-control-sm ms-2').attr('placeholder', 'Search...');
+            $('div.dataTables_filter input').addClass('form-control  ms-2').attr('placeholder', 'Search...');
         });
 
         
     </script>
+
+    <!-- Image Upload -->
+    <script>
+        function initImageUpload(modalSelector) {
+            const modal = document.querySelector(modalSelector);
+            if (!modal) return;
+
+            modal.querySelectorAll('.image-slot-wrapper').forEach(wrapper => {
+                const slot = wrapper.querySelector('.image-slot');
+                const fileInput = slot.querySelector('input[type="file"]');
+                const plusIcon = slot.querySelector('.bi-plus-lg');
+                const removeBtn = wrapper.querySelector('.remove-btn');
+
+                // Open file dialog only if slot is empty
+                slot.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (!fileInput.value) fileInput.click();
+                });
+
+                // Prevent click on input from bubbling
+                fileInput.addEventListener('click', (e) => e.stopPropagation());
+
+                // Preview uploaded image
+                fileInput.addEventListener('change', (event) => {
+                    const file = event.target.files[0];
+                    if (!file) return;
+
+                    const allowedTypes = ["image/jpeg", "image/png"];
+                    if (!allowedTypes.includes(file.type)) {
+                        alert("Only JPG, PNG files are allowed.");
+                        fileInput.value = "";
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        slot.style.backgroundImage = `url(${e.target.result})`;
+                        slot.style.backgroundSize = 'cover';
+                        slot.style.backgroundPosition = 'center';
+                        plusIcon.style.display = 'none';
+                        removeBtn.classList.remove('d-none');
+                    };
+                    reader.readAsDataURL(file);
+                });
+
+                // Remove image
+                removeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    fileInput.value = "";
+                    slot.style.backgroundImage = "none";
+                    plusIcon.style.display = "block";
+                    removeBtn.classList.add('d-none');
+                });
+            });
+        }
+
+    </script>
+
+
+    <!-- Edit Product -->
+    <script>
+
+        let productID = 0;
+
+        function loadCategories(callback) {
+            const categorySelect = document.getElementById("editproductCategory");
+            fetch("../../api/admin/fetchCategories.php")
+                .then(res => res.json())
+                .then(data => {
+                    categorySelect.innerHTML = '';
+
+                    const selectOption = document.createElement("option");
+                    selectOption.value = '';
+                    selectOption.disabled = true;
+                    selectOption.selected = true;
+                    selectOption.textContent = 'Select Category';
+                    categorySelect.appendChild(selectOption);
+
+                    // Add fetched categories
+                    if (data.success && data.data.length > 0) {
+                        data.data.forEach(cat => {
+                            const option = document.createElement("option");
+                            option.value = cat.category_id;
+                            option.textContent = cat.category_name;
+                            categorySelect.appendChild(option);
+                        });
+                    }
+
+                    // add "+ Add Category" 
+                    const addOption = document.createElement("option");
+                    addOption.value = "addCategory";
+                    addOption.textContent = "+ Add Category";
+                    categorySelect.appendChild(addOption);
+
+                    if (callback) callback();
+                })
+                .catch(err => {
+                    console.error("Error loading categories:", err);
+                    if (callback) callback();
+                });
+        }
+
+        $(document).on('click', '.editProduct', function() {
+            productID = $(this).data('id');
+
+            $.ajax({
+                url: '../../api/admin/product/fetchProductDetails.php',
+                type: 'GET',
+                data: { id: productID },
+                dataType: 'json',
+                success: function(res) {
+                    if (!res.success) {
+                        alert('Product not found.');
+                        return;
+                    }
+
+                    const data = res.data;
+
+                    $('#editproductID').val(data.product_id);
+                    $('#editproductName').val(data.product_name);
+                    tinymce.get('editProductDescription').setContent(data.product_description || '');
+
+                    loadCategories(() => {
+                        if(data.category_id){
+                            $('#editproductCategory').val(data.category_id);
+                        }
+                    });
+
+                    const container = $('#editvariationContainer');
+                    container.empty();
+
+                    const variations = data.variations?.data || [];
+
+                    if (variations.length > 0) {
+                        variations.forEach(v => {
+                            const row = `
+                            <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap" data-id="${v.id}">
+                                <div class="flex-grow-1">
+                                    <input type="text" class="form-control shadow-sm" name="variationName[]" value="${v.name}" readonly data-existing="true">
+                                </div>
+                                <div class="flex-grow-2">
+                                    <div class="input-group">
+                                        <input type="number" class="form-control shadow-sm price-input"
+                                            name="variationPrice[]"
+                                            value="${v.price}"
+                                            data-id="${v.id}"
+                                            placeholder="${v.price}"
+                                            required>
+                                        <button type="button" class="btn btn-outline-success update-price-btn"
+                                            data-id="${v.id}">
+                                            <i class="bi bi-arrow-repeat"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-2">
+                                    <div class="input-group">
+                                        <input type="number" class="form-control shadow-sm stock-input"
+                                            name="variationStock[]"
+                                            value="${v.stock}"
+                                            data-id="${v.id}"
+                                            placeholder="${v.stock}"
+                                            required>
+                                        <button type="button" class="btn btn-outline-success update-stock-btn"
+                                            data-id="${v.id}">
+                                            <i class="bi bi-arrow-repeat"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-center" style="width: 130px;">
+                                    <div class="form-check form-switch d-flex align-items-center justify-content-center">
+                                        <input class="form-check-input toggle-status-switch shadow-sm"
+                                            type="checkbox"
+                                            id="toggleStatus${v.id}"
+                                            data-status="${v.onsale ? 'active' : 'inactive'}"
+                                            data-id="${v.id}"
+                                            ${v.onsale ? 'checked' : ''}
+                                            data-existing="true">
+                                        <label class="form-check-label ms-2 mt-1 fw-semibold ${v.onsale ? 'text-success' : 'text-secondary'}"
+                                            for="toggleStatus${v.id}">
+                                            ${v.onsale ? 'Active' : 'Inactive'}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            `;
+                            container.append(row);
+                        });
+                    } else {
+                        // if no variations
+                        const emptyRow = `
+                        <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap">
+                            <div class="flex-grow-1">
+                                <input type="text" class="form-control shadow-sm" name="variationName[]" placeholder="Variation name" required>
+                            </div>
+                            <div class="flex-grow-2">
+                                <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
+                            </div>
+                            <div class="flex-grow-2">
+                                <input type="number" class="form-control shadow-sm stock-input" name="variationStock[]" placeholder="0" required>
+                            </div>
+                            <div style="width:50px;">
+                                <button type="button" class="btn btn-danger w-100 remove-variation d-none">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        `;
+                        container.append(emptyRow);
+                    }
+
+                    $('#editProductModal').modal('show');
+                },
+                error: function(err){
+                    console.error(err);
+                    alert('Failed to fetch product data.');
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            initImageUpload("#addProductModal");
+            initImageUpload("#editProductModal");
+        });
+    </script>
+
 
 
 </body>

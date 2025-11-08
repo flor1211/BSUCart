@@ -33,6 +33,9 @@
             $email = $data["staffEmail"];
             $mobile = $data["staffMobile"];
 
+
+            
+
             $username = "staff_" . trim(strtolower($lname));
             $password = "RGO_" . $lname[0] . $fname[0] . random_int(10000, 99999);
             // echo $username;

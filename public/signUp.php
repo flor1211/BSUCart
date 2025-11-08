@@ -9,9 +9,9 @@
         'email'     => ''
     ];
 
-    echo "<pre>";
-    print_r($_SESSION);
-    echo "</pre>";
+    // echo "<pre>";
+    // print_r($_SESSION);
+    // echo "</pre>";
 
 ?>
 
@@ -96,12 +96,16 @@
         <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
             <h3 class="mb-4 text-center">Create an Account</h3>
                 <?php if (empty($_SESSION['google_signUp'])){ ?>
-                  <div class= "googleBtn" style="width: 80%">
+                  <div class= "googleBtn my-3" style="width: 80%">
                       <a href="../api/auth/googleSignUp.php" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
                           <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="30" class="me-2">
                           Sign Up with Google
                       </a>
                   </div>
+
+                  <p class="text-center small">
+                    Already have an account? <a href="signIn.php">Log In</a>
+                  </p>
                 <?php } else if (!empty($_SESSION['google_signUp'])){ ?>
                     <form action="../api/auth/signup.php" method="POST" class="w-100">
                         <input type="text" class="form-control mb-3" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($prefill['firstname']) ?>" readonly>

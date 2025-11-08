@@ -4,7 +4,7 @@
     
         <div class="cart-left">
         <img src="assets/images/BSU-logo.webp" alt="CampusCart Logo" class="cart-logo">
-        <h4><span style="color:#C8102E;">CampusCart</span><span style="color:#111;">.com</span></h4>
+        <h4><span style="color:#C8102E;">BatStateU</span><span style="color:#111;"> Cart</span></h4>
         <p>
             Affordable essentials, right at your fingertips—making every BatStateU
             student’s campus journey easier, smarter, and more convenient.

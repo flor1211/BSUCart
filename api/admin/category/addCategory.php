@@ -2,7 +2,7 @@
 
     header('Content-Type: application/json');
  
-    require_once '../../controllers/CategoryController.php';
+    require_once '../../../controllers/CategoryController.php';
 
     $controller = new CategoryController();
 
@@ -11,10 +11,10 @@
         echo json_encode($response);
         
         if ($response['success']) {
-        $_SESSION['message'] = $response['message'];
-        header("Location: ../../public/admin/categories.php");
-        exit();
-    } 
+            $_SESSION['message'] = $response['message'];
+            header("Location: ../../public/admin/categories.php");
+            exit();
+        } 
     } else {
         echo json_encode(['success' => false, 'message' => 'Invalid request']);
     }

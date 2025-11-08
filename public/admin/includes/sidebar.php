@@ -54,7 +54,7 @@
                     <!-- Dropdown Menu-->
                     <ul class="sidebar-dropdown">
                         <li class="nav-item">
-                            <a class="nav-link dropdown-title">Order</a>
+                            <a href="../admin/orders.php" class="nav-link dropdown-title">Order</a>
                         </li>
                         <li class="nav-item">
                             <a href="../admin/orderlogging.php" class="nav-link dropdown-link">Order Logging</a>
@@ -167,7 +167,7 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a href="../homepage.php" class="nav-link">
+                    <a href="../../api/auth/logout.php" class="nav-link">
                         <span class="material-symbols-rounded">logout</span>
                         <span class="nav-label">Sign Out</span>
                     </a>
