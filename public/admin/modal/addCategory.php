@@ -1,8 +1,8 @@
 <!-- Add Category Modal -->
-<div class="modal fade" id="addCategoryModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="addCategoryModal" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
-      <form id="addCategoryForm" method="POST" enctype="multipart/form-data">
+      <form id="addCategoryForm" action="../../api/category/addCategory.php" method="POST" enctype="multipart/form-data">
         <div class="modal-header">
           <h5 class="modal-title">Add New Category</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -26,18 +26,13 @@
   </div>
 </div>
 
-<script>
 
-    document.getElementById('addCategoryModal').addEventListener('hidden.bs.modal', function () {
-        this.querySelector('form').reset();
+  <script>
+      document.getElementById('addCategoryModal').addEventListener('hidden.bs.modal', function () {
+          this.querySelector('form').reset();
+      });
 
-        const categorySelect = document.getElementById("productCategory");
-        if (categorySelect) categorySelect.value = '';
-    });
-
-</script>
-
-    <!-- Add New Category -->
+  </script>
 
 
 

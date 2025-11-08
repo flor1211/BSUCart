@@ -103,9 +103,9 @@
     }
 
     // Send Notifications
-    $email = new EmailController();
-    $name = $info['firstname'] . ' ' . $info['lastname'];
-    $email->sendOrderConfirmation($info['email'], $name, $response['data']['order_reference']);
+    // $email = new EmailController();
+    // $name = $info['firstname'] . ' ' . $info['lastname'];
+    // $email->sendOrderConfirmation($info['email'], $name, $response['data']['order_reference']);
 
     // $sms = new SMSController();
     // $sms->sendOrderConfirmation($info['mobile'], $name, $response['data']['order_reference']);

@@ -17,14 +17,13 @@
     <!-- Bootstrap Icon CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="../assets/css/staff/staff.css">
+    <link rel="stylesheet" href="../assets/css/staff/newstaff.css">
 
     <!-- Google Fonts Icons-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
     <!-- TinyMCE CDN -->
     <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
-
 
     <style>
         .content {
@@ -322,28 +321,23 @@
 
         <!-- Sidebar -->
         <?php include "includes/sidebar.php" ?>
-
-        <main class="main-content">
-            <div class="page-header d-flex align-items-center">
-                <button class="sidebar-menu-button me-2">
-                    <span class="material-symbols-rounded">menu</span>
-                </button>
-                <h1 class="mb-0">Users</h1>
-
-                <div class="ms-auto d-flex align-items-center gap-2">
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-download"></i><span><strong> Import</strong></span> 
-                    </button>
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                    </button>
-                    <div class="vr mx-2"></div>
-                    <button class="btn btn-danger btn-sm " data-bs-toggle="modal" data-bs-target="#addProductModal">
-                        <i class="bi bi-plus-lg"></i><span> Add Users</span>
-                    </button>
-                </div>
+        <header>
+            <div class="menu-toggle">
+                <label for="sidebar-toggle">
+                    <i class="bi bi-list"></i>
+                </label>
             </div>
 
+            <div class="header-icons">
+                <i class="bi bi-search"></i>
+                <i class="bi bi-bookmark"></i>
+                <i class="bi bi-envelope"></i>
+            </div>
+        </header>
+
+        <div>
+            <label for="sidebar-toggle"></label>
+        </div>
             <div class="content">
                 <main class="container">
 

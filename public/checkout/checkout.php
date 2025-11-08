@@ -252,11 +252,11 @@
         <!-- PICKUP SCHEDULE -->
         <div id="pickup_schedule" class="card shadow-sm mb-4 border-2">
           <div class="card-body custom-body">
-            <h5 class="card-title fw-bold mb-3">Pick-up Schedule</h5>
+            <h5 class="card-title fw-bold mb-3">Additional Note / Instruction <i>(optional)</i></h5>
             <div class="row g-3">
 
               <!-- Date Picker -->
-              <div class="col-md-6">
+              <!-- <div class="col-md-6">
                 <label for="pickupDate" class="form-label">Select Date</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light"><i class="bi bi-calendar-event"></i></span>
@@ -264,16 +264,16 @@
                         placeholder="Choose a date" required>
                   <div class="invalid-feedback">Please select a pick-up date.</div>
                 </div>
-              </div>
+              </div> -->
 
               <!-- Time Picker -->
-              <div class="col-md-6">
+              <!-- <div class="col-md-6">
                 <label for="pickupTime" class="form-label">Select Time</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light"><i class="bi bi-clock"></i></span>
                   <select id="pickupTime" class="form-select" name="time" required>
                     <option value="">Choose a time</option>
-                    <!-- Morning Options -->
+                    Morning Options
                     <option value="08:00:00">8:00 AM</option>
                     <option value="08:30:00">8:30 AM</option>
                     <option value="09:00:00">9:00 AM</option>
@@ -283,7 +283,7 @@
                     <option value="11:00:00">11:00 AM</option>
                     <option value="11:30:00">11:30 AM</option>
 
-                    <!-- Afternoon Options -->
+                    Afternoon Options
                     <option value="12:00:00">12:00 PM</option>
                     <option value="12:30:00">12:30 PM</option>
                     <option value="13:00:00">1:00 PM</option>
@@ -297,11 +297,11 @@
                   </select>
                   <div class="invalid-feedback">Please select a pick-up time.</div>
                 </div>
-              </div>
+              </div> -->
 
               <!-- Notes -->
               <div class="col-12">
-                <label for="pickupNote" class="form-label">Additional Note (optional)</label>
+                <!-- <label for="pickupNote" class="form-label"></label> -->
                 <textarea id="pickupNote" class="form-control" rows="2" name="note" 
                           placeholder="Any special instructions or messages..."></textarea>
               </div>

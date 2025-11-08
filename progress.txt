@@ -133,3 +133,65 @@ done fixing DATA saves in Order Processing
     on staff pages
         created products and categories page, not full
         orderlogging, SP (getOrderbyReference, getOrderItemsbyReference)
+
+11/04
+    done Google Sign up
+
+    to do:
+        pagkaregister ng bagong Staff, In Login, save the gogleid first then proceed to input pass (send a Sign Up ling to staff email)
+
+
+    to do:
+        admin side - resend SMS
+    
+11/05
+    done Forgot pass
+
+
+10/06
+
+    in products, edit modal, display the fetched data
+
+
+10/07
+    in products,
+        done:
+            display variations
+            update price
+            update stocks
+            disabled editing the Name
+        to do:
+            update OnSale status using toggle
+
+        done update Onsale status
+        to do:
+            in Customer Product page, the dataset are exposed in Front end, check (fix.txt)
+                // why not just dont show what is not OnSale?
+            ----------- solved --------
+
+        to do:
+            display variation image        
+
+10/08
+        done
+            edit and Update product (except Images)
+        
+        done:
+            in Add Modal,
+                when typing in Product Name, a suggestion will be popup (they are the product from t(he database),
+                    when they choose, the user will automatically redirected to Edit Product Modal, (to avoid duplications) 
+
+    to do:
+        category edit
+
+    done 
+        edit and update Category (except image)
+
+
+        
+
+
+        
+
+
+            

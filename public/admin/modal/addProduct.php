@@ -1,5 +1,5 @@
 <!-- Add Product Modal -->
-<div class="modal fade" id="addProductModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+<div class="modal fade" id="addProductModal" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       
@@ -21,10 +21,17 @@
                     <!-- Column 1 -->
                     <div class="col-md-7">
                         <!-- Name -->
-                        <div class="mb-3">
+                        <!-- <div class="mb-3">
                             <label for="productName" class="form-label fw-semibold">Name</label>
                             <input type="text" class="form-control shadow-sm" name="productName" id="productName" placeholder="Enter product name" required>
+                        </div> -->
+
+                        <div class="mb-3 position-relative">
+                            <label for="productName" class="form-label fw-semibold">Name</label>
+                            <input type="text" class="form-control shadow-sm" name="productName" id="productName" placeholder="Enter product name" autocomplete="off" required>
+                            <ul id="productNameSuggestions" class="dropdown-menu w-100" style="max-height:250px; overflow-y:auto; position:absolute;"></ul>
                         </div>
+
 
                         <!-- Description -->
                         <div class="mb-3">
@@ -103,15 +110,15 @@
 
                 <div id="variationContainer">
                     <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap">
-                        <div class="flex-grow-2">
+                        <div class="flex-grow-1">
                             <label class="form-label fw-semibold">Name</label>
                             <input type="text" class="form-control shadow-sm" name="variationName[]" placeholder="Variation name" required>
                         </div>
-                        <div class="flex-grow-1">
+                        <div class="flex-grow-2">
                             <label class="form-label fw-semibold">Price</label>
                             <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
                         </div>
-                        <div class="flex-grow-1">
+                        <div class="flex-grow-2">
                             <label class="form-label fw-semibold">Stock</label>
                             <input type="number" class="form-control shadow-sm" name="variationStock[]" placeholder="0" required>
                         </div>
@@ -157,54 +164,6 @@
         });
     </script>
     
-    <!-- Image Upload -->
-    <script>
-        document.querySelectorAll('.image-slot-wrapper').forEach(wrapper => {
-        const slot = wrapper.querySelector('.image-slot');
-        const fileInput = slot.querySelector('input[type="file"]');
-        const plusIcon = slot.querySelector('.bi-plus-lg');
-        const removeBtn = wrapper.querySelector('.remove-btn');
-
-        // Open file dialog only if slot is empty
-        slot.addEventListener('click', () => {
-            if (!fileInput.value) {
-            fileInput.click();
-            }
-        });
-
-        // Preview uploaded image
-        fileInput.addEventListener('change', (event) => {
-            const file = event.target.files[0];
-            if (file) {
-            const allowedTypes = ["image/jpeg", "image/png", "image/gif"];
-            if (!allowedTypes.includes(file.type)) {
-                alert("Only JPG, PNG, and GIF files are allowed.");
-                fileInput.value = "";
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                slot.style.backgroundImage = `url(${e.target.result})`;
-                slot.style.backgroundSize = 'cover';
-                slot.style.backgroundPosition = 'center';
-                plusIcon.style.display = 'none';
-                removeBtn.classList.remove('d-none');
-            };
-            reader.readAsDataURL(file);
-            }
-        });
-
-        // Remove image
-        removeBtn.addEventListener('click', () => {
-            fileInput.value = "";
-            slot.style.backgroundImage = "none";
-            plusIcon.style.display = "block";
-            removeBtn.classList.add('d-none');
-        });
-        });
-    </script>
-
     <!-- Variation --> 
     <script>
         const variationContainer = document.getElementById("variationContainer");
@@ -215,13 +174,13 @@
             variationRow.classList.add("d-flex", "gap-3", "align-items-end", "mb-3", "variation-row");
 
             variationRow.innerHTML = `
-                <div class="flex-grow-2">
+                <div class="flex-grow-1">
                     <input type="text" class="form-control shadow-sm" name="variationName[]" placeholder="Variation name" required>
                 </div>
-                <div class="flex-grow-1">
+                <div class="flex-grow-2">
                     <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
                 </div>
-                <div class="flex-grow-1">
+                <div class="flex-grow-2">
                     <input type="number" class="form-control shadow-sm" name="variationStock[]" placeholder="0" required>
                 </div>
                 <div style="width: 50px;">
@@ -258,6 +217,7 @@
                 fetch("../../api/admin/fetchCategories.php")
                     .then(response => response.json())
                     .then(data => {
+
                         // Clear all options first
                         categorySelect.innerHTML = '';
 
@@ -310,4 +270,210 @@
             addProductModal.addEventListener("show.bs.modal", loadCategories);
         });
 
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const addProductModalEl = document.getElementById("addProductModal");
+        const addCategoryModalEl = document.getElementById("addCategoryModal");
+
+        const addProductModal = new bootstrap.Modal(addProductModalEl);
+        const addCategoryModal = new bootstrap.Modal(addCategoryModalEl);
+        const categorySelect = document.getElementById("productCategory");
+
+        let switchingToCategory = false; // flag to detect modal switch
+
+        // Handle category dropdown change
+        categorySelect.addEventListener("change", function () {
+            if (this.value === "addCategory") {
+            switchingToCategory = true; // mark that we're switching
+            addProductModal.hide();
+
+            addProductModalEl.addEventListener("hidden.bs.modal", function handler() {
+                addCategoryModal.show();
+                addProductModalEl.removeEventListener("hidden.bs.modal", handler);
+            });
+            }
+        });
+
+        // When Add Category modal closes
+        addCategoryModalEl.addEventListener("hidden.bs.modal", function () {
+            loadCategories(); // reload categories
+            switchingToCategory = false;
+            addProductModal.show(); // reopen Add Product modal
+        });
+
+        // Only reset form if modal was closed normally (not for switching)
+        addProductModalEl.addEventListener("hidden.bs.modal", function () {
+            if (!switchingToCategory) {
+            this.querySelector("form").reset();
+            const categorySelect = document.getElementById("productCategory");
+            if (categorySelect) categorySelect.value = '';
+            }
+        });
+        });
+    </script>
+
+
+    <!-- Auto Completion in Product Name -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const input = document.getElementById("productName");
+            const suggestionBox = document.getElementById("productNameSuggestions");
+            let timeout = null;
+
+            input.addEventListener("input", function() {
+                const query = this.value.trim();
+
+                if (timeout) clearTimeout(timeout);
+
+                if (query.length < 1) {
+                    suggestionBox.innerHTML = '';
+                    suggestionBox.classList.remove('show');
+                    return;
+                }
+
+                timeout = setTimeout(() => {
+                    fetch(`../../api/admin/product/fetchProductNames.php?q=${encodeURIComponent(query)}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            suggestionBox.innerHTML = '';
+
+                            if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+                                data.data.forEach(product => {
+                                    const item = document.createElement("li");
+                                    item.innerHTML = `<a class="dropdown-item" href="#">${product.product_name}</a>`;
+                                    
+                                    item.addEventListener("click", (e) => {
+                                        e.preventDefault();
+                                        input.value = product.product_name;
+                                        suggestionBox.innerHTML = '';
+                                        suggestionBox.classList.remove('show');
+
+                                        // Close Add Product Modal
+                                        const addModalEl = document.getElementById('addProductModal');
+                                        const addModal = bootstrap.Modal.getInstance(addModalEl) || new bootstrap.Modal(addModalEl);
+                                        addModal.hide();
+
+                                        // Open Edit Product Modal with selected product ID
+                                        const productID = product.product_id;
+                                        openEditProductModal(productID);
+                                    });
+
+                                    suggestionBox.appendChild(item);
+                                });
+                                suggestionBox.classList.add('show');
+                            } else {
+                                suggestionBox.classList.remove('show');
+                            }
+                        })
+                        .catch(err => console.error(err));
+                }, 300);
+            });
+
+            // Hide suggestions when clicking outside
+            document.addEventListener("click", (e) => {
+                if (!input.contains(e.target) && !suggestionBox.contains(e.target)) {
+                    suggestionBox.classList.remove('show');
+                }
+            });
+
+            // Handle keyboard navigation
+            input.addEventListener("keydown", function(e) {
+                const items = suggestionBox.querySelectorAll(".dropdown-item");
+                if (!items.length) return;
+
+                let index = Array.from(items).findIndex(item => item.classList.contains("active"));
+
+                if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (index >= 0) items[index].classList.remove("active");
+                    index = (index + 1) % items.length;
+                    items[index].classList.add("active");
+                } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (index >= 0) items[index].classList.remove("active");
+                    index = (index - 1 + items.length) % items.length;
+                    items[index].classList.add("active");
+                } else if (e.key === "Enter") {
+                    e.preventDefault();
+                    if (index >= 0) {
+                        input.value = items[index].textContent;
+                        suggestionBox.innerHTML = '';
+                        suggestionBox.classList.remove('show');
+
+                        const productID = data.data[index].product_id;
+                        const addModalEl = document.getElementById('addProductModal');
+                        const addModal = bootstrap.Modal.getInstance(addModalEl) || new bootstrap.Modal(addModalEl);
+                        addModal.hide();
+
+                        openEditProductModal(productID);
+                    }
+                }
+            });
+        });
+
+        // Function to open Edit Product Modal (reuse your existing AJAX code)
+        function openEditProductModal(productID) {
+            $.ajax({
+                url: '../../api/admin/product/fetchProductDetails.php', 
+                type: 'GET',
+                data: { id: productID },
+                dataType: 'json',
+                success: function(res) {
+                    if (res.success) {
+                        $('#editproductID').val(res.data.product_id);
+                        $('#editproductName').val(res.data.product_name);
+                        tinymce.get('editProductDescription').setContent(res.data.product_description);
+
+                        loadCategories(); // your category loader
+                        setTimeout(() => {
+                            $('#editproductCategory').val(res.data.category_id);
+                        }, 200);
+
+                        const container = $('#editvariationContainer');
+                        container.empty();
+                        const variations = res.data.variations?.data || [];
+                        
+                        if (variations.length > 0) {
+                            variations.forEach((v) => {
+                                const row = `
+                                <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap" data-id="${v.id}">
+                                    <div class="flex-grow-1">
+                                        <input type="text" class="form-control shadow-sm" name="variationName[]" value="${v.name}" placeholder="${v.name}" readonly data-existing="true">
+                                    </div>
+                                    <div class="flex-grow-2">
+                                        <div class="input-group">
+                                            <input type="number" class="form-control shadow-sm price-input" name="variationPrice[]" value="${v.price}" data-id="${v.id}" placeholder="${v.price}" required>
+                                            <button type="button" class="btn btn-outline-success update-price-btn" data-id="${v.id}" data-existing="true"><i class="bi bi-arrow-repeat"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-2">
+                                        <div class="input-group">
+                                            <input type="number" class="form-control shadow-sm stock-input" name="variationStock[]" value="${v.stock}" data-id="${v.id}" placeholder="${v.stock}" required>
+                                            <button type="button" class="btn btn-outline-success update-stock-btn" data-id="${v.id}" data-existing="true"><i class="bi bi-arrow-repeat"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="text-center" style="width:130px;">
+                                        <div class="form-check form-switch d-flex align-items-center justify-content-center">
+                                            <input class="form-check-input toggle-status-switch shadow-sm" type="checkbox" id="toggleStatus${v.id}" data-status="${v.onsale ? 'active' : 'inactive'}" data-id="${v.id}" ${v.onsale ? 'checked' : ''} data-existing="true">
+                                            <label class="form-check-label ms-2 mt-1 fw-semibold ${v.onsale ? 'text-success' : 'text-secondary'}" for="toggleStatus${v.id}">${v.onsale ? 'Active' : 'Inactive'}</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                `;
+                                container.append(row);
+                            });
+                        }
+                        $('#editProductModal').modal('show');
+                    } else {
+                        alert('Product not found.');
+                    }
+                },
+                error: function(err) {
+                    console.error(err);
+                    alert('Error fetching product data.');
+                }
+            });
+        }
     </script>

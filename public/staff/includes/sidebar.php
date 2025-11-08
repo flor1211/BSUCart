@@ -1,122 +1,111 @@
-    <aside class="sidebar">     
-        <!--Sidebar Header-->
-        <header class="sidebar-header">
-            <a href="" class="header-logo">
-                <img src="../assets/images/admin/jpcslogo.png" alt="">
+  <input type="checkbox" id="sidebar-toggle">
+
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-flex">
+        <img src="img/logo.png" width="40px" alt="">
+        
+        <div class="brand-icons">
+          <span class="las la-bell"></span>
+          <span class="las la-user-circle"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-main">
+      <div class="sidebar-user">
+        <img src="image.png" alt="">
+        <div>
+          <h3>Sir Floro</h3>
+          <span>staff@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="menu-head">
+          <span>Dashboard</span>
+        </div>
+        <ul>
+          <li>
+            <a href="dashboard.php">
+              <span class="las la-chart-pie"></span>
+              Dashbaord
             </a>
-            <button class="sidebar-toggler">
-                <span class="material-symbols-rounded">chevron_left</span>
-            </button>
-        </header>
+          </li>
+          <li>
+            <a href="newproducts.php">
+              <span class="las la-shopping-cart"></span>
+              Products
+            </a>
+          </li>
+          <li>
+            <a href="orderlogging.php">
+              <span class="las la-chart-pie"></span>
+              Orders
+            </a>
+          </li>
+        </ul>
 
-        <nav class="sidebar-nav">
-            <!-- Primary Top Nav -->
-            <ul class="nav-list primary-nav">
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <span class="material-symbols-rounded">dashboard</span>
-                        <span class="nav-label">Dashboard</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Dashboard</a>
-                        </li>
-                    </ul>
-                </li>
-                <!-- Dropdown-->
-                <li class="nav-item dropdown-container">
-                    <a href="#" class="nav-link sidebar-dropdown-toggle">
-                        <span class="material-symbols-rounded">inventory_2</span>
-                        <span class="nav-label">Products</span>
-                        <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Product</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../staff/products.php" class="nav-link dropdown-link">Products</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../staff/categories.php" class="nav-link dropdown-link">Categories</a>
-                        </li>
-                    </ul>
-                </li>
-                <!-- Dropdown-->
-                <li class="nav-item dropdown-container">
-                    <a href="#" class="nav-link sidebar-dropdown-toggle">
-                        <span class="material-symbols-rounded">star</span>
-                        <span class="nav-label">Order</span>
-                        <span class="dropdown-icon material-symbols-rounded">keyboard_arrow_down</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Order</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../staff/orderlogging.php" class="nav-link dropdown-link">Order Logging</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#" class="nav-link dropdown-link">View Orders</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <span class="material-symbols-rounded">notifications</span>
-                        <span class="nav-label">Analytics</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Analytics</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <span class="material-symbols-rounded">settings</span>
-                        <span class="nav-label">Settings</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Settings</a>
-                        </li>
-                    </ul>
-                </li>
+        <div class="menu-head">
+          <span>INVENTORY</span>
+        </div>
+        <ul>
+          <li>
+            <a href="">
+              <span class="las la-calendar"></span>
+              Products
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <span class="las la-users"></span>
+              Categories
+            </a>
+          </li>
+        </ul>
+        <div class="menu-head">
+          <span>USERS</span>
+        </div>
+        <ul>
+          <li>
+            <a href="">
+              <span class="las la-shopping-cart"></span>
+              Students
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <span class="las la-envelope"></span>
+              Staff
+            </a>
+          </li>
+          <li>
+            <a href="">
+              <span class="las la-check-circle"></span>
+              Admin
+            </a>
+          </li>
+        </ul>
+        <div class="menu-head">
+          <span>Reports</span>
+        </div>
+        <ul>
+          <li>
+            <a href="">
+              <span class="las la-shopping-cart"></span>
+              Reports
+            </a>
+          </li>
+        </ul>
+      </div>
 
-            </ul>
+      <div class="sidebar-user">
+        <div style="margin-top: 10px">
+          <h3>BatStateU Cart</h3>
+          <span>1:00 PM November 6, 2025</span>
+        </div>
+      </div>
 
-            <!-- Secondary Bottom Nav -->
-            <ul class="nav-list secondary-nav">
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <span class="material-symbols-rounded">help</span>
-                        <span class="nav-label">Support</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Support</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a href="../homepage.php" class="nav-link">
-                        <span class="material-symbols-rounded">logout</span>
-                        <span class="nav-label">Sign Out</span>
-                    </a>
-                    <!-- Dropdown Menu-->
-                    <ul class="sidebar-dropdown">
-                        <li class="nav-item">
-                            <a class="nav-link dropdown-title">Sign Out</a>
-                        </li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
-    </aside>
+    </div>
+  </div>
+  <label for="sidebar-toggle" class="overlay"></label>

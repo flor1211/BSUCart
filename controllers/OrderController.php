@@ -85,6 +85,15 @@
         }
 
         
+        // Admin
+        public function fetchAdminOrders(){
+            $orders = $this->orderModel->getAdminOrders();
 
+            if (!$orders) {
+                return ['success' => false, 'message' => 'There is no orders available.'];
+            }
+
+            return ['success' => true, 'data' => $orders];
+        }
     }
 ?>

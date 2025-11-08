@@ -18,12 +18,12 @@
         // Order confirmation
         public function sendOrderConfirmation($number, $name, $orderReference) {
             $type = "Order Confirmation";
-            $message = "Hello" . ($name ? " {$name}" : "") . "!\n\n"
-                . "Your order has been successfully placed with BSU Cart.\n\n"
-                . "Order Reference: {$orderReference}\n\n"
-                . "We’ll notify you once it’s ready for pickup.\n\n"
-                . "Thank you for shopping with us!\n\n"
-                . "— The BSU Cart Team \n\n";
+            $message = "Hi" . ($name ? " {$name}" : "") . "!\n"
+                . "Order placed successfully at BSU Cart.\n"
+                . "Ref: {$orderReference} \n"
+                . "We'll notify you once it's ready for pickup.\n"
+                . "Thanks for shopping!\n"
+                . "- BSU Cart Team";
 
             return $this->smsService->send($number, $type, $message);
         }

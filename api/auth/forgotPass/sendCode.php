@@ -4,8 +4,8 @@
     
     header('Content-Type: application/json');
 
-    require_once '../../../services/EmailService.php';
-    require_once '../../../services/SMSService.php';
+    require_once '../../../controllers/EmailController.php';
+    require_once '../../../controllers/SMSController.php';
 
     // Only accept POST requests
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -26,8 +26,8 @@
     $type = $data['type'];
     $value = trim($data['value']);
 
-    $email = new EmailService();
-    $sms = new SMSService();
+    $email = new EmailController();
+    $sms = new SMSController();
     
     if ($type === 'email') {
         if (!filter_var($value, FILTER_VALIDATE_EMAIL)) {

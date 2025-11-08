@@ -136,20 +136,39 @@
                     $_SESSION['user_id'] = $user['user_id'];
                     $_SESSION['user_role'] = $user['user_role'];
                     $_SESSION['message'] = "Logged In";
-                    $getProfile = new UserController();
-                    $profile = $getProfile->fetchUserProfile($user['user_id']);
 
-                    $_SESSION['user_fullname'] = $profile['data']['profile_firstname'] . " " . $profile['data']['profile_lastname'];
+                    if ($user['user_role'] === "student"){
 
+                        $getProfile = new UserController();
+                        $profile = $getProfile->fetchUserProfile($user['user_id']);
 
-                    // echo "<pre>";
-                    // print_r ($profile);
-                    // echo "</pre>";
-                    // exit;
+                        // echo "<pre>";
+                        // print_r($profile);
+                        // echo "</pre>";
+                        // exit;
 
-                    header("Location: ../../public/homepage.php");
-                    exit;
+                        $_SESSION['loggedIn'] = true;
+                        $_SESSION['user_fullname'] = $profile['data']['profile_firstname'] . " " . $profile['data']['profile_lastname'];
+
+                        header("Location: ../../public/homepage.php");
+                        exit;
+                    } else if ($user['user_role'] === "staff"){
+
+                        header("Location: ../../public/staff/dashboard.php");
+                        exit;
+                    } else if ($user['user_role'] === "admin"){
+
+                        header("Location: ../../public/admin/dashboard.php");
+                        exit;
+                    } else {
+                        session_destroy();
+                        session_start();
+                        $_SESSION['message'] = "An error occured. Try again!";
+                        header("Location: ../../public/signIn.php");
+                        exit;
+                    }
                 } 
+
 
                 // Check by Email
                 // $byEmail = $this->userModel->findbyEmail($email);

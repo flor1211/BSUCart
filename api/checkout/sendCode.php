@@ -30,12 +30,11 @@
         }
     }
 
-    // ✅ If file is included from another PHP (like checkout.php)
+
     if (basename(__FILE__) !== basename($_SERVER['SCRIPT_FILENAME'])) {
         return sendVerificationCode();
     }
 
-    // ✅ If file is accessed directly (AJAX request)
     header('Content-Type: application/json');
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
