@@ -16,18 +16,18 @@
         // Generate 6-digit code
         $code = random_int(100000, 999999);
 
-        $send = $emailController->sendOrderCheckoutVerification($email, $code);
+        // $send = $emailController->sendOrderCheckoutVerification($email, $code);
 
-        if ($send['success']) {
-            if (!isset($_SESSION['code'])) {
-                $_SESSION['code'] = [];
-            }
+        // if ($send['success']) {
+        //     if (!isset($_SESSION['code'])) {
+        //         $_SESSION['code'] = [];
+        //     }
             $_SESSION['code'][$email] = $code;
 
-            return ['success' => true, 'message' => 'Verification code sent successfully.'];
-        } else {
-            return ['success' => false, 'message' => $send['message']];
-        }
+        //     return ['success' => true, 'message' => 'Verification code sent successfully.'];
+        // } else {
+        //     return ['success' => false, 'message' => $send['message']];
+        // }
     }
 
 
