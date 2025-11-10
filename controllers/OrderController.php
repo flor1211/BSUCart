@@ -95,5 +95,20 @@
 
             return ['success' => true, 'data' => $orders];
         }
+
+
+        // Staff
+
+        public function fetchOrderDetails($orderID){
+            // fetch order detauls
+            $order = $this->orderModel->getOrderDetails($orderID);
+
+            if (!$order){
+                return ['success' => false, 'message' => 'No order found.'];
+            }
+
+            return ['success' => true, 'data' => $order]; 
+             
+        }
     }
 ?>

@@ -5,87 +5,98 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
     <title>BSU Cart | Categories</title>
     
-    <!-- Bootstrap CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <!-- Bootstrap Icon CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-
-    <link rel="stylesheet" href="../assets/css/staff/staff.css">
-
     <!-- Google Fonts Icons-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
     <!-- TinyMCE CDN -->
     <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Bootstrap Icon CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
     <!-- DataTables css -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="../assets/css/staff/newstaff.css">
+
     <style>
-        .content {
-            background-color: var(--bs-light);
-            min-height: calc(100vh - 60px);
+        .main-content {
+            margin-top: 70px;
+            padding: 1.5rem;
+            background: #ffffffff;
+            min-height: calc(100vh - 70px);
+            transition: all 0.3s ease;
         }
-        
+
+        .content {
+            background: #ffffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
     </style>
 
 </head>
 
 <body>
 
-    <div class="layout">
+    <?php include 'includes/sidebar.php'; ?>
 
-        <!-- Sidebar -->
-        <?php include "includes/sidebar.php" ?>
+    <header>
+        <div class="menu-toggle">
+            <label for="sidebar-toggle">
+                <i class="bi bi-list"></i>
+            </label>
+        </div>
 
-        <main class="main-content">
-            <div class="page-header d-flex align-items-center">
-                <button class="sidebar-menu-button me-2">
-                    <span class="material-symbols-rounded">menu</span>
+        <div class="header-icons">
+            <i class="bi bi-search"></i>
+            <i class="bi bi-bookmark"></i>
+            <i class="bi bi-envelope"></i>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header d-flex align-items-center">
+            <h2 class="mb-0">Categories</h2>
+
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
-                <h1 class="mb-0">Categories</h1>
-
-                <div class="ms-auto d-flex align-items-center gap-2">
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-download"></i><span><strong> Import</strong></span> 
-                    </button>
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                    </button>
-                    <div class="vr mx-2"></div>
-                    <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
-                        <i class="bi bi-plus-lg"></i><span> Add Category</span>
-                    </button>
-                </div>
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
+                </button>
+                <div class="vr mx-2"></div>
+                <!-- <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                    <i class="bi bi-plus-lg"></i><span> Add Category</span>
+                </button> -->
             </div>
+        </div>
 
-            <div class="content">
-                <div class="container-fluid p-4">
-                    <table id="categoriesTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>ID</th>
-                                <th>Image</th>
-                                <th>Category Name</th>
-                                <th>No. of Products</th>
-                                <!-- <th>Stocks Available</th> -->
-                                <th>Created at</th>
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
+        <div class="content">
+            <div class="container-fluid p-4">
+                <table id="categoriesTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Category Name</th>
+                            <th>No. of Products</th>
+                            <th>Created at</th>
+                        </tr>
+                    </thead>
+                </table>
             </div>
+        </div>
 
 
-            
-        </main>
+        
+    </main>
 
-    </div>
-
-
-    <!-- Modals -->
-    <?php include "modal/manageCategory.php" ?>
+    <label for="sidebar-toggle" class="overlay"></label>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -100,6 +111,10 @@
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
 
+    <!-- DataTables Responsive JS -->
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
     <!-- File generators -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
@@ -112,23 +127,25 @@
     <script>
         $(document).ready(function() {
             const table = $('#categoriesTable').DataTable({
+                responsive: true,
                 ajax: {
                     url: '../../api/admin/fetchAdminCategories.php',
                     dataSrc: ''
                 },
                 columns: [
-                    {data: 'category_id'},
+                    {data: 'category_id', responsivePriority:1},
                     {   
                         data: 'category_image',
                         render: function(data, type, row){
                             return '<img src="'+data+'" width="60" height="60" class="rounded">';
                         },
                         orderable: false,
-                        searchable: false
+                        searchable: false,
+                        responsivePriority:2
                     },
-                    {data: 'category_name'},
-                    {data: 'products'},
-                    {data: 'created_at'},
+                    {data: 'category_name', responsivePriority:3},
+                    {data: 'products', responsivePriority:4},
+                    {data: 'created_at', responsivePriority:5},
                 ],
                 dom: `
                     <'row mb-3'

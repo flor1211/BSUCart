@@ -61,6 +61,12 @@
             return $data;
         }
 
+        public function getOrderDetails($orderID){
+            $stmt = $this->conn->prepare("CALL getOrderDetails(?)");
+            $stmt->execute([$orderID]);
+            return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+        }
+
 
     }
 

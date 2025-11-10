@@ -85,9 +85,6 @@
                     </table>
                 </div>
             </div>
-
-
-            
         </main>
 
     </div>
@@ -138,7 +135,7 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-primary me-1 editProduct" data-id="${row.product_id}">
+                                <button class="btn btn-sm btn-primary me-1 viewOrder" data-id="${row.order_id}">
                                     <i class="bi bi-pencil"></i>
                                 </button>
                                 <button class="btn btn-sm btn-danger deleteProduct" data-id="${row.product_id}">

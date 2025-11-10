@@ -26,11 +26,19 @@
     <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
     <style>
-        .content {
-            background-color: var(--bs-light);
-            min-height: calc(100vh - 60px);
+        .main-content {
+            margin-top: 70px;
+            padding: 1.5rem;
+            background: #ffffffff;
+            min-height: calc(100vh - 70px);
+            transition: all 0.3s ease;
         }
-        
+
+        .content {
+            background: #ffffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
         /* ====== PAGE STYLING ====== */
 
         .container {
@@ -317,124 +325,119 @@
 
 <body>
 
-    <div class="layout">
+    <!-- Sidebar -->
+    <?php include "includes/sidebar.php" ?>
 
-        <!-- Sidebar -->
-        <?php include "includes/sidebar.php" ?>
-        <header>
-            <div class="menu-toggle">
-                <label for="sidebar-toggle">
-                    <i class="bi bi-list"></i>
-                </label>
-            </div>
-
-            <div class="header-icons">
-                <i class="bi bi-search"></i>
-                <i class="bi bi-bookmark"></i>
-                <i class="bi bi-envelope"></i>
-            </div>
-        </header>
-
-        <div>
-            <label for="sidebar-toggle"></label>
+    <header>
+        <div class="menu-toggle">
+            <label for="sidebar-toggle">
+                <i class="bi bi-list"></i>
+            </label>
         </div>
-            <div class="content">
-                <main class="container">
 
-                    <!-- Title Row -->
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div>
-                            <h2 class="order-logging-title">Order Logging</h2>
-                        </div>
-                        <div>
-                            <label for="orderCode" class="me-2 fw-semibold">ORDER CODE:</label>
-                            <input type="text" id="orderCode" class="form-control d-inline-block" style="width:220px;">
-                            <button class="btn btn-light ms-1"><i class="bi bi-search"></i> Search</button>
-                        </div>
-                    </div>
+        <div class="header-icons">
+            <i class="bi bi-search"></i>
+            <i class="bi bi-bookmark"></i>
+            <i class="bi bi-envelope"></i>
+        </div>
+    </header>
 
-                    <!-- Order Detail Container -->
-                    <div class="order-box mb-3 equal-box">
-                    <!-- Header -->
-                    <div class="order-header d-flex justify-content-between align-items-center">
-                        <div><strong>Order #264813672</strong></div>
-                        <div class="status-pill status-ready">Online Payment</div>
-                    </div>
+    <main class="main-content">
+        <div class="page-header d-flex align-items-center">
+            <h2 class="mb-0">Order Logging</h2>
 
-                    <!-- ITEM 1 -->
-                    <div class="order-item d-flex align-items-center">
-                        <img src="../assets/images/CollegeBlouse.jpg" alt="item" class="me-3">
-                        <div>
-                        <p class="mb-0 fw-semibold">Women’s Classic Fit College Uniform Blouse in Premium Cotton Fabric</p>
-                        <small>Color: Classic White &nbsp;&nbsp; Size: Medium</small>
-                        <p class="mb-0">₱380.00</p>
-                        </div>
-                        <div class="item-qty"><span>1</span></div>
-                    </div>
-
-                    <!-- ITEM 2 -->
-                    <div class="order-item d-flex align-items-center">
-                        <img src="../assets/images/id_lace.jpg" alt="item" class="me-3">
-                        <div>
-                        <p class="mb-0 fw-semibold">BatStateU ID Lace</p>
-                        <small>Type: Version 1</small>
-                        <p class="mb-0">₱60.00</p>
-                        </div>
-                        <div class="item-qty"><span>1</span></div>
-                    </div>
-
-                    <!-- Footer -->
-                    <div class="order-footer">
-                        <span class="total">Total: ₱440.00</span>
-                    </div>
-                    </div>
-
-
-                        <!-- Payment + Status Container -->
-                        <div class="payment-box row equal-box">
-                    <!-- Payment -->
-                    <div class="col-md-6 mb-3">
-                        <p class="fw-semibold">Payment Method: ONLINE</p>
-                        <p><span class="label-title">Amount Due:</span> <span class="amount-due">₱440.00</span></p>
-                        <div class="mb-2">
-                        <label class="label-title">Transaction Reference No.:</label>
-                        <input type="text" class="form-control mt-1">
-                        </div>
-                        <button class="btn btn-red w-100">Confirm Payment</button>
-                    </div>
-
-                    <!-- Order Status -->
-                    <div class="col-md-6 mb-3">
-                        <p class="fw-semibold">Order Status</p>
-                        <p><span class="label-title">Current Status:</span> 
-                        <input type="text" value="Pending" class="form-control d-inline-block mt-1">
-                        </p>
-                        <div class="mb-2">
-                        <label class="label-title">Update to:</label>
-                        <select class="form-select mt-1">
-                            <option value="Pending">Pending</option>
-                            <option value="Paid">Paid</option>
-                            <option value="Processing">Processing</option>
-                            <option value="Completed">Completed</option>
-                            <option value="Cancelled">Cancelled</option>
-                        </select>
-                        </div>
-                        <div class="mb-2">
-                        <label class="label-title">Remarks:</label>
-                        <input type="text" class="form-control mt-1">
-                        </div>
-                        <button class="btn btn-red w-100">Update Status</button>
-                    </div>
-                    </div>
-                </main>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <div>
+                    <label for="orderCode" class="me-2 fw-semibold">ORDER CODE:</label>
+                    <input type="text" id="orderCode" class="form-control d-inline-block" style="width:220px;">
+                    <button class="btn btn-light ms-1"><i class="bi bi-search"></i> Search</button>
+                </div>
             </div>
-        </main>
 
-    </div>
+        </div>
+        <div class="content">
+            <div class="container">
+                <!-- Order Detail Container -->
+                <div class="order-box mb-3 equal-box">
+                <!-- Header -->
+                <div class="order-header d-flex justify-content-between align-items-center">
+                    <div><strong>Order #264813672</strong></div>
+                    <div class="status-pill status-ready">Online Payment</div>
+                </div>
+
+                <!-- ITEM 1 -->
+                <div class="order-item d-flex align-items-center">
+                    <img src="../assets/images/CollegeBlouse.jpg" alt="item" class="me-3">
+                    <div>
+                    <p class="mb-0 fw-semibold">Women’s Classic Fit College Uniform Blouse in Premium Cotton Fabric</p>
+                    <small>Color: Classic White &nbsp;&nbsp; Size: Medium</small>
+                    <p class="mb-0">₱380.00</p>
+                    </div>
+                    <div class="item-qty"><span>1</span></div>
+                </div>
+
+                <!-- ITEM 2 -->
+                <div class="order-item d-flex align-items-center">
+                    <img src="../assets/images/id_lace.jpg" alt="item" class="me-3">
+                    <div>
+                    <p class="mb-0 fw-semibold">BatStateU ID Lace</p>
+                    <small>Type: Version 1</small>
+                    <p class="mb-0">₱60.00</p>
+                    </div>
+                    <div class="item-qty"><span>1</span></div>
+                </div>
+
+                <!-- Footer -->
+                <div class="order-footer">
+                    <span class="total">Total: ₱440.00</span>
+                </div>
+                </div>
+
+
+                    <!-- Payment + Status Container -->
+                    <div class="payment-box row equal-box">
+                <!-- Payment -->
+                <div class="col-md-6 mb-3">
+                    <p class="fw-semibold">Payment Method: ONLINE</p>
+                    <p><span class="label-title">Amount Due:</span> <span class="amount-due">₱440.00</span></p>
+                    <div class="mb-2">
+                    <label class="label-title">Transaction Reference No.:</label>
+                    <input type="text" class="form-control mt-1">
+                    </div>
+                    <button class="btn btn-red w-100">Confirm Payment</button>
+                </div>
+
+                <!-- Order Status -->
+                <div class="col-md-6 mb-3">
+                    <p class="fw-semibold">Order Status</p>
+                    <p><span class="label-title">Current Status:</span> 
+                    <input type="text" value="Pending" class="form-control d-inline-block mt-1">
+                    </p>
+                    <div class="mb-2">
+                    <label class="label-title">Update to:</label>
+                    <select class="form-select mt-1">
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    </div>
+                    <div class="mb-2">
+                    <label class="label-title">Remarks:</label>
+                    <input type="text" class="form-control mt-1">
+                    </div>
+                    <button class="btn btn-red w-100">Update Status</button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <label for="sidebar-toggle" class="overlay"></label>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     
-    <script src="../assets/js/staff.js"></script>
 </body>
 </html>

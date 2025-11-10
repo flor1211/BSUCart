@@ -187,8 +187,16 @@ done fixing DATA saves in Order Processing
     done 
         edit and update Category (except image)
 
-
+    
+10/09
+    done
+        iN Ordering, added new Database Table (order_status)
+        Staff Orders table
+            manage Modal (accept or reject)
         
+        to do
+            fetch Product Orders
+
 
 
         
