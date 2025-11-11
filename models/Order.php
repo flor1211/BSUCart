@@ -77,6 +77,13 @@
             return $data;
         }
 
+        public function getPendingOrders(){
+            $stmt = $this->conn->prepare("CALL getPendingOrders()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
         public function getOrderDetails($orderID){
             $stmt = $this->conn->prepare("CALL getOrderDetails(?)");
             $stmt->execute([$orderID]);

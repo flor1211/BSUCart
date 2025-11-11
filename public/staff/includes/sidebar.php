@@ -40,7 +40,13 @@
           <li>
             <a href="orders.php">
               <span class="las la-shopping-cart"></span>
-              Orders
+              All Orders
+            </a>
+          </li>
+          <li>
+            <a href="orders/pendingOrders.php">
+              <span class="las la-envelope"></span>
+              Pending Orders
             </a>
           </li>
           <li>
