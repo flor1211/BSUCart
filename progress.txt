@@ -212,3 +212,10 @@ done fixing DATA saves in Order Processing
 
     brainstorm:
         in Viewing Orders, modal or seperate page?
+
+    done staff
+        create orders/pendingOrders.php
+            working ACCEPT AND REJECT order
+        add some KPIs (FRONT END ONLY)
+
+    

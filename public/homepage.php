@@ -2,6 +2,7 @@
   session_start();
   
   unset($_SESSION['google_signUp']);
+  unset($_SESSION['message']);
 
   // echo "<pre>";
   // print_r ($_SESSION);
@@ -21,6 +22,7 @@
       echo $category['message'];
       return;
   }
+
 
 ?>
 

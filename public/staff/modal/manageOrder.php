@@ -108,13 +108,17 @@
                         </div>
 
                     </div>
-
+                    <?php 
+                        $statusCount = !empty($statusHistory) ? count($statusHistory) : 0;
+                        $colStatus = $statusCount > 4 ? 'col-12' : 'col-8';
+                        $colActions = $statusCount > 4 ? 'col-12' : 'col-4';
+                    ?>
                     <!-- Status Timeline & Actions -->
                     <div class="row g-3 mb-3">
-                        <div class="col-8">
+                        <div class="<?= $colStatus ?>">
                             <div class="card shadow-sm">
                                 <div class="card-body">
-                                    <h6 class="fw-bold mb-2 mb-sm-3 mb-md-3 mb-lg-1">Order Status History</h6>
+                                    <h6 class="fw-bold mb-2 mb-sm-3 mb-md-3 mb-lg-2">Order Status History</h6>
                                     <?php if (!empty($statusHistory)): ?>
                                         <div class="d-flex justify-content-center align-items-center flex-wrap gap-1">
 
@@ -131,9 +135,13 @@
                                                         $circleClass = 'bg-primary text-white'; 
                                                         $icon = 'bi-check-circle'; 
                                                         break;
-                                                    case 'Ready to Pickup': 
+                                                    case 'Ready to Pick Up': 
                                                         $circleClass = 'bg-info text-dark'; 
                                                         $icon = 'bi-box-seam'; 
+                                                        break;
+                                                    case 'Paid': 
+                                                        $circleClass = 'bg-info text-dark'; 
+                                                        $icon = 'bi-credit-card'; 
                                                         break;
                                                     case 'Completed': 
                                                         $circleClass = 'bg-success text-white'; 
@@ -176,32 +184,60 @@
                             </div>
                         </div>
 
-                        <div class="col-4">
+                        <div class="<?= $colActions ?>">
                             <div class="card shadow-sm">
+                                <?php if ($colActions === 'col-12'): ?>
                                 <div class="card-body">
-                                    <h6 class="fw-bold mb-4">Actions</h6>
-                                    <div class="row g-2">
-                                        <div class="col-6">
-                                            <button class="btn btn-primary w-100" id="">
-                                                <i class="bi bi-receipt"></i> View Receipt
-                                            </button>
+                                    <h6 class="fw-bold">Actions</h6>
+                                        <div class="row g-2">
+                                            <div class="col-3">
+                                                <button class="btn btn-primary w-100 h-100 ">
+                                                    <i class="bi bi-receipt"></i> View Receipt
+                                                </button>
+                                            </div>
+                                            <div class="col-3">
+                                                <button class="btn btn-info w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
+                                                    <i class="bi bi-envelope-arrow-up"></i> Send SMS
+                                                </button>
+                                            </div>
+                                            <div class="col-3">
+                                                <button class="btn btn-warning w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
+                                                    <i class="bi bi-envelope-arrow-up"></i> Send SMS
+                                                </button>
+                                            </div>
+                                            <div class="col-3">
+                                                <button class="btn btn-danger w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
+                                                    <i class="bi bi-check2-circle me-1"></i> Ano pa
+                                                </button>
+                                            </div>
                                         </div>
-                                        <div class="col-6">
-                                            <button class="btn btn-info w-100" id="">
-                                                <i class="bi bi-x-lg me-1"></i> Mark Ready
-                                            </button>
+                                <?php else: ?>
+                                <div class="card-body mb-2">    
+                                    <h6 class="fw-bold mb-3">Actions</h6>
+                                        <div class="row g-2">
+                                            <div class="col-6">
+                                                <button class="btn btn-primary w-100 h-100">
+                                                    <i class="bi bi-receipt"></i> View Receipt
+                                                </button>
+                                            </div>
+                                            <div class="col-6">
+                                                <button class="btn btn-info w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
+                                                    <i class="bi bi-envelope-arrow-up"></i> Send SMS
+                                                </button>
+                                            </div>
+                                            <div class="col-6">
+                                                <button class="btn btn-warning w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
+                                                    <i class="bi bi-bell"></i> Remind
+                                                </button>
+                                            </div>
+                                            <div class="col-6">
+                                                <button class="btn btn-danger w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
+                                                    <i class="bi bi-check2-circle me-1"></i> Ano pa
+                                                </button>
+                                            </div>
                                         </div>
-                                        <div class="col-6">
-                                            <button class="btn btn-warning w-100" id="">
-                                                <i class="bi bi-bell"></i> Remind
-                                            </button>
-                                        </div>
-                                        <div class="col-6">
-                                            <button class="btn btn-danger w-100" id="">
-                                                <i class="bi bi-check2-circle me-1"></i> Ano pa
-                                            </button>
-                                        </div>
-                                    </div>
+                                    <?php endif; ?>
+
                                 </div>
                             </div>
                         </div>
@@ -244,9 +280,10 @@
                                         <h6 class="card-title fw-bold mb-0">Order Information</h6>
                                     <?php
                                         if ($details['payment_status'] == "Pending" && $details['order_status'] == "Ready to Pick Up"
-                                            && $details['payment_type'] == "onsite" && $details['pickup_status'] == "Pending") {
+                                            && $details['payment_type'] == "onsite" && $details['pickup_status'] == "Pending"
+                                        ) {
                                     ?>
-                                        <button class="btn btn-info text-dark btn-sm" id="editPaymentBtn">
+                                        <button class="btn btn-danger btn-sm" id="editPaymentBtn">
                                             <i class="bi bi-pencil-square"></i> Pay
                                         </button>
                                     <!-- </?php
@@ -275,7 +312,16 @@
                                     </div>
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="fw-semibold">Payment Status:</span>
-                                        <span class="badge <?= $details['payment_status'] === 'Paid' ? 'bg-success' : 'bg-warning text-dark' ?>">
+                                        <span class="badge <?php 
+                                            if ($details['payment_status'] == 'Success'){
+                                                echo 'bg-success';
+                                            } else if ($details['payment_status'] == 'Failed'){
+                                                echo 'bg-danger';
+                                            } else {
+                                                echo 'bg-warning text-dark';
+                                            }
+                                            ?>
+                                        ">
                                             <?= htmlspecialchars($details['payment_status']) ?>
                                         </span>
                                     </div>
@@ -304,7 +350,7 @@
                                     <?php
                                         } else if ($details['pickup_status'] == null && $details['order_status'] == "Approved") {
                                     ?>
-                                        <button class="btn btn-info text-dark btn-sm" id="editPickUpBtn">
+                                        <button class="btn btn-danger btn-sm" id="editPickUpBtn">
                                             <i class="bi bi-pencil-square"></i> Edit
                                         </button>
                                     <?php
@@ -320,9 +366,15 @@
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="fw-semibold">Status:</span>
                                     <span class="badge 
-                                        <?= !empty($details['pickup_status']) && $details['pickup_status'] === 'Claimed' 
-                                            ? 'bg-success' 
-                                            : 'bg-warning text-dark' ?>">
+                                        <?php
+                                            if ($details['pickup_status'] == 'Claimed'){
+                                                echo 'bg-success';
+                                            } else if ($details['pickup_status'] == 'Cancelled'){
+                                                echo 'bg-danger';
+                                            } else {
+                                                echo 'bg-warning text-dark';
+                                            }
+                                        ?>">
                                         <?= !empty($details['pickup_status']) 
                                             ? htmlspecialchars($details['pickup_status']) 
                                             : 'N/A' ?>
@@ -427,10 +479,10 @@
                                     $icon = 'bi-check-circle'; 
                                     break;
                                 case 'Paid': 
-                                    $circleClass = 'bg-secondary text-white'; 
+                                    $circleClass = 'bg-info text-dark'; 
                                     $icon = 'bi-credit-card'; 
                                     break;
-                                case 'Ready to Pickup': 
+                                case 'Ready to Pick Up': 
                                     $circleClass = 'bg-info text-dark'; 
                                     $icon = 'bi-box-seam'; 
                                     break;
@@ -477,7 +529,7 @@
                 </div>
 
                 <div class="modal-footer">
-                    <a type="button" class="btn btn-primary btn-md" href="orderlogging.php?id=<?= $details['order_reference'] ?>">View More Details</a>
+                    <!-- <a type="button" class="btn btn-primary btn-md" href="orderlogging.php?id=</?= $details['order_reference'] ?>">View More Details</a> -->
                     <button type="button" class="btn btn-secondary btn-md" data-bs-dismiss="modal">Back</button>
                 </div>
             </div>

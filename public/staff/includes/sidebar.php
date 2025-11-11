@@ -3,7 +3,7 @@
   <div class="sidebar">
     <div class="sidebar-brand">
       <div class="brand-flex">
-        <img src="img/logo.png" width="40px" alt="">
+        <img src="/bsucart/public/assets/images/admin/jpcslogo.png" width="40px" alt="">
         
         <div class="brand-icons">
           <span class="las la-bell"></span>
@@ -14,7 +14,7 @@
 
     <div class="sidebar-main">
       <div class="sidebar-user">
-        <img src="../assets/images/admin/jpcslogo.png" alt="">
+        <img src="/bsucart/public/assets/images/admin/jpcslogo.png" alt="">
         <div>
           <h3>Sir Floro</h3>
           <span>staff@gmail.com</span>
@@ -27,7 +27,7 @@
         </div>
         <ul>
           <li>
-            <a href="dashboard.php">
+            <a href="/bsucart/public/staff/dashboard.php">
               <span class="las la-chart-pie"></span>
               Dashbaord
             </a>
@@ -38,36 +38,36 @@
         </div>
         <ul>
           <li>
-            <a href="orders.php">
+            <a href="/bsucart/public/staff/orders.php">
               <span class="las la-shopping-cart"></span>
               All Orders
             </a>
           </li>
           <li>
-            <a href="orders/pendingOrders.php">
+            <a href="/bsucart/public/staff/orders/pendingOrders.php">
               <span class="las la-envelope"></span>
               Pending Orders
             </a>
           </li>
-          <li>
+          <!-- <li>
             <a href="orderlogging.php">
               <span class="las la-envelope"></span>
               Order Logging
             </a>
-          </li>
+          </li> -->
         </ul>
         <div class="menu-head">
           <span>INVENTORY</span>
         </div>
         <ul>
           <li>
-            <a href="products.php">
+            <a href="/bsucart/public/staff/products.php">
               <span class="las la-calendar"></span>
               All Products
             </a>
           </li>
           <li>
-            <a href="categories.php">
+            <a href="/bsucart/public/staff/categories.php">
               <span class="las la-users"></span>
               All Categories
             </a>
@@ -101,7 +101,7 @@
         </div>
         <ul>
           <li>
-            <a href="reports.php">
+            <a href="/bsucart/public/staff/reports.php">
               <span class="las la-shopping-cart"></span>
               Reports
             </a>
