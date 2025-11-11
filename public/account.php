@@ -264,19 +264,25 @@
               <div class="status-pill <?php
               
               $orderID = $order['order_id'];
-              $status = $order['status'];
+              $status = $order['order_status'];
 
-              if ($status == "Pending"){
+              if ($status == "Approved"){
+                $status = "Pending";
+              }
+
+              if ($status == "Pending" || $status == "Approved"){
                 echo "status-pending";
-              } else if ($status == "Ready to Pickup"){
+              } else if ($status == "Ready to Pick Up"){
                 echo "status-ready";
-              } else if ($status == "Completetd"){
+              } else if ($status == "Paid"){
+                echo "bg-primary";
+              } else if ($status == "Completed"){
                 echo "status-completed";
-              } else if ($status == "Cancelled"){
+              } else if ($status == "Cancelled" || $status == "Rejected"){
                 echo "status-cancelled";
-              }       
+              }             
               
-              ?>"><?=  htmlspecialchars($order['status'])?></div>
+              ?>"><?=  htmlspecialchars($status)?></div>
             </div>
             
             <?php

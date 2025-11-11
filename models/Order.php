@@ -32,6 +32,21 @@
             return $result;   
         }
 
+        public function getOrderItemsbyReference($reference){
+            $stmt = $this->conn->prepare("CALL getOrderItemsbyReference(?)");
+            $stmt->execute([$reference]);
+            $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $result;   
+        }
+
+        public function getOrderPickupDetails($reference){
+            $stmt = $this->conn->prepare("CALL getOrderPickupDetails(?)");
+            $stmt->execute([$reference]);
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result;   
+        }
+
+
         public function createOrder($userID, $orderInfo, $items) {
             try {
                 $infoJSON = json_encode($orderInfo);
@@ -54,6 +69,7 @@
             }
         }
 
+
         public function getAdminOrders(){
             $stmt = $this->conn->prepare("CALL getAdminOrders()");
             $stmt->execute();
@@ -65,6 +81,46 @@
             $stmt = $this->conn->prepare("CALL getOrderDetails(?)");
             $stmt->execute([$orderID]);
             return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+        }
+
+        public function getOrderStatusHistory($orderRef){
+            $stmt = $this->conn->prepare("CALL getOrderStatusHistory(?)");
+            $stmt->execute([$orderRef]);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+        }
+
+
+        // ACCEPT, CANCEL, REJECT 
+        public function acceptOrder($orderID){
+            $stmt = $this->conn->prepare("CALL acceptOrder(?)");
+            return $stmt->execute([$orderID]);
+        }
+
+        public function rejectOrder($orderID, $reason){
+            $stmt = $this->conn->prepare("CALL rejectOrder(?, ?)");
+            return $stmt->execute([$orderID, $reason]);
+        }
+
+        public function cancelOrder($orderID, $reason){
+            $stmt = $this->conn->prepare("CALL cancelOrder(?, ?)");
+            return $stmt->execute([$orderID, $reason]);
+        }
+
+        // ORDER DETAISL
+        public function updateOrderPickup($orderID, $date, $note){
+            $stmt = $this->conn->prepare("CALL updateOrderPickup(?, ?, ?)");
+            return $stmt->execute([$orderID, $date, $note]);
+        }
+
+        public function payOnsite($orderID, $amount){
+            $stmt = $this->conn->prepare("CALL payOnsite(?, ?)");
+            return $stmt->execute([$orderID, $amount]);
+        }
+
+
+        public function claimOrder($orderID){
+            $stmt = $this->conn->prepare("CALL claimOrder(?)");
+            return $stmt->execute([$orderID]);
         }
 
 

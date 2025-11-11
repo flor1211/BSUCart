@@ -6,7 +6,6 @@
     $controller = new OrderController();
 
     try {
-
         $order = $controller->fetchOrderDetails($_GET['id']);
         // echo "<pre>";
         // print_r($order);

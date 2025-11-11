@@ -47,6 +47,29 @@
             return ['success' => true, 'data' => $order];   
         }
 
+        public function fetchOrderItemsbyReference($reference){
+            // fetch order items
+            $order = $this->orderModel->getOrderItemsbyReference($reference);
+
+            if (!$order){
+                return ['success' => false, 'message' => 'There is no order found with this reference.'];
+            }
+
+            return ['success' => true, 'data' => $order];   
+        }
+
+        
+        public function fetchOrderPickupDetails($reference){
+            // fetch order pickup details
+            $details = $this->orderModel->getOrderPickupDetails($reference);
+
+            if (!$details){
+                return ['success' => false, 'message' => 'There is no pickup details found with this reference.'];
+            }
+
+            return ['success' => true, 'data' => $details];   
+        }
+
         public function addOrder($userID, $info, $cartItems) {
 
             if (empty($info) || empty($cartItems)) {
@@ -96,6 +119,19 @@
             return ['success' => true, 'data' => $orders];
         }
 
+        
+        public function fetchOrderStatusHistory($reference){
+            // fetch order detauls
+            $order = $this->orderModel->getOrderStatusHistory($reference);
+
+            if (!$order){
+                return ['success' => false, 'message' => 'No history found.'];
+            }
+
+            return ['success' => true, 'data' => $order]; 
+             
+        }
+
 
         // Staff
 
@@ -110,5 +146,133 @@
             return ['success' => true, 'data' => $order]; 
              
         }
+    
+
+        public function acceptOrder($reference){
+
+            // check if exist 
+            $exist = $this->fetchOrderbyReference($reference);
+            if (!$exist['success']){
+                return ['success' => false, 'message' => 'Failed to accept order. Order not found'];
+            }
+
+            $orderID = $exist['data']['order_id'];
+
+            // reject order
+            $result = $this->orderModel->acceptOrder($orderID);
+
+            if (!$result){
+                return ['success' => false, 'message' => 'Failed to accept order'];
+            }
+
+            return ['success' => true, 'message' => 'Order successfully accepted']; 
+             
+        }
+
+        public function rejectOrder($reference, $reason){
+
+            // check if exist 
+            $exist = $this->fetchOrderbyReference($reference);
+            if (!$exist['success']){
+                return ['success' => false, 'message' => 'Failed to reject order. Order not found'];
+            }
+
+            $orderID = $exist['data']['order_id'];
+
+            // reject order
+            $result = $this->orderModel->rejectOrder($orderID, $reason);
+
+            if (!$result){
+                return ['success' => false, 'message' => 'Failed to reject order'];
+            }
+
+            return ['success' => true, 'message' => 'Order successfully rejected']; 
+             
+        }
+
+        public function cancelOrder($reference, $reason){
+
+            // check if exist 
+            $exist = $this->fetchOrderbyReference($reference);
+            if (!$exist['success']){
+                return ['success' => false, 'message' => 'Failed to cancel order. Order not found'];
+            }
+
+            $orderID = $exist['data']['order_id'];
+
+            // cancelOrder
+            $result = $this->orderModel->cancelOrder($orderID, $reason);
+
+            if (!$result){
+                return ['success' => false, 'message' => 'Failed to cancel order'];
+            }
+
+            return ['success' => true, 'message' => 'Order successfully cancelled']; 
+             
+        }
+
+        public function updateOrderPickup($reference, $date, $note){
+            // check if exist 
+            $exist = $this->fetchOrderbyReference($reference);
+            if (!$exist['success']){
+                return ['success' => false, 'message' => 'Failed to update pickup details. Order not found'];
+            }
+
+            $orderID = $exist['data']['order_id'];
+
+            // update order details
+            $result = $this->orderModel->updateOrderPickup($orderID, $date, $note);
+
+            if (!$result){
+                return ['success' => false, 'message' => 'Failed to update pickup details'];
+            }
+
+            return ['success' => true, 'message' => 'Pickup details successfully updated']; 
+             
+        }
+
+        public function payOnsite($reference, $amount){
+            // check if exist 
+            $exist = $this->fetchOrderbyReference($reference);
+            if (!$exist['success']){
+                return ['success' => false, 'message' => 'Failed to process onsite payment. Order not found'];
+            }
+
+            $orderID = $exist['data']['order_id'];
+
+            // update payment details
+            $result = $this->orderModel->payOnsite($orderID, $amount);
+
+            if (!$result){
+                return ['success' => false, 'message' => 'Failed to process onsite payment details'];
+            }
+
+            return ['success' => true, 'message' => 'Onsit payment details successfully processed']; 
+             
+        }
+
+        public function claimOrder($reference){
+
+            // check if exist 
+            $exist = $this->fetchOrderbyReference($reference);
+            if (!$exist['success']){
+                return ['success' => false, 'message' => 'Failed to claim order. Order not found'];
+            }
+
+            $orderID = $exist['data']['order_id'];
+
+            // reject order
+            $result = $this->orderModel->claimOrder($orderID);
+
+            if (!$result){
+                return ['success' => false, 'message' => 'Failed to accept order'];
+            }
+
+            return ['success' => true, 'message' => 'Order successfully accepted']; 
+             
+        }
+
+
+
     }
 ?>

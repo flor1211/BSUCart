@@ -30,6 +30,45 @@
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0,0,0,0.05);
         }
+
+        /* Order History */
+        .status-box {
+            min-width: 100px;
+            flex: 0 0 auto;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            background-color: #fff;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .status-line {
+            height: 4px;
+            background-color: #dee2e6;
+            flex-grow: 1;
+            max-width: 80px;
+            min-width: 30px;
+            align-self: center;
+        }
+
+        .history-box {
+            transition: all 0.2s ease;
+        }
+
+        .history-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+
     </style>
 
 </head>
@@ -80,8 +119,8 @@
     
     <label for="sidebar-toggle" class="overlay"></label>
 
-    <?php include 'modal/manageOrder.php' ?>
-
+    <!-- </?php include 'modal/manageOrder.php' ?> -->
+    <div id="viewOrderModalContainer"></div>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -102,7 +141,7 @@
     <script>
 
         $(document).ready(function() {
-            const table = $('#ordersTable').DataTable({
+            window.ordersTable = $('#ordersTable').DataTable({
                 ajax: {
                     url: '../../api/admin/fetchAdminOrders.php',
                     dataSrc: ''
@@ -112,12 +151,15 @@
                     {data: 'order_reference'},
                     {data: 'fullname'},
                     {
-                        data: 'status',
+                        data: 'order_status',
                         render: function(data, type, row) {
                             let badgeClass = '';
                             switch (data) {
                                 case 'Pending':
                                     badgeClass = 'bg-warning text-dark';
+                                    break;
+                                case 'Approved':
+                                    badgeClass = 'bg-primary text-white';
                                     break;
                                 case 'Ready to Pickup':
                                     badgeClass = 'bg-info text-dark';
@@ -126,6 +168,9 @@
                                     badgeClass = 'bg-success';
                                     break;
                                 case 'Cancelled':
+                                    badgeClass = 'bg-danger';
+                                    break;
+                                case 'Rejected':
                                     badgeClass = 'bg-danger';
                                     break;
                                 default:
@@ -161,7 +206,7 @@
                         render: function(data, type, row) {
                             return `
                                 <button class="btn btn-sm btn-warning me-1 viewOrder" data-id="${row.order_reference}">
-                                    <i class="bi bi-eye"></i>
+                                    <i class="bi bi-eye"></i> View More
                                 </button>
                             `;
                         }
@@ -194,9 +239,11 @@
                 <select id="statusFilterDropdown" class="form-select form-select-sm w-auto">
                     <option value="">All Order Status</option>
                     <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
                     <option value="Ready to Pickup">Ready to Pickup</option>
                     <option value="Completed">Completed</option>
                     <option value="Cancelled">Cancelled</option>
+                    <option value="Rejected">Rejected</option>
                 </select>
             `;
             $('div.statusFilter').html(dropdown);
@@ -213,12 +260,12 @@
 
             $('#statusFilterDropdown').on('change', function() {
                 const value = $(this).val();
-                table.column(2).search(value).draw();
+                window.ordersTable.column(2).search(value).draw();
             });
 
             $('#paymentFilterDropdown').on('change', function() {
                 const value = $(this).val();
-                table.column(3).search(value).draw();
+                window.ordersTable.column(3).search(value).draw();
             });
 
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
@@ -229,63 +276,35 @@
 
     <!-- View Order --> 
     <script>
-        let orderID = 0;
         $(document).on('click', '.viewOrder', function() {
-            
-             orderID = $(this).data('id');
-            // </?php include 'modal/manageOrder.php' ?>
-            $.ajax({
-                url: '../../api/staff/order/fetchOrderDetails.php',
-                type: 'GET',
-                data: { id: orderID },
-                dataType: 'json',
-                success: function(res) {
-                    if (!res.success) {
-                        alert('Order not found.');
-                        return;
-                    }
-                    const details = res.data.details;
+            const orderID = $(this).data('id');
 
-                    $('#orderReferenceHeader').text(`${details.order_reference}`);
+            $.get('modal/manageOrder.php', { id: orderID }, function(modalHtml) {
+                // Replace the container content
+                $('#viewOrderModalContainer').html(modalHtml);
 
-                    $('#studentName').val(details.fullname);
-                    $('#studentEmail').val(details.user_email);
-                    $('#studenSRCODE').val(details.profile_srcode);                    
-                    $('#studentMobile').val(details.profile_number);
+                // Show the modal
+                const modalEl = document.getElementById('viewOrderModal');
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
 
-                    let badgeClass = '';
-                    switch (details.order_status) {
-                        case 'Pending':
-                            badgeClass = 'bg-warning text-dark';
-                            break;
-                        case 'Ready to Pickup':
-                            badgeClass = 'bg-info text-dark';
-                            break;
-                        case 'Completed':
-                            badgeClass = 'bg-success';
-                            break;
-                        case 'Cancelled':
-                            badgeClass = 'bg-danger';
-                            break;
-                        default:
-                    }
+                // Remove modal on close to prevent duplicates
+                $(modalEl).on('hidden.bs.modal', function() {
+                    // Remove the modal from DOM
+                    $(this).remove();
 
-                    $('#orderStatus').html(`<span class="badge ${badgeClass} fs-6">${details.order_status}</span>`);
+                    // Remove any leftover backdrop
+                    $('.modal-backdrop').remove();
 
-                    $('#orderReference').val(details.order_reference);
-                    $('#orderDate').val(details.order_date);
-                    $('#orderPaymentType').val(details.type);                    
-                    $('#orderAmount').val(details.total_amount);
-                    $('#orderPaymentStatus').val(details.payment_status);
-        
-                    $('#viewOrderModal').modal('show');
-                },
-                error: function(err){
-                    console.error(err);
-                    alert('Failed to fetch order data.');
-                }
+                    // Optionally remove modals inside action container
+                    $('#actionModalContainer').empty();
+                });
+            }).fail(function() {
+                alert('Failed to load modal.');
             });
         });
     </script>
+
+  
 </body>
 </html>
