@@ -119,6 +119,15 @@
             return ['success' => true, 'data' => $orders];
         }
 
+        public function fetchPendingOrders(){
+            $orders = $this->orderModel->getPendingOrders();
+
+            if (!$orders) {
+                return ['success' => false, 'message' => 'There is no pending orders available.'];
+            }
+
+            return ['success' => true, 'data' => $orders];
+        }
         
         public function fetchOrderStatusHistory($reference){
             // fetch order detauls
