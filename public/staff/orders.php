@@ -31,6 +31,10 @@
             box-shadow: 0 0 10px rgba(0,0,0,0.05);
         }
 
+        /* KPI */
+
+
+
         /* Order History */
         .status-box {
             min-width: 100px;
@@ -68,6 +72,10 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
+        .border-start-thick {
+            border-left-width: 5px !important;
+        }
+
 
     </style>
 
@@ -96,6 +104,72 @@
     <main class="main-content">
         <div class="content">
             <h2>Orders</h2>
+            <!-- KPI -->
+            <div class="container-fluid py-3">
+                <div class="row g-3">
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-primary text-white me-3">
+                                    <i class="bi bi-cart3 fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Orders</h5>
+                                    <h3 class="fw-bold">1,254</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-success text-white me-3">
+                                    <i class="bi bi-currency-dollar fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Revenue</h5>
+                                    <h3 class="fw-bold">$24,530</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-warning text-dark me-3">
+                                    <i class="bi bi-people fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Items</h5>
+                                    <h3 class="fw-bold">342</h3>
+                                    <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-info text-white me-3">
+                                    <i class="bi bi-speedometer2 fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Customers</h5>
+                                    <h3 class="fw-bold">5,120</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
             
             <div class="container-fluid px-1 py-2">
                 <table id="ordersTable" class="table table-striped table-bordered align-middle" style="width:100%">
@@ -146,10 +220,11 @@
                     url: '../../api/admin/fetchAdminOrders.php',
                     dataSrc: ''
                 },
+                order: [5, 'desc'],
                 columns: [
                     // {data: 'order_id'},
-                    {data: 'order_reference'},
-                    {data: 'fullname'},
+                    {data: 'order_reference', orderable: false},
+                    {data: 'fullname', orderable: false},
                     {
                         data: 'order_status',
                         render: function(data, type, row) {
@@ -224,7 +299,7 @@
                         <'col-sm-4 mt-0 text-end'p>
                     >
                 `,
-                lengthMenu: [[5, 10, 25, 50, 100], [5, 10, 25, 50, "All"]],
+                lengthMenu: [[10, 25, 50, 100], [10, 25, 50, "All"]],
                 buttons: [
                     { extend: 'excel', text: '<i class="bi bi-file-earmark-excel"></i> Excel', className: 'btn btn-success btn-sm me-2' },
                     { extend: 'pdf', text: '<i class="bi bi-filetype-pdf"></i> PDF', className: 'btn btn-danger btn-sm me-2' },
@@ -240,7 +315,7 @@
                     <option value="">All Order Status</option>
                     <option value="Pending">Pending</option>
                     <option value="Approved">Approved</option>
-                    <option value="Ready to Pickup">Ready to Pickup</option>
+                    <option value="Ready to Pick Up">Ready to Pick Up</option>
                     <option value="Completed">Completed</option>
                     <option value="Cancelled">Cancelled</option>
                     <option value="Rejected">Rejected</option>
@@ -280,23 +355,17 @@
             const orderID = $(this).data('id');
 
             $.get('modal/manageOrder.php', { id: orderID }, function(modalHtml) {
-                // Replace the container content
                 $('#viewOrderModalContainer').html(modalHtml);
 
-                // Show the modal
                 const modalEl = document.getElementById('viewOrderModal');
                 const bsModal = new bootstrap.Modal(modalEl);
                 bsModal.show();
 
-                // Remove modal on close to prevent duplicates
                 $(modalEl).on('hidden.bs.modal', function() {
-                    // Remove the modal from DOM
                     $(this).remove();
 
-                    // Remove any leftover backdrop
                     $('.modal-backdrop').remove();
 
-                    // Optionally remove modals inside action container
                     $('#actionModalContainer').empty();
                 });
             }).fail(function() {

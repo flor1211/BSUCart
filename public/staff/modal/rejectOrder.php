@@ -72,7 +72,7 @@
         `);
 
         $.ajax({
-            url: '../../api/staff/order/rejectOrder.php',
+            url: '/bsucart/api/staff/order/rejectOrder.php',
             type: 'POST',
             data: {
                 order_reference: orderReference,
