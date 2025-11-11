@@ -1,7 +1,26 @@
 <?php
 
     require_once __DIR__ . '/../../controllers/OrderController.php';
-    $orderController = new OrderController();
+    require_once __DIR__ . '/../../config/helpers.php';
+
+    // $id = $_GET['id'];
+    $id = $_GET['id'];
+
+    $controller = new OrderController();
+    $result = $controller->fetchOrderDetails($id);
+    
+    $details = $result['data'];
+
+    $itemResult = $controller->fetchOrderItemsbyReference($id);
+
+    $items = $itemResult['data'];
+
+    $historyResult = $controller->fetchOrderStatusHistory($id);
+    
+    $statusHistory = $historyResult['data'];
+    if (isset($statusHistory['status'])) {
+        $statusHistory = [$statusHistory];
+    }
 
 ?>
 
@@ -25,7 +44,7 @@
     <!-- TinyMCE CDN -->
     <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
-    <style>
+    <!-- <style>
         .main-content {
             margin-top: 70px;
             padding: 1.5rem;
@@ -319,6 +338,59 @@
             padding: 15px !important;
         }
         }
+    </style> -->
+
+    <style>
+        .main-content {
+            margin-top: 70px;
+            padding: 2rem;
+            background: #ffffffff;
+            min-height: calc(100vh - 70px);
+            transition: all 0.3s ease;
+        }
+
+        .content {
+            background: #ffffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        /* Order History */
+        .status-box {
+            min-width: 100px;
+            flex: 0 0 auto;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            background-color: #fff;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .status-line {
+            height: 4px;
+            background-color: #dee2e6;
+            flex-grow: 1;
+            max-width: 80px;
+            min-width: 30px;
+            align-self: center;
+        }
+
+        .history-box {
+            transition: all 0.2s ease;
+        }
+        
+        .history-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
     </style>
 
 </head>
@@ -343,93 +415,431 @@
     </header>
 
     <main class="main-content">
-        <div class="page-header d-flex align-items-center">
-            <h2 class="mb-0">Order Logging</h2>
+        <div class="page-header d-flex align-items-center mb-2">
+            <h2>Order Information</h2>
 
             <div class="ms-auto d-flex align-items-center gap-2">
-                <div>
+                <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="orders.php">Orders</a></li>
+                        <li class="breadcrumb-item active" aria-current="page"><?= $details['order_reference'] ?></li>
+                    </ol>
+                </nav>
+                <!-- <div>  
                     <label for="orderCode" class="me-2 fw-semibold">ORDER CODE:</label>
                     <input type="text" id="orderCode" class="form-control d-inline-block" style="width:220px;">
                     <button class="btn btn-light ms-1"><i class="bi bi-search"></i> Search</button>
-                </div>
+                </div> -->
             </div>
 
         </div>
         <div class="content">
             <div class="container">
-                <!-- Order Detail Container -->
-                <div class="order-box mb-3 equal-box">
-                <!-- Header -->
-                <div class="order-header d-flex justify-content-between align-items-center">
-                    <div><strong>Order #264813672</strong></div>
-                    <div class="status-pill status-ready">Online Payment</div>
-                </div>
-
-                <!-- ITEM 1 -->
-                <div class="order-item d-flex align-items-center">
-                    <img src="../assets/images/CollegeBlouse.jpg" alt="item" class="me-3">
-                    <div>
-                    <p class="mb-0 fw-semibold">Women’s Classic Fit College Uniform Blouse in Premium Cotton Fabric</p>
-                    <small>Color: Classic White &nbsp;&nbsp; Size: Medium</small>
-                    <p class="mb-0">₱380.00</p>
+                <!-- Order Header -->
+                <div class="mb-4 p-1 bg-light rounded shadow-sm d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3 gap-md-4">
+                    <div class="flex-grow-1">
+                        <h5 class="mb-1 fw-bold">Order Reference: <span id="orderReference" class="text-primary order-reference"><strong><?= $details['order_reference'] ?></strong></span></h5>
+                        <small class="text-muted">Placed on <?= date('F d, Y h:i A', strtotime($details['order_date'])) ?></small>
                     </div>
-                    <div class="item-qty"><span>1</span></div>
-                </div>
+                    
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <div class="d-flex align-items-center">
+                            <span class="fw-semibold me-2 fs-6">Status:</span>
+                            <?php
+                                $badgeClass = '';
+                                switch ($details['order_status']) {
+                                    case 'Pending':
+                                        $badgeClass = 'bg-warning text-dark';
+                                        break;
+                                    case 'Ready to Pickup':
+                                        $badgeClass = 'bg-info text-dark';
+                                        break;
+                                    case 'Completed':
+                                        $badgeClass = 'bg-success';
+                                        break;
+                                    case 'Cancelled':
+                                        $badgeClass = 'bg-danger';
+                                        break;
+                                    case 'Rejected':
+                                        $badgeClass = 'bg-danger';
+                                        break;
+                                    default:
+                                        $badgeClass = 'bg-secondary';
+                                }
+                            ?>
+                            <span class="badge <?= $badgeClass ?> fs-6 p-2">
+                                <?= htmlspecialchars($details['order_status']) ?>
+                            </span>
 
-                <!-- ITEM 2 -->
-                <div class="order-item d-flex align-items-center">
-                    <img src="../assets/images/id_lace.jpg" alt="item" class="me-3">
-                    <div>
-                    <p class="mb-0 fw-semibold">BatStateU ID Lace</p>
-                    <small>Type: Version 1</small>
-                    <p class="mb-0">₱60.00</p>
+                        </div>
+
+
+                        <!-- Action Buttons -->
+                        <div class="ms-auto d-flex gap-2 flex-wrap">
+
+                            <?php 
+                                if ($details['order_status'] == "Pending") {
+                            ?>
+                                <div class="vr mx-2"></div>
+                                <button class="btn btn-success" id="acceptOrderBtn">
+                                    <i class="bi bi-check-lg me-1"></i> Accept
+                                </button>
+                                <button class="btn btn-danger" id="rejectOrderBtn">
+                                    <i class="bi bi-x-lg me-1"></i> Reject
+                                </button>
+                            <?php 
+                                } else if ($details['order_status'] != "Cancelled" && $details['order_status'] != "Rejected") {
+                            ?>
+                                <div class="vr mx-2"></div>
+                                <button class="btn btn-danger" id="cancelOrderBtn">
+                                    <i class="bi bi-x-lg me-1"></i> Cancel Order
+                                </button>
+                            <?php 
+                                }
+                            ?>
+
+                        </div>
                     </div>
-                    <div class="item-qty"><span>1</span></div>
+
                 </div>
 
-                <!-- Footer -->
-                <div class="order-footer">
-                    <span class="total">Total: ₱440.00</span>
-                </div>
-                </div>
+                <!-- Status Timeline & Actions -->
+                <div class="row g-3 mb-3">
+                    <div class="col-8">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-2 mb-sm-3 mb-md-3 mb-lg-1">Order Status History</h6>
+                                <?php if (!empty($statusHistory)): ?>
+                                    <div class="d-flex justify-content-center align-items-center flex-wrap gap-1">
 
+                                        <?php $total = count($statusHistory); ?>
+                                        <?php foreach ($statusHistory as $index => $status): 
+                                            $circleClass = '';
+                                            $icon = '';
+                                            switch ($status['status']) {
+                                                case 'Pending': 
+                                                    $circleClass = 'bg-warning text-dark'; 
+                                                    $icon = 'bi-clock'; 
+                                                    break;
+                                                case 'Approved': 
+                                                    $circleClass = 'bg-primary text-white'; 
+                                                    $icon = 'bi-check-circle'; 
+                                                    break;
+                                                case 'Ready to Pickup': 
+                                                    $circleClass = 'bg-info text-dark'; 
+                                                    $icon = 'bi-box-seam'; 
+                                                    break;
+                                                case 'Completed': 
+                                                    $circleClass = 'bg-success text-white'; 
+                                                    $icon = 'bi-check-lg'; 
+                                                    break;
+                                                case 'Cancelled': 
+                                                    $circleClass = 'bg-danger text-white'; 
+                                                    $icon = 'bi-x-circle'; 
+                                                    break;
+                                                case 'Rejected': 
+                                                    $circleClass = 'bg-danger text-white'; 
+                                                    $icon = 'bi-x-lg'; 
+                                                    break;
+                                                default: 
+                                                    $circleClass = 'bg-secondary text-white'; 
+                                                    $icon = 'bi-info-circle'; 
+                                            }
+                                        ?>
+                                        <!-- Status Box -->
+                                        <div class="status-box text-center rounded bg-white">
+                                            <div class="icon-circle mx-auto mb-2 d-flex align-items-center justify-content-center <?= $circleClass ?>">
+                                                <i class="bi <?= $icon ?>" style="font-size: 1.5rem;"></i>
+                                            </div>
+                                            <div class="fw-bold mb-1"><?= htmlspecialchars($status['status']) ?></div>
+                                            <div class="small text-muted"><?= date('M d, Y', strtotime($status['created_at'])) ?></div>
+                                        </div>
 
-                    <!-- Payment + Status Container -->
-                    <div class="payment-box row equal-box">
-                <!-- Payment -->
-                <div class="col-md-6 mb-3">
-                    <p class="fw-semibold">Payment Method: ONLINE</p>
-                    <p><span class="label-title">Amount Due:</span> <span class="amount-due">₱440.00</span></p>
-                    <div class="mb-2">
-                    <label class="label-title">Transaction Reference No.:</label>
-                    <input type="text" class="form-control mt-1">
+                                        <!-- Line in between -->
+                                        <?php if ($index < $total - 1): ?>
+                                            <div class="status-line mx-2"></div>
+                                        <?php endif; ?>
+
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php else: ?>
+                                    <p class="text-muted mb-0">No status history available.</p>
+                                <?php endif; ?>
+
+                            </div>
+                        </div>
                     </div>
-                    <button class="btn btn-red w-100">Confirm Payment</button>
+
+                    <div class="col-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <h6 class="fw-bold mb-4">Actions</h6>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <button class="btn btn-primary w-100" id="acceptOrderBtn">
+                                            <i class="bi bi-receipt"></i> View Receipt
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-danger w-100" id="rejectOrderBtn">
+                                            <i class="bi bi-x-lg me-1"></i> Ano pa
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-warning w-100" id="markReadyBtn">
+                                            <i class="bi bi-bell"></i> Remind Pickup
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-danger w-100" id="completeOrderBtn">
+                                            <i class="bi bi-check2-circle me-1"></i> Ano pa
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- Order Status -->
-                <div class="col-md-6 mb-3">
-                    <p class="fw-semibold">Order Status</p>
-                    <p><span class="label-title">Current Status:</span> 
-                    <input type="text" value="Pending" class="form-control d-inline-block mt-1">
-                    </p>
-                    <div class="mb-2">
-                    <label class="label-title">Update to:</label>
-                    <select class="form-select mt-1">
-                        <option value="Pending">Pending</option>
-                        <option value="Paid">Paid</option>
-                        <option value="Processing">Processing</option>
-                        <option value="Completed">Completed</option>
-                        <option value="Cancelled">Cancelled</option>
-                    </select>
+                <!-- Student & Order Info Cards -->
+                <div class="row g-3 mb-3">
+                    <!-- Student Info -->
+                    <div class="col-12 col-xl-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h6 class="card-title fw-bold mb-3">Student Information</h6>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Full Name:</span>
+                                    <span><?= htmlspecialchars($details['profile_firstname'] . " " . $details['profile_lastname']) ?></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Email:</span>
+                                    <span><?= htmlspecialchars($details['user_email']) ?></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">SR Code:</span>
+                                    <span><?= htmlspecialchars($details['profile_srcode']) ?></span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-semibold">Mobile:</span>
+                                    <span><?= htmlspecialchars($details['profile_number']) ?></span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="mb-2">
-                    <label class="label-title">Remarks:</label>
-                    <input type="text" class="form-control mt-1">
+
+                    <!-- Order Info -->
+                    <div class="col-12 col-xl-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="card-title fw-bold mb-0">Order Information</h6>
+                                    <button class="btn btn-info text-dark btn-sm" id="editPayment">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </button>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Order Date:</span>
+                                    <span><?= date('F d, Y h:i A', strtotime($details['order_date'])) ?></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Payment Type:</span>
+                                    <span><?= ucfirst(htmlspecialchars($details['payment_type'])) ?></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Total Amount:</span>
+                                    <span class="fw-bold text-success total-amount">₱<?= number_format($details['total_amount'], 2) ?></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Payment Status:</span>
+                                    <span class="badge <?= $details['payment_status'] === 'Paid' ? 'bg-success' : 'bg-warning text-dark' ?>">
+                                        <?= htmlspecialchars($details['payment_status']) ?>
+                                    </span>
+                                </div>
+                                <div class="mb-2">
+                                    <span class="fw-semibold">Notes:</span>
+                                    <p class="mb-0"><?= nl2br(htmlspecialchars($details['note'])) ?></p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <button class="btn btn-red w-100">Update Status</button>
+
+                    <!-- Pick up Info -->
+                    <div class="col-12 col-xl-4">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="card-title fw-bold mb-0">Claiming Information</h6>
+                                    <button class="btn btn-info text-dark btn-sm" id="editPickUp">
+                                        <i class="bi bi-pencil-square"></i> Edit
+                                    </button>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Pickup Date:</span>
+                                    <span><?= !empty($details['orderdate']) ? date('F d, Y', strtotime($details['order_date'])) : 'N/A' ?></span>
+
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="fw-semibold">Status:</span>
+                                <span class="badge 
+                                    <?= !empty($details['paymet_status']) && $details['payment_status'] === 'Claimed' 
+                                        ? 'bg-success' 
+                                        : 'bg-warning text-dark' ?>">
+                                    <?= !empty($details['paymet_status']) 
+                                        ? htmlspecialchars($details['payment_status']) 
+                                        : 'N/A' ?>
+                                </span>
+
+                                </div>
+                                <div class="mb-2">
+                                    <span class="fw-semibold">Claimed Date & Time:</span>
+                                    <span><?= !empty($details['orderdate']) ? date('F d, Y h:i A', strtotime($details['order_date'])) : 'N/A' ?></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Product Table -->
+                <div class="card shadow-sm mb-3">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">Order Products</h6>
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 80px;">Image</th>
+                                        <th>Product Name</th>
+                                        <th style="width: 120px;">Price</th>
+                                        <th style="width: 100px;">Qty</th>
+                                        <th style="width: 120px;">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php if (!empty($items)): ?>
+                                        <?php foreach ($items as $item): ?>
+                                            <tr>
+                                                <td>
+                                                    <img src="<?= !empty($item['image']) ? image($item['image']) : '../assets/images/img_placeholder.jpg' ?>" 
+                                                        alt="<?= htmlspecialchars($item['product_name'] ?? '') ?>" 
+                                                        class="img-fluid rounded shadow-sm"
+                                                        style="width: 60px; height: 60px; object-fit: cover;">
+                                                </td>
+                                                <td>
+                                                    <div class="fw-semibold"><?= htmlspecialchars($item['product_name']) ?></div>
+                                                    <div class="text-muted small"><?= htmlspecialchars($item['variation_name']) ?></div>
+                                                </td>
+                                                <td>₱<?= number_format($item['price'], 2) ?></td>
+                                                <td><?= (int)$item['quantity'] ?></td>
+                                                <td>₱<?= number_format($item['price'] * $item['quantity'], 2) ?></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    <?php else: ?>
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">No items found for this order.</td>
+                                        </tr>
+                                    <?php endif; ?>
+                                </tbody>
+                                <?php if (!empty($items)): ?>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="4" class="text-end fw-bold">Total:</td>
+                                        <td class="fw-bold text-success">₱<?= number_format($details['total_amount'], 2) ?></td>
+                                    </tr>
+                                </tfoot>
+                                <?php endif; ?>
+                            </table>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- History -->
+                <div class="card shadow-sm mb-3">
+                    <div class="card-body">
+                        <h6 class="fw-bold mb-3">Order Status History</h6>
+                        <div class="history-box d-flex align-items-start p-3 mb-3 rounded shadow-sm bg-white">
+                            <div class="icon-circle bg-info text-white me-3">
+                                <i class="bi bi-bag-check"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold">Order Placed</span>
+                                <small class="text-muted"><?= date('F d, Y h:i A', strtotime($details['order_date'])) ?></small>
+                            </div>
+                            <div class="text-muted small">Order <strong><?= htmlspecialchars($details['order_reference']) ?></strong> successfully placed</div>
+                            </div>
+                        </div>
+                        <?php if (!empty($statusHistory)): ?>
+                        <?php foreach ($statusHistory as $status): 
+                            $circleClass = '';
+                            $icon = '';
+                            $reason = !empty($status['remarks']) ? htmlspecialchars($status['remarks']) : 'No additional details';
+
+                            switch ($status['status']) {
+                            case 'Pending': 
+                                $circleClass = 'bg-warning text-dark'; 
+                                $icon = 'bi-clock'; 
+                                break;
+                            case 'Approved': 
+                                $circleClass = 'bg-primary text-white'; 
+                                $icon = 'bi-check-circle'; 
+                                break;
+                            case 'Ready to Pickup': 
+                                $circleClass = 'bg-info text-dark'; 
+                                $icon = 'bi-box-seam'; 
+                                break;
+                            case 'Completed': 
+                                $circleClass = 'bg-success text-white'; 
+                                $icon = 'bi-check-lg'; 
+                                break;
+                            case 'Cancelled': 
+                                $circleClass = 'bg-danger text-white'; 
+                                $icon = 'bi-x-circle'; 
+                                break;
+                            case 'Rejected': 
+                                $circleClass = 'bg-danger text-white'; 
+                                $icon = 'bi-x-lg'; 
+                                break;
+                            default: 
+                                $circleClass = 'bg-secondary text-white'; 
+                                $icon = 'bi-info-circle'; 
+                            }
+                        ?>
+                        <div class="history-box d-flex align-items-start p-3 mb-3 rounded shadow-sm bg-white">
+                            <div class="icon-circle <?= $circleClass ?> me-3">
+                                <i class="bi <?= $icon ?>"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold"><?= htmlspecialchars($status['status']) ?></span>
+                                <small class="text-muted"><?= date('F d, Y h:i A', strtotime($status['created_at'])) ?></small>
+                            </div>
+                            <div class="text-muted small"><?= $reason ?></div>
+                            </div>
+                        </div>
+                        <?php endforeach; ?>
+                        <?php else: ?>
+                        <p class="text-muted mb-0">No order history available.</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <!-- Payment + Status Container -->
+                <!-- <div class="payment-box row equal-box">
+                    <div class="col-md-6 mb-3">
+                        <p class="fw-semibold">Payment Method: ONLINE</p>
+                        <p><span class="label-title">Amount Due:</span> <span class="amount-due">₱440.00</span></p>
+                        <div class="mb-2">
+                        <label class="label-title">Transaction Reference No.:</label>
+                        <input type="text" class="form-control mt-1">
+                        </div>
+                        <button class="btn btn-red w-100">Confirm Payment</button>
+                    </div>
+                </div> -->
             </div>
         </div>
     </main>

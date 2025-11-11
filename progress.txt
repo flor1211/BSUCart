@@ -198,8 +198,16 @@ done fixing DATA saves in Order Processing
             fetch Product Orders
 
 
+11/11
+    done staff
+        manageOrders
+            accept
+            reject
+            onsite payment
+            set pick up date 
+            claim order
+        
+    to do:
+        notifications of manageOrders
 
         
-
-
-            
