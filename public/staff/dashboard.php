@@ -26,6 +26,20 @@
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0,0,0,0.05);
         }
+
+        .border-start-thick {
+            border-left-width: 5px !important;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
     </style>
 
 </head>
@@ -64,9 +78,119 @@
                 </button> -->
             </div>
         </div>
-        <div class="content">
-            <p>This is where your main page content will appear.</p>
+        
+    <div class="container-fluid py-3">
+    <div class="row g-3">
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                <div class="card-body d-flex align-items-center">
+                    <div class="icon-circle bg-primary text-white me-3">
+                        <i class="bi bi-currency-dollar fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Total Sales Today</h5>
+                        <h3 class="fw-bold">₱3,300.00</h3>
+                        <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    </div>
+                </div>
+            </div>
         </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                <div class="card-body d-flex align-items-center">
+                    <div class="icon-circle bg-success text-white me-3">
+                        <i class="bi bi-cart-check fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Total Orders Today</h5>
+                        <h3 class="fw-bold">27</h3>
+                        <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
+                <div class="card-body d-flex align-items-center">
+                    <div class="icon-circle bg-danger text-white me-3">
+                        <i class="bi bi-x-circle fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Cancelled Orders</h5>
+                        <h3 class="fw-bold">1</h3>
+                        <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>Monitor</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card shadow-sm border-0 rounded-start border-start border-secondary border-start-thick">
+                <div class="card-body d-flex align-items-center">
+                    <div class="icon-circle bg-secondary text-white me-3">
+                        <i class="bi bi-hourglass-split fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Pending Orders</h5>
+                        <h3 class="fw-bold">30</h3>
+                        <small class="text-warning"><i class="bi bi-arrow-right me-1"></i>Action needed</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                <div class="card-body d-flex align-items-center">
+                    <div class="icon-circle bg-warning text-dark me-3">
+                        <i class="bi bi-people fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Total Customers</h5>
+                        <h3 class="fw-bold">120</h3>
+                        <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card shadow-sm border-0 rounded-start border-start border-info border-start-thick">
+                <div class="card-body d-flex align-items-center">
+                    <div class="icon-circle bg-info text-white me-3">
+                        <i class="bi bi-calendar-week fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Weekly Revenue</h5>
+                        <h3 class="fw-bold">₱23,900.00</h3>
+                        <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                <div class="card-body d-flex align-items-center">
+                    <div class="icon-circle bg-info text-white me-3">
+                        <i class="bi bi-bar-chart-line fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title mb-1">Monthly Revenue</h5>
+                        <h3 class="fw-bold">₱111,980.00</h3>
+                        <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
     </main>
 
 
