@@ -54,13 +54,13 @@
                     <!-- Dropdown Menu-->
                     <ul class="sidebar-dropdown">
                         <li class="nav-item">
-                            <a href="../admin/orders.php" class="nav-link dropdown-title">Order</a>
+                            <a href="" class="nav-link dropdown-title">Order</a>
                         </li>
                         <li class="nav-item">
                             <a href="../admin/orderlogging.php" class="nav-link dropdown-link">Order Logging</a>
                         </li>
                         <li class="nav-item">
-                            <a href="#" class="nav-link dropdown-link">View Orders</a>
+                            <a href="../admin/orders.php" class="nav-link dropdown-link">View Orders</a>
                         </li>
                         <li class="nav-item">
                             <a href="#" class="nav-link dropdown-link">Transactions</a>

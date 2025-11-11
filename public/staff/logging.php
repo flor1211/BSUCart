@@ -30,7 +30,6 @@
         .content {
             background: #ffffffff;
             border-radius: 10px;
-            padding: 2rem;
             box-shadow: 0 0 10px rgba(0,0,0,0.05);
         }
     </style>
@@ -69,6 +68,5 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     
-    <script src="../assets/js/staff.js"></script>
 </body>
 </html>

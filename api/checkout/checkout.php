@@ -19,13 +19,13 @@
 
             $sendCode = include 'sendCode.php';
 
-            if (!$sendCode['success']){
-                $_SESSION['message'] = "Failed to send verification code. Try again!";
-                unset($_SESSION['orderInfo']);
-                unset($_SESSION['buy_now']);
-                header("Location: ../../public/checkout/failedCheckout.php");  
-                exit();
-            } 
+            // if (!$sendCode['success']){
+            //     $_SESSION['message'] = "Failed to send verification code. Try again!";
+            //     unset($_SESSION['orderInfo']);
+            //     unset($_SESSION['buy_now']);
+            //     header("Location: ../../public/checkout/failedCheckout.php");  
+            //     exit();
+            // } 
 
             header("Location: ../../public/checkout/verifyCheckout.php");
             exit();

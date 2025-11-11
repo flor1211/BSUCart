@@ -14,7 +14,7 @@
 
     <div class="sidebar-main">
       <div class="sidebar-user">
-        <img src="image.png" alt="">
+        <img src="../assets/images/admin/jpcslogo.png" alt="">
         <div>
           <h3>Sir Floro</h3>
           <span>staff@gmail.com</span>
@@ -32,38 +32,48 @@
               Dashbaord
             </a>
           </li>
+        </ul>
+        <div class="menu-head">
+          <span>ORDERS</span>
+        </div>
+        <ul>
           <li>
-            <a href="newproducts.php">
+            <a href="orders.php">
               <span class="las la-shopping-cart"></span>
-              Products
+              All Orders
+            </a>
+          </li>
+          <li>
+            <a href="orders/pendingOrders.php">
+              <span class="las la-envelope"></span>
+              Pending Orders
             </a>
           </li>
           <li>
             <a href="orderlogging.php">
-              <span class="las la-chart-pie"></span>
-              Orders
+              <span class="las la-envelope"></span>
+              Order Logging
             </a>
           </li>
         </ul>
-
         <div class="menu-head">
           <span>INVENTORY</span>
         </div>
         <ul>
           <li>
-            <a href="">
+            <a href="products.php">
               <span class="las la-calendar"></span>
-              Products
+              All Products
             </a>
           </li>
           <li>
-            <a href="">
+            <a href="categories.php">
               <span class="las la-users"></span>
-              Categories
+              All Categories
             </a>
           </li>
         </ul>
-        <div class="menu-head">
+        <!-- <div class="menu-head">
           <span>USERS</span>
         </div>
         <ul>
@@ -85,13 +95,13 @@
               Admin
             </a>
           </li>
-        </ul>
+        </ul> -->
         <div class="menu-head">
           <span>Reports</span>
         </div>
         <ul>
           <li>
-            <a href="">
+            <a href="reports.php">
               <span class="las la-shopping-cart"></span>
               Reports
             </a>
