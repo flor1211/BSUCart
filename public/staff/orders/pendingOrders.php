@@ -68,6 +68,10 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
+        .border-start-thick {
+            border-left-width: 5px !important;
+        }
+
 
     </style>
 
@@ -95,7 +99,73 @@
 
     <main class="main-content">
         <div class="content">
-            <h2>Orders</h2>
+            <h2>Pending Orders</h2>
+            <!-- KPI -->
+            <div class="container-fluid py-3">
+                <div class="row g-3">
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-primary text-white me-3">
+                                    <i class="bi bi-cart3 fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Orders</h5>
+                                    <h3 class="fw-bold">1,254</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-success text-white me-3">
+                                    <i class="bi bi-currency-dollar fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Cost</h5>
+                                    <h3 class="fw-bold">$24,530</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-warning text-dark me-3">
+                                    <i class="bi bi-box-seam fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Items</h5>
+                                    <h3 class="fw-bold">342</h3>
+                                    <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-info text-white me-3">
+                                    <i class="bi bi-people fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Customers</h5>
+                                    <h3 class="fw-bold">5,120</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
             
             <div class="container-fluid px-1 py-2">
                 <table id="pendingOrdersTable" class="table table-striped table-bordered align-middle" style="width:100%">
@@ -104,7 +174,7 @@
                             <!-- <th>ID</th> -->
                             <th>Order Reference</th>
                             <th>Name</th>
-                            <th>Status</th>
+                            <!-- <th>Status</th> -->
                             <th>Payment Type</th>
                             <th>Amount</th>
                             <th>Order Date</th>
@@ -120,7 +190,7 @@
     <label for="sidebar-toggle" class="overlay"></label>
 
     <!-- </?php include 'modal/manageOrder.php' ?> -->
-    <div id="viewOrderModalContainer"></div>
+    <div id="actionModalContainer"></div>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -141,44 +211,21 @@
     <script>
 
         $(document).ready(function() {
-            window.ordersTable = $('#pendingOrdersTable').DataTable({
+            window.pendingOrdersTable = $('#pendingOrdersTable').DataTable({
                 ajax: {
-                    url: '../../../api/admin/orders/fetchPendingOrders.php',
+                    url: '/bsucart/api/admin/orders/fetchPendingOrders.php',
                     dataSrc: ''
                 },
                 columns: [
                     // {data: 'order_id'},
                     {data: 'order_reference'},
                     {data: 'fullname'},
-                    {
-                        data: 'order_status',
-                        render: function(data, type, row) {
-                            let badgeClass = '';
-                            switch (data) {
-                                case 'Pending':
-                                    badgeClass = 'bg-warning text-dark';
-                                    break;
-                                case 'Approved':
-                                    badgeClass = 'bg-primary text-white';
-                                    break;
-                                case 'Ready to Pickup':
-                                    badgeClass = 'bg-info text-dark';
-                                    break;
-                                case 'Completed':
-                                    badgeClass = 'bg-success';
-                                    break;
-                                case 'Cancelled':
-                                    badgeClass = 'bg-danger';
-                                    break;
-                                case 'Rejected':
-                                    badgeClass = 'bg-danger';
-                                    break;
-                                default:
-                                    badgeClass = 'bg-secondary';
-                            }
-                            return `<span class="badge rounded-pill ${badgeClass}">${data}</span>`;
-                        }
-                    },
+                    // {
+                    //     data: 'order_status',
+                    //     render: function(data, type, row) {
+                    //         return `<span class="badge rounded-pill bg-warning text-dark">${data}</span>`;
+                    //     }
+                    // },
                     {
                         data: 'type',
                         render: function(data, type, row) {
@@ -217,7 +264,7 @@
                 ],
                 dom: `
                     <'row mb-3 align-items-center'
-                        <'col-md-6 d-flex align-items-center gap-2'f<'statusFilter'><'paymentFilter'>>
+                        <'col-md-6 d-flex align-items-center gap-2'f<'paymentFilter'>>
                         <'col-md-6 text-end'B>
                     >
                     <'row'<'col-sm-12'tr>>
@@ -238,19 +285,6 @@
             });
 
 
-            let dropdown = `
-                <select id="statusFilterDropdown" class="form-select form-select-sm w-auto">
-                    <option value="">All Order Status</option>
-                    <option value="Pending">Pending</option>
-                    <option value="Approved">Approved</option>
-                    <option value="Ready to Pickup">Ready to Pickup</option>
-                    <option value="Completed">Completed</option>
-                    <option value="Cancelled">Cancelled</option>
-                    <option value="Rejected">Rejected</option>
-                </select>
-            `;
-            $('div.statusFilter').html(dropdown);
-
             let paymentDropdown = `
                 <select id="paymentFilterDropdown" class="form-select form-select-sm w-auto">
                     <option value="">All Payment Type</option>
@@ -261,14 +295,9 @@
             $('div.paymentFilter').html(paymentDropdown);
 
 
-            $('#statusFilterDropdown').on('change', function() {
-                const value = $(this).val();
-                window.ordersTable.column(2).search(value).draw();
-            });
-
             $('#paymentFilterDropdown').on('change', function() {
                 const value = $(this).val();
-                window.ordersTable.column(3).search(value).draw();
+                window.ordersTable.column(2).search(value).draw();
             });
 
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
@@ -311,3 +340,79 @@
   
 </body>
 </html>
+
+<script>
+    const BASE_URL = window.location.origin + '/bsucart';
+</script>
+
+<script>
+    /* ============================
+    Accept Order
+    ============================ */
+    $(document).off('click', '.acceptOrder').on('click', '.acceptOrder', function() {
+        const $btn = $(this);
+        const orderReference = $(this).data('id');
+
+        if (!orderReference) {
+            alert('Invalid order reference.');
+            return;
+        }
+
+        $btn.prop('disabled', true).html(`
+            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+        `);
+
+        console.log(orderReference);
+
+        $.ajax({
+            url: '/bsucart/api/staff/order/acceptOrder.php',
+            type: 'POST',
+            data: { order_reference: orderReference },
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    alert('Order accepted successfully.');
+
+                    if (window.pendingOrdersTable) {
+                        window.pendingOrdersTable.ajax.reload(null, false);
+                    }
+
+                } else {
+                    alert(response.message || 'Failed to accept the order.');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error(error);
+                alert('An error occurred while accepting the order.');
+            },
+            complete: function() {
+                $btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Accept');
+            }
+        });
+    });
+
+
+    /* ============================
+    Reject Order
+    ============================ */
+    $(document).off('click', '.rejectOrder').on('click', '.rejectOrder', function() {
+        const orderRef = $(this).data('id');
+        const rowData = window.pendingOrdersTable.row($(this).parents('tr')).data();
+        const totalAmount = rowData?.total_amount || 0;
+
+        $('#actionModalContainer').load('../modal/rejectOrder.php', {
+            order_reference: orderRef,
+            total_amount: totalAmount
+        }, function() {
+            const modalEl = document.getElementById('rejectOrderModal');
+            if (!modalEl) return;
+
+            const bsModal = new bootstrap.Modal(modalEl);
+            bsModal.show();
+
+            modalEl.addEventListener('hidden.bs.modal', function() {
+                modalEl.remove();
+            }, { once: true });
+        });
+    });
+</script>
