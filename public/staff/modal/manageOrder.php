@@ -191,7 +191,7 @@
                                     <h6 class="fw-bold">Actions</h6>
                                         <div class="row g-2">
                                             <div class="col-3">
-                                                <button class="btn btn-primary w-100 h-100 ">
+                                                <button class="btn btn-primary w-100 h-100 <?php if ($details['order_status'] != 'Completed') echo "disabled" ?>">
                                                     <i class="bi bi-receipt"></i> View Receipt
                                                 </button>
                                             </div>
@@ -201,8 +201,8 @@
                                                 </button>
                                             </div>
                                             <div class="col-3">
-                                                <button class="btn btn-warning w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
-                                                    <i class="bi bi-envelope-arrow-up"></i> Send SMS
+                                                <button class="btn btn-warning w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected' || $details['pickup_date'] == null) echo "disabled" ?>">
+                                                    <i class="bi bi-envelope-arrow-up"></i> Remind
                                                 </button>
                                             </div>
                                             <div class="col-3">
@@ -216,7 +216,7 @@
                                     <h6 class="fw-bold mb-3">Actions</h6>
                                         <div class="row g-2">
                                             <div class="col-6">
-                                                <button class="btn btn-primary w-100 h-100">
+                                                <button class="btn btn-primary w-100 h-100 <?php if ($details['order_status'] != 'Completed') echo "disabled" ?>">
                                                     <i class="bi bi-receipt"></i> View Receipt
                                                 </button>
                                             </div>
@@ -226,7 +226,7 @@
                                                 </button>
                                             </div>
                                             <div class="col-6">
-                                                <button class="btn btn-warning w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
+                                                <button class="btn btn-warning w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected' || $details['pickup_date'] == null) echo "disabled" ?>">
                                                     <i class="bi bi-bell"></i> Remind
                                                 </button>
                                             </div>

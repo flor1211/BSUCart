@@ -218,4 +218,13 @@ done fixing DATA saves in Order Processing
             working ACCEPT AND REJECT order
         add some KPIs (FRONT END ONLY)
 
-    
+    stops at PENDING ORDERS KPI backend
+
+    to do:
+        paymongo integration
+        stops at ngrok
+
+11/16
+    done
+        integrating paymongo api (hindi makita kapag nagcancel si user)
+

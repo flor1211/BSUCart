@@ -444,9 +444,12 @@
                 <button type="button" id="increaseBtn" class="qty-btn" onclick="increaseQty()">+</button>
                 <span class= "text-muted mx-3" id="productStock">Select a variation</label>
               </div>
-              <?php if ($productStock <= 0){?>   
-                <p>Out of Stock</p>           
-                <!-- <button type="button" class="btn btn-secondary" disabled>Out of Stock</button>   -->
+              <?php if ($productStock <= 0){ ?>
+                  <div class="text-center mt-2 p-2 border rounded" style="background: #fff0f0;">
+                      <i class="bi bi-x-circle" style="font-size: 2rem; color: #d50f0f;"></i>
+                      <h5 class="mt-1 text-danger fw-bold">Out of Stock</h5>
+                      <p class="text-muted">This product is currently unavailable. Please check back later.</p>
+                  </div>
               <?php } elseif ($_SESSION['loggedIn'] && isset($_SESSION['user_id'])){?>
                 <!-- Buttons -->
                 <button type="button" class="btn btn-buy">

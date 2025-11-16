@@ -1,3 +1,8 @@
+<?php
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -112,7 +117,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Orders</h5>
-                                    <h3 class="fw-bold">1,254</h3>
+                                    <h3 class="fw-bold" id="totalOrdersKPI"></h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
                                 </div>
                             </div>
@@ -127,7 +132,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Cost</h5>
-                                    <h3 class="fw-bold">$24,530</h3>
+                                    <h3 class="fw-bold" id="totalCostKPI"></h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
                                 </div>
                             </div>
@@ -142,7 +147,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Items</h5>
-                                    <h3 class="fw-bold">342</h3>
+                                    <h3 class="fw-bold" id="totalItemsKPI"></h3>
                                     <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
                                 </div>
                             </div>
@@ -157,7 +162,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Customers</h5>
-                                    <h3 class="fw-bold">5,120</h3>
+                                    <h3 class="fw-bold" id="totalCustomersKPI"></h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
                                 </div>
                             </div>
@@ -284,7 +289,6 @@
                 ]
             });
 
-
             let paymentDropdown = `
                 <select id="paymentFilterDropdown" class="form-select form-select-sm w-auto">
                     <option value="">All Payment Type</option>
@@ -302,8 +306,37 @@
 
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
             $('div.dataTables_filter input').addClass('form-control form-control-sm ms-2').attr('placeholder', 'Search...');
+
+        loadKpiStats();
+
         });
         
+    </script>
+
+    <script>
+        function loadKpiStats() {
+            $.ajax({
+                url: '/bsucart/api/staff/fetchPendingOrdersKPI.php',
+                type: 'GET',
+                dataType: 'json',
+                success: function(response) {
+                    if (response.success && response.data) {
+                        const data = response.data;
+
+                        $('#totalOrdersKPI').text(data.total_orders);
+                        $('#totalCostKPI').text('₱' + (parseFloat(data.total_amount ?? 0) || 0).toFixed(2));
+                        $('#totalItemsKPI').text(data.total_items);
+                        $('#totalCustomersKPI').text(data.total_customer);
+                        
+                    } else {
+                        console.error('Invalid response:', response);
+                    }
+                },
+                error: function(error) {
+                    console.error('Failed to load KPI stats:', error);
+                }
+            });
+        }
     </script>
 
     <!-- View Order --> 
@@ -312,25 +345,20 @@
             const orderID = $(this).data('id');
 
             $.get('modal/manageOrder.php', { id: orderID }, function(modalHtml) {
-                // Replace the container content
                 $('#viewOrderModalContainer').html(modalHtml);
 
-                // Show the modal
                 const modalEl = document.getElementById('viewOrderModal');
                 const bsModal = new bootstrap.Modal(modalEl);
                 bsModal.show();
 
-                // Remove modal on close to prevent duplicates
                 $(modalEl).on('hidden.bs.modal', function() {
-                    // Remove the modal from DOM
                     $(this).remove();
 
-                    // Remove any leftover backdrop
                     $('.modal-backdrop').remove();
 
-                    // Optionally remove modals inside action container
                     $('#actionModalContainer').empty();
                 });
+
             }).fail(function() {
                 alert('Failed to load modal.');
             });
@@ -340,10 +368,6 @@
   
 </body>
 </html>
-
-<script>
-    const BASE_URL = window.location.origin + '/bsucart';
-</script>
 
 <script>
     /* ============================
@@ -376,6 +400,8 @@
                     if (window.pendingOrdersTable) {
                         window.pendingOrdersTable.ajax.reload(null, false);
                     }
+
+                    loadKpiStats();
 
                 } else {
                     alert(response.message || 'Failed to accept the order.');
@@ -412,6 +438,7 @@
 
             modalEl.addEventListener('hidden.bs.modal', function() {
                 modalEl.remove();
+                loadKpiStats();
             }, { once: true });
         });
     });
