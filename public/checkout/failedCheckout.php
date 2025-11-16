@@ -1,14 +1,14 @@
 <?php
     session_start();
 
-    if (!isset($_SESSION['user_id'])) {
-        header("Location: ../signIn.php");
-        exit();
-    }
+    // if (!isset($_SESSION['user_id'])) {
+    //     header("Location: ../signIn.php");
+    //     exit();
+    // }
 
-    if (!isset($_SESSION['message'])){
-        $_SESSION['message'] = '';
-    }
+    // if (!isset($_SESSION['message'])){
+    //     $_SESSION['message'] = '';
+    // }
     
     $message = $_SESSION['message'];
     unset($_SESSION['message']);

@@ -31,7 +31,7 @@
             exit();
 
         } elseif ($payment === 'online') {
-            header("Location: ../../public/checkout/onlinePayment.php");
+            header("Location: online/saveOrder.php");
             exit();
 
         } else {

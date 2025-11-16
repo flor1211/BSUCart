@@ -124,7 +124,6 @@
             return $stmt->execute([$orderID, $amount]);
         }
 
-
         public function claimOrder($orderID){
             $stmt = $this->conn->prepare("CALL claimOrder(?)");
             return $stmt->execute([$orderID]);

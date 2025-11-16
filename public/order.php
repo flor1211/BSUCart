@@ -178,54 +178,60 @@
         </div>
       </div>
       <div class="section-card">
-        <h5><i class="bi bi-bag"></i> My Orders</h5>
+          <h5><i class="bi bi-bag"></i> My Orders</h5>
 
-        <?php foreach ($orders['data'] as $order): ?>
-          <div class="order-box">
-            <div class="order-header">
-              <div><strong><u>Order Code: <?=  htmlspecialchars($order['order_reference'])?></u></strong></div>
-              <div class="status-pill <?php
-              
-              $orderID = $order['order_id'];
-              $status = $order['order_status'];
+          <?php if (!empty($orders['data'])): ?>
+              <?php foreach ($orders['data'] as $order): ?>
+                  <div class="order-box">
+                      <div class="order-header">
+                          <div><strong><u>Order Code: <?=  htmlspecialchars($order['order_reference'])?></u></strong></div>
+                          <div class="status-pill <?php
+                              $orderID = $order['order_id'];
+                              $status = $order['order_status'];
 
-              if ($status == "Approved"){
-                $status = "Pending";
-              }
+                              if ($status == "Approved"){
+                                  $status = "Pending";
+                              }
 
-              if ($status == "Pending" || $status == "Approved"){
-                echo "status-pending";
-              } else if ($status == "Ready to Pick Up"){
-                echo "status-ready";
-              } else if ($status == "Completed"){
-                echo "status-completed";
-              } else if ($status == "Cancelled" || $status == "Rejected"){
-                echo "status-cancelled";
-              }       
-              
-              ?>"><?=  htmlspecialchars($status)?></div>
-            </div>
-            
-            <?php
-                $items = $orderController->fetchUserOrderItems($userID, $order['order_id']);
-                foreach ($items['data'] as $item):
-            ?>
-              <div class="order-item">
-                  <img src="<?= image($item['image']) ?>" alt="<?= htmlspecialchars($item['product_name']) ?>">
-                  <strong><?= htmlspecialchars($item['product_name'])?></strong>
-                  <small><?= htmlspecialchars($item['variation_name'])?></small>
-                  <small>₱<?= htmlspecialchars($item['price'])?>&nbsp; x &nbsp; <?= htmlspecialchars($item['quantity'])?></small>
+                              if ($status == "Pending" || $status == "Approved"){
+                                  echo "status-pending";
+                              } else if ($status == "Ready to Pick Up"){
+                                  echo "status-ready";
+                              } else if ($status == "Completed"){
+                                  echo "status-completed";
+                              } else if ($status == "Cancelled" || $status == "Rejected"){
+                                  echo "status-cancelled";
+                              }       
+                          ?>"><?=  htmlspecialchars($status)?></div>
+                      </div>
+
+                      <?php
+                          $items = $orderController->fetchUserOrderItems($userID, $order['order_id']);
+                          foreach ($items['data'] as $item):
+                      ?>
+                          <div class="order-item">
+                              <img src="<?= image($item['image']) ?>" alt="<?= htmlspecialchars($item['product_name']) ?>">
+                              <strong><?= htmlspecialchars($item['product_name'])?></strong>
+                              <small><?= htmlspecialchars($item['variation_name'])?></small>
+                              <small>₱<?= htmlspecialchars($item['price'])?> x <?= htmlspecialchars($item['quantity'])?></small>
+                          </div>
+                      <?php endforeach; ?>
+
+                      <div class="order-footer">
+                          <span><a style="text-decoration: none; color: black;" href="order.php?<?= $orderID ?>">View Details</a></span>
+                          <span style="font-weight: bold">Total: ₱<?= htmlspecialchars($order['total_amount'])?></span>
+                      </div>
+                  </div>
+              <?php endforeach; ?>
+          <?php else: ?>
+              <div class="order-box text-center py-5">
+                  <i class="bi bi-cart-x" style="font-size: 3rem; color: #ccc;"></i>
+                  <p class="mt-3 mb-0" style="color: #555;">You have no orders yet.</p>
+                  <a href="shop.php" class="btn btn-primary mt-2">Start Shopping</a>
               </div>
-            <?php endforeach; ?>
-            <div class="order-footer">
-              <span><a style="text-decoration: none; color: black;" href="order.php?<?= $orderID ?>">View Details</a></span>
-              <span style="font-weight: bold">Total: ₱<?= htmlspecialchars($order['total_amount'])?></span>
-            </div>
-
-          </div>
-        <?php endforeach; ?>
-
+          <?php endif; ?>
       </div>
+
     </div>
   </main>
   <?php include "includes/botnavbar.php" ?>
