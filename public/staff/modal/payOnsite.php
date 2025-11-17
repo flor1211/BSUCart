@@ -48,10 +48,10 @@
                     <input type="number" id="paymentAmount" class="form-control" placeholder="0.00" step="0.01" min="0" max="<?= number_format(htmlspecialchars($totalAmount), 2) ?>" required>
                 </div>
 
-                <div class="mb-3">
+                <!-- <div class="mb-3">
                     <label for="paymentNote" class="form-label fw-semibold">Payment Note (optional)</label>
                     <input type="text" id="paymentNote" class="form-control" placeholder="e.g. Paid in full, partial payment...">
-                </div>
+                </div> -->
             </div>
 
             <!-- Footer -->
@@ -71,7 +71,7 @@
         const orderReference = $('#orderReference').text().trim();
         const paymentAmount = parseFloat($('#paymentAmount').val()) || 0;
         const totalAmount = parseFloat('<?= $totalAmount ?>');
-        const paymentNote = $('#paymentNote').val().trim();
+        // const paymentNote = $('#paymentNote').val().trim();
 
 
         if (!orderReference) {

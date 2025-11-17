@@ -314,7 +314,7 @@
     <div class="layout">
 
         <!-- Sidebar -->
-        <?php include "includes/sidebar.php" ?>
+        <?php include "includes/newsidebar.php" ?>
 
         <main class="main-content">
             <div class="page-header d-flex align-items-center">

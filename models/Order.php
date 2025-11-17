@@ -84,6 +84,40 @@
             return $data;
         }
 
+        public function getApprovedOrders(){
+            $stmt = $this->conn->prepare("CALL getApprovedOrders()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
+        public function getReadytoPickUpOrders(){
+            $stmt = $this->conn->prepare("CALL getReadytoPickUpOrders()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
+        public function getCompletedOrders(){
+            $stmt = $this->conn->prepare("CALL getCompletedOrders()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+        public function getRejectedOrders(){
+            $stmt = $this->conn->prepare("CALL getRejectedOrders()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
+        public function getCancelledOrders(){
+            $stmt = $this->conn->prepare("CALL getCancelledOrders()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
         public function getOrderDetails($orderID){
             $stmt = $this->conn->prepare("CALL getOrderDetails(?)");
             $stmt->execute([$orderID]);
