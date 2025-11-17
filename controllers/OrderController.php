@@ -128,6 +128,59 @@
 
             return ['success' => true, 'data' => $orders];
         }
+
+
+        public function fetchApprovedOrders(){
+            $orders = $this->orderModel->getApprovedOrders();
+
+            if (!$orders) {
+                return ['success' => false, 'message' => 'There is no ready to pick up orders available.'];
+            }
+
+            return ['success' => true, 'data' => $orders];
+        }
+
+        public function fetchReadytoPickUpOrders(){
+            $orders = $this->orderModel->getReadytoPickUpOrders();
+
+            if (!$orders) {
+                return ['success' => false, 'message' => 'There is no ready to pick up orders available.'];
+            }
+
+            return ['success' => true, 'data' => $orders];
+        }
+
+        public function fetchCompletedOrders(){
+            $orders = $this->orderModel->getCompletedOrders();
+
+            if (!$orders) {
+                return ['success' => false, 'message' => 'There is no completed orders available.'];
+            }
+
+            return ['success' => true, 'data' => $orders];
+        }
+
+        public function fetchRejectedOrders(){
+            $orders = $this->orderModel->getRejectedOrders();
+
+            if (!$orders) {
+                return ['success' => false, 'message' => 'There is no rejected orders available.'];
+            }
+
+            return ['success' => true, 'data' => $orders];
+        }
+
+        public function fetchCancelledOrders(){
+            $orders = $this->orderModel->getCancelledOrders();
+
+            if (!$orders) {
+                return ['success' => false, 'message' => 'There is no cancelled orders available.'];
+            }
+
+            return ['success' => true, 'data' => $orders];
+        }
+
+
         
         public function fetchOrderStatusHistory($reference){
             // fetch order detauls

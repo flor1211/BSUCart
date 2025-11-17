@@ -18,7 +18,7 @@
     <!-- Bootstrap Icon CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../assets/css/admin/adminsidebar.css">
 
     <!-- Google Fonts Icons-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
@@ -31,66 +31,81 @@
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
     <style>
-        .content {
-            background-color: var(--bs-light);
-            min-height: calc(100vh - 60px);
+        .main-content {
+            margin-top: 70px;
+            padding: 1.5rem;
+            background: #ffffffff;
+            min-height: calc(100vh - 70px);
+            transition: all 0.3s ease;
         }
-        
+
+        .content {
+            background: #ffffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
     </style>
 
 </head>
 
 <body>
 
-    <div class="layout">
+    <!-- Sidebar -->
+    <?php include "includes/newsidebar.php" ?>
+    <header>
+        <div class="menu-toggle">
+            <label for="sidebar-toggle">
+                <i class="bi bi-list"></i>
+            </label>
+        </div>
 
-        <!-- Sidebar -->
-        <?php include "includes/sidebar.php" ?>
+        <div class="header-icons">
+            <i class="bi bi-search"></i>
+            <i class="bi bi-bookmark"></i>
+            <i class="bi bi-envelope"></i>
+        </div>
+    </header>
+    <main class="main-content">
+        <div class="page-header d-flex align-items-center">
+            <h1 class="mb-0">Categories</h1>
 
-        <main class="main-content">
-            <div class="page-header d-flex align-items-center">
-                <button class="sidebar-menu-button me-2">
-                    <span class="material-symbols-rounded">menu</span>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
-                <h1 class="mb-0">Categories</h1>
-
-                <div class="ms-auto d-flex align-items-center gap-2">
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-download"></i><span><strong> Import</strong></span> 
-                    </button>
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                    </button>
-                    <div class="vr mx-2"></div>
-                    <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
-                        <i class="bi bi-plus-lg"></i><span> Add Category</span>
-                    </button>
-                </div>
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
+                </button>
+                <div class="vr mx-2"></div>
+                <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                    <i class="bi bi-plus-lg"></i><span> Add Category</span>
+                </button>
             </div>
+        </div>
 
-            <div class="content">
-                <div class="container-fluid p-4">
-                    <table id="categoriesTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>ID</th>
-                                <th>Image</th>
-                                <th>Category Name</th>
-                                <th>No. of Products</th>
-                                <!-- <th>Stocks Available</th> -->
-                                <th>Created at</th>
-                                <th>Actions</th> 
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
+        <div class="content">
+            <div class="container-fluid p-4">
+                <table id="categoriesTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Category Name</th>
+                            <th>No. of Products</th>
+                            <!-- <th>Stocks Available</th> -->
+                            <th>Created at</th>
+                            <th>Actions</th> 
+                        </tr>
+                    </thead>
+                </table>
             </div>
+        </div>
 
 
-            
-        </main>
+        
+    </main>
 
-    </div>
+    <label for="sidebar-toggle" class="overlay"></label>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 

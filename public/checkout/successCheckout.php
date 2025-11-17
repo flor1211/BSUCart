@@ -1,19 +1,19 @@
 <?php
     session_start();
 
-    // if (!isset($_SESSION['user_id'])) {
-    //     header("Location: ../signIn.php");
-    //     exit();
-    // }
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: ../signIn.php");
+        exit();
+    }
 
     // echo "<pre>";
     // print_r($_SESSION);
     // echo "</pre>";
 
-    // if (!isset($_SESSION['order_reference']) && !isset($_SESSION['message'])){
-    //     header("Location:../homepage.php");
-    //     exit();
-    // }
+    if (!isset($_SESSION['order_reference']) && !isset($_SESSION['message'])){
+        header("Location:../homepage.php");
+        exit();
+    }
 
     $order_reference = $_SESSION['order_reference'];
     $message = $_SESSION['message'];

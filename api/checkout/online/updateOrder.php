@@ -20,6 +20,7 @@
 
     $userID = $_SESSION['user_id'];
     $sessionID = $_SESSION['checkout_session_id'];
+    unset($_SESSION['checkout_session_id']);
   
     $paymentController = new PaymentController();
 
@@ -110,10 +111,11 @@
     $email = new EmailController();
     $name = $info['firstname'] . ' ' . $info['lastname'];
     $resultEmail = $email->sendOrderConfirmation($info['email'], $name, $payment['metadata']['order_reference']);
-
+    
     // $sms = new SMSController();
     // $resultSMS = $sms->sendOrderConfirmation($info['mobile'], $name, $payment['metadata']['order_reference']);
-
+    unset($_SESSION['orderInfo']);
+    
     echo json_encode([
         'success' => true,
         'redirect' => '../../public/checkout/successCheckout.php'

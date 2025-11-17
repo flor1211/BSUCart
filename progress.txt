@@ -227,4 +227,8 @@ done fixing DATA saves in Order Processing
 11/16
     done
         integrating paymongo api (hindi makita kapag nagcancel si user)
-
+    
+11/17
+    done
+        staff order status pages
+        to do: admin pages

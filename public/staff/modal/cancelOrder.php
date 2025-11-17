@@ -76,7 +76,7 @@
         `);
 
         $.ajax({
-            url: '../../api/staff/order/cancelOrder.php',
+            url: '/bsucart/api/staff/order/cancelOrder.php',
             type: 'POST',
             data: {
                 order_reference: orderReference,
@@ -100,7 +100,7 @@
                     $('#viewOrderModal').remove();
                     $('.modal-backdrop').remove();
 
-                    $('#viewOrderModalContainer').load('modal/manageOrder.php?id=' + encodeURIComponent(orderRef), function() {
+                    $('#viewOrderModalContainer').load('/bsucart/public/staff/modal/manageOrder.php?id=' + encodeURIComponent(orderRef), function() {
                         const modalEl = document.getElementById('viewOrderModal');
                         if (!modalEl) return;
 

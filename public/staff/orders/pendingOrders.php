@@ -104,6 +104,12 @@
 
     <main class="main-content">
         <div class="content">
+            <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/bsucart/public/staff/orders.php">All Orders</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Pending Orders</li>
+                </ol>
+            </nav>
             <h2>Pending Orders</h2>
             <!-- KPI -->
             <div class="container-fluid py-3">
@@ -117,7 +123,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Orders</h5>
-                                    <h3 class="fw-bold" id="totalOrdersKPI"></h3>
+                                    <h3 class="fw-bold" id="kpi_total_orders">0</h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
                                 </div>
                             </div>
@@ -132,7 +138,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Cost</h5>
-                                    <h3 class="fw-bold" id="totalCostKPI"></h3>
+                                    <h3 class="fw-bold" id="kpi_total_cost">0</h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
                                 </div>
                             </div>
@@ -147,7 +153,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Items</h5>
-                                    <h3 class="fw-bold" id="totalItemsKPI"></h3>
+                                    <h3 class="fw-bold" id="kpi_total_items">0</h3>
                                     <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
                                 </div>
                             </div>
@@ -162,7 +168,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Customers</h5>
-                                    <h3 class="fw-bold" id="totalCustomersKPI"></h3>
+                                    <h3 class="fw-bold" id="kpi_total_customers">0</h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
                                 </div>
                             </div>
@@ -182,6 +188,7 @@
                             <!-- <th>Status</th> -->
                             <th>Payment Type</th>
                             <th>Amount</th>
+                            <th>Items</th>
                             <th>Order Date</th>
                             <th>Actions</th> 
                         </tr>
@@ -216,15 +223,16 @@
     <script>
 
         $(document).ready(function() {
-            window.pendingOrdersTable = $('#pendingOrdersTable').DataTable({
+            window.ordersTable = $('#pendingOrdersTable').DataTable({
                 ajax: {
-                    url: '/bsucart/api/admin/orders/fetchPendingOrders.php',
+                    url: '/bsucart/api/admin/order/fetchPendingOrders.php',
                     dataSrc: ''
                 },
+                order: [5, 'desc'],
                 columns: [
                     // {data: 'order_id'},
-                    {data: 'order_reference'},
-                    {data: 'fullname'},
+                    {data: 'order_reference', orderable: false},
+                    {data: 'fullname', orderable: false},
                     // {
                     //     data: 'order_status',
                     //     render: function(data, type, row) {
@@ -250,6 +258,7 @@
                         }
                     },
                     {data: 'total_amount'},
+                    {data: 'items'},
                     {data: 'created_at'},
                     {
                         data: null,
@@ -307,36 +316,73 @@
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
             $('div.dataTables_filter input').addClass('form-control form-control-sm ms-2').attr('placeholder', 'Search...');
 
-        loadKpiStats();
-
+        // loadKpiStats();
+            window.ordersTable.on('draw', function () {
+                updateKPI();
+            });
         });
         
     </script>
 
+    <!-- KPI -->
     <script>
-        function loadKpiStats() {
-            $.ajax({
-                url: '/bsucart/api/staff/fetchPendingOrdersKPI.php',
-                type: 'GET',
-                dataType: 'json',
-                success: function(response) {
-                    if (response.success && response.data) {
-                        const data = response.data;
 
-                        $('#totalOrdersKPI').text(data.total_orders);
-                        $('#totalCostKPI').text('₱' + (parseFloat(data.total_amount ?? 0) || 0).toFixed(2));
-                        $('#totalItemsKPI').text(data.total_items);
-                        $('#totalCustomersKPI').text(data.total_customer);
-                        
-                    } else {
-                        console.error('Invalid response:', response);
-                    }
-                },
-                error: function(error) {
-                    console.error('Failed to load KPI stats:', error);
+        function animateCount(element, start, end, duration = 300) {
+            const range = end - start;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * range + start);
+
+                element.textContent = value.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
                 }
-            });
+            }
+
+            requestAnimationFrame(step);
         }
+
+        function updateKPI() {
+            const table = window.ordersTable;
+            const data = table.rows({ filter: 'applied' }).data();
+
+            let totalOrders = data.length;
+            let totalCost = 0;
+            let totalItems = 0;
+            let customers = new Set();
+
+            for (let i = 0; i < data.length; i++) {
+                let row = data[i];
+
+                totalCost += parseFloat(row.total_amount);
+
+                if (row.items) {
+                    totalItems += parseInt(row.items);
+                }
+
+                customers.add(row.fullname);
+            }
+
+            const elOrders = document.getElementById("kpi_total_orders");
+            const elCost = document.getElementById("kpi_total_cost");
+            const elItems = document.getElementById("kpi_total_items");
+            const elCustomers = document.getElementById("kpi_total_customers");
+
+            animateCount(elOrders, parseInt(elOrders.textContent.replace(/[^0-9]/g, "")), totalOrders);
+            animateCount(elCost, parseInt(elCost.textContent.replace(/[^0-9]/g, "")), totalCost);
+            animateCount(elItems, parseInt(elItems.textContent.replace(/[^0-9]/g, "")), totalItems);
+            animateCount(elCustomers, parseInt(elCustomers.textContent.replace(/[^0-9]/g, "")), customers.size);
+
+            setTimeout(() => {
+                elCost.textContent = "₱" + totalCost.toLocaleString();
+            }, 500);
+        }
+
+
     </script>
 
     <!-- View Order --> 
@@ -397,11 +443,11 @@
                 if (response.success) {
                     alert('Order accepted successfully.');
 
-                    if (window.pendingOrdersTable) {
-                        window.pendingOrdersTable.ajax.reload(null, false);
+                    if (window.ordersTable) {
+                        window.ordersTable.ajax.reload(null, false);
                     }
 
-                    loadKpiStats();
+                updateKPI();
 
                 } else {
                     alert(response.message || 'Failed to accept the order.');
@@ -423,10 +469,10 @@
     ============================ */
     $(document).off('click', '.rejectOrder').on('click', '.rejectOrder', function() {
         const orderRef = $(this).data('id');
-        const rowData = window.pendingOrdersTable.row($(this).parents('tr')).data();
+        const rowData = window.ordersTable.row($(this).parents('tr')).data();
         const totalAmount = rowData?.total_amount || 0;
 
-        $('#actionModalContainer').load('../modal/rejectOrder.php', {
+        $('#actionModalContainer').load('/bsucart/public/staff/modal/rejectOrder.php', {
             order_reference: orderRef,
             total_amount: totalAmount
         }, function() {
@@ -438,7 +484,7 @@
 
             modalEl.addEventListener('hidden.bs.modal', function() {
                 modalEl.remove();
-                loadKpiStats();
+                updateKPI();
             }, { once: true });
         });
     });
