@@ -35,6 +35,20 @@
                 border-radius: 10px;
                 box-shadow: 0 0 10px rgba(0,0,0,0.05);
             }
+
+            .border-start-thick {
+            border-left-width: 5px !important;
+            }
+
+            .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            }
         </style>
     </head>
 <body>
@@ -73,6 +87,74 @@
                 </button> -->
             </div>
         </div>
+
+        <div class="container-fluid py-3">
+            <div class="row g-3">
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-primary text-white me-3">
+                                <i class="bi bi-box fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Total Products</h5>
+                                <h3 class="fw-bold">0</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-success text-white me-3">
+                                <i class="bi bi-star-fill fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Best-Selling</h5>
+                                <h3 class="fw-bold">3</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Highest Sales</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-warning text-dark me-3">
+                                <i class="bi bi-exclamation-triangle fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Low Stock Items</h5>
+                                <h3 class="fw-bold">0</h3>
+                                <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>Check inventory</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-danger text-white me-3">
+                                <i class="bi bi-x-circle fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Out of Stock</h5>
+                                <h3 class="fw-bold">0</h3>
+                                <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>Needs restocking</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
         <div class="content">
             <div class="container-fluid p-4">
                 <table id="productsTable" class="table table-striped table-bordered align-middle" style="width:100%">

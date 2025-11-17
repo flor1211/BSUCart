@@ -36,6 +36,21 @@
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0,0,0,0.05);
         }
+
+        .border-start-thick {
+            border-left-width: 5px !important;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
     </style>
 
 </head>
@@ -73,6 +88,72 @@
                 <!-- <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                     <i class="bi bi-plus-lg"></i><span> Add Category</span>
                 </button> -->
+            </div>
+        </div>
+
+        <div class="container-fluid py-3">
+            <div class="row g-3">
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-primary text-white me-3">
+                                <i class="bi bi-tags fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Total Categories</h5>
+                                <h3 class="fw-bold">0</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-success text-white me-3">
+                                <i class="bi bi-check-circle fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Active Categories</h5>
+                                <h3 class="fw-bold">0</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-warning text-dark me-3">
+                                <i class="bi bi-x-circle fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Inactive Categories</h5>
+                                <h3 class="fw-bold">0</h3>
+                                <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>Review</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-info border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-info text-white me-3">
+                                <i class="bi bi-box-seam fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Total Products</h5>
+                                <h3 class="fw-bold">0</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
