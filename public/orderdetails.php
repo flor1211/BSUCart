@@ -271,8 +271,6 @@
                 </div>
             </div>
 
-
-
             <!-- PAYMENT DETAILS -->
             <div class="section-card mobile-stack mb-4">
                 <h5 class="fw-bold mb-3">Payment Details</h5>
@@ -290,7 +288,6 @@
 </div>
 
     
-      
   </main>
 
     <!-- Botton Navbar -->
@@ -304,8 +301,5 @@
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
-
-
-    
 </body>
 </html>
