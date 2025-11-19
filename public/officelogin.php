@@ -115,6 +115,17 @@
 </head>
 <body>
 
+        <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg py-1">
+        <div class="container">
+            <a class="navbar-brand nav-link text-white" href="../homepage.php"><i class="bi bi-cart3"></i> BSU Cart</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+        </div>
+    </nav>
+
 <div class="row vh-100 g-0">
 
     <!-- Left Image Section -->
@@ -173,6 +184,14 @@
     </div>
 
 </div>
+
+    <!-- FOOTER -->
+    <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
+        <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
 </body>
 </html>

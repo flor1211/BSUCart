@@ -1,4 +1,5 @@
 <?php
+  /*
     session_start();
 
     require_once __DIR__  . '/../controllers/AuthController.php';
@@ -12,7 +13,7 @@
     // echo "<pre>";
     // print_r($_SESSION);
     // echo "</pre>";
-
+    */
 ?>
 
 <!DOCTYPE html>
@@ -28,45 +29,104 @@
 
     <link rel="stylesheet" href="assets/css/signstyles.css">
 
+        <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
+
     <style> 
 
-      main {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: calc(100vh - 120px); 
-      }
+        body{
+            font-family: 'Nunito Sans', sans-serif;
+            background-color: #fff;
+        }
 
-      .main-container {
-        background: #fff;
-        padding: 40px;
-        border-radius: 10px;
-        width: 500px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      }
+        a {
+            text-decoration: none;
+            color: rgb(220, 53, 680);
+            transition: color 0.3s ease;
+        }
 
-      .divider {
-        display: flex;
-        align-items: center;
-        text-align: center;
-        color: #666;
-        font-size: 14px;
-      }
+        a:hover {
+            text-decoration: underline;
+            color: rgb(220, 53, 680);
+        }
 
-      .divider::before,
-      .divider::after {
-        content: "";
-        flex: 1;
-        border-bottom: 1px solid #ccc;
-      }
+        .btn {
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
 
-      .divider:not(:empty)::before {
-        margin-right: .75em;
-      }
+        .btn i {
+            vertical-align: middle;
+            margin-right: 6px;
+        }
 
-      .divider:not(:empty)::after {
-        margin-left: .75em;
-      }
+        .btn-custom {
+            background-color: rgb(220, 53, 68);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background-color: rgb(200, 47, 61);
+            color: #fff;
+        }
+
+        .btn-outline-custom {
+            color: rgb(220, 53, 68);
+            border: 2px solid rgb(220, 53, 68);
+            background-color: #fff;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: rgba(220, 53, 68, 0.1);
+            color: rgb(190, 43, 60);
+            border-color: rgb(190, 43, 60);
+        }
+
+        .bg-holder {
+            position: absolute;
+            width: 100%;
+            min-height: 100%;
+            top: 0;
+            left: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .divider-content-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 0 0.5rem;
+            background-color: #fff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #999;
+        }
+
+        .divider {
+            margin: 2rem 0;
+        }
+
+        .input-group-text {
+            background-color: #f8f9fa;
+            border-right: 0;
+            color: #555;
+        }
+
+        .form-control:focus {
+            border-color: rgb(220, 53, 68);
+            box-shadow: 0 0 0 0.1rem rgba(220, 53, 68, 0.25);
+        }
+
+        .text-center.mb-5 h3 {
+            font-size: 1.8rem;
+            color: rgb(220, 53, 68);
+        }
 
   </style>
 
@@ -79,78 +139,107 @@
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <!-- <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#"> Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#"> About</a>
-                    </li>
-                </ul>
-            </div> -->
+
         </div>
     </nav>
 
-    <main>
-        <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
-            <h3 class="mb-4 text-center">Create an Account</h3>
+ <div class="row vh-100 g-0">
+
+    <!-- Left Image Section -->
+    <div class="col-lg-6 position-relative d-none d-lg-block">
+        <div class="bg-holder" style="background-image:url('assets/images/LovelyRunner.jpg')"></div>
+    </div>
+    <!-- Signup Form Section -->
+    <div class="col-lg-6">
+        <div class="row align-items-center justify-content-center h-100 g-0 px-4 px-sm-0">
+            <div class="col col-sm-6 col-lg-7 col-xl-6">
+
+                <div class="text-center mb-5">
+                    <h3 class="fw-bold">Create an Account</h3>
+                    <p class="text-secondary">Get started by creating your account.</p>
+                </div>
+
                 <?php if (empty($_SESSION['google_signUp'])){ ?>
-                  <div class= "googleBtn my-3" style="width: 80%">
+                  <div class="mb-3">
                       <a href="../api/auth/googleSignUp.php" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
                           <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="30" class="me-2">
                           Sign Up with Google
                       </a>
                   </div>
 
-                  <p class="text-center small">
-                    Already have an account? <a href="signIn.php">Log In</a>
-                  </p>
+                  <div class="text-center">
+                      <small>Already have an account? <a href="signIn.php">Log In</a></small>
+                  </div>
                 <?php } else if (!empty($_SESSION['google_signUp'])){ ?>
-                    <form action="../api/auth/signup.php" method="POST" class="w-100">
-                        <input type="text" class="form-control mb-3" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($prefill['firstname']) ?>" readonly>
-                        <input type="text" class="form-control mb-3" name="lastname" placeholder="Last Name" value="<?= htmlspecialchars($prefill['lastname']) ?>" readonly>
-                        <input type="email" class="form-control mb-3" name="email" placeholder="Email" value="<?= htmlspecialchars($prefill['email']) ?>" readonly>
-
-                        <div class="divider my-4"></div>
-
-                        <input type="text" class="form-control mb-3" name="srcode" placeholder="SR-Code" required>
+                    <form action="../api/auth/signup.php" method="POST">
                         <div class="input-group mb-3">
+                            <span class="input-group-text"><i class='bx bx-user'></i></span>
+                            <input type="text" class="form-control" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($prefill['firstname']) ?>" readonly>
+                        </div>
+
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class='bx bx-user'></i></span>
+                            <input type="text" class="form-control" name="lastname" placeholder="Last Name" value="<?= htmlspecialchars($prefill['lastname']) ?>" readonly>
+                        </div>
+
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class='bx bx-envelope'></i></span>
+                            <input type="email" class="form-control" name="email" placeholder="Email" value="<?= htmlspecialchars($prefill['email']) ?>" readonly>
+                        </div>
+
+                        <div class="divider my-4 position-relative">
+                            <hr class="text-secondary-divider">
+                        </div>
+
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class='bx bx-id-card'></i></span>
+                            <input type="text" class="form-control" name="srcode" placeholder="SR-Code" required>
+                        </div>
+
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class='bx bx-phone'></i></span>
                             <input type="text" class="form-control" id="mobilenum" name="mobilenum" placeholder="Mobile Number (9xxxxxxxxx)" 
                                 value="<?= htmlspecialchars($_SESSION['mobile'] ?? '') ?>"
                                 <?= (isset($_SESSION['mobile_verified']) && $_SESSION['mobile_verified']) ? 'readonly' : '' ?>
                                 required>
                             <button class="btn btn-outline-danger" id="verifyMobilebtn" type="button"
                                 style="<?= (isset($_SESSION['mobile_verified']) && $_SESSION['mobile_verified']) ? 'display:none;' : '' ?>">Verify</button>
-                        </div>  
+                        </div>
 
-                        <div class="divider my-4"></div>
+                        <div class="divider my-4 position-relative">
+                            <hr class="text-secondary-divider">
+                        </div>
 
                         <div class="input-group mb-3">
+                            <span class="input-group-text"><i class='bx bx-lock-alt'></i></span>
                             <input type="password" class="form-control" placeholder="Enter Password" name="password" id="Password" required>
                             <span class="input-group-text" id="toggleNewPassword" style="cursor: pointer;">
                                 <i class="bi bi-eye" id="toggleNewIcon"></i>
                             </span>
                         </div>
 
-
-                                    
                         <div class="input-group mb-4">
+                            <span class="input-group-text"><i class='bx bx-lock-alt'></i></span>
                             <input type="password" class="form-control" placeholder="Confirm Password" name="confirmpassword" id="confirmPassword" required>
                             <span class="input-group-text" id="toggleConfirmPassword" style="cursor: pointer;">
                                 <i class="bi bi-eye" id="toggleConfirmIcon"></i>
                             </span>
                         </div>
 
-                        <button type="submit" class="btn btn-danger w-100 mb-1" id="signUpBtn">
+                        <button type="submit" class="btn btn-custom btn-lg w-100 mb-3" id="signUpBtn">
                             <span id="signUpText">Register</span>
                             <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="signUpSpinner"></span>
                         </button>
+
                     </form>
                 <?php } ?>
+
             </div>
         </div>
-    </main>
+    </div>
+
+</div>
+
 
     <!-- FOOTER -->
     <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
