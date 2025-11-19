@@ -245,4 +245,13 @@ done fixing DATA saves in Order Processing
                 KPI
                 view more
 
+    admin: 
+        working on Account Management
+            to do: (student and staff)
+                modify user info
+                kpi
+                Add Student?
+
+        working on Admin login
+
         
