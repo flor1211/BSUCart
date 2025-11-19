@@ -18,7 +18,7 @@
     <!-- Bootstrap Icon CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../assets/css/admin/adminsidebar.css">
 
     <!-- Google Fonts Icons-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
@@ -28,67 +28,151 @@
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
     <style>
-        .content {
-            background-color: var(--bs-light);
-            min-height: calc(100vh - 60px);
+        .main-content {
+            margin-top: 70px;
+            padding: 1.5rem;
+            background: #ffffffff;
+            min-height: calc(100vh - 70px);
+            transition: all 0.3s ease;
         }
-        
+
+        .content {
+            background: #ffffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+
+        .border-start-thick {
+            border-left-width: 5px !important;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
     </style>
 
 </head>
 
 <body>
 
-    <div class="layout">
+    <!-- Sidebar -->
+    <?php include "includes/newsidebar.php" ?>
+    <?php include "includes/header.php" ?>
+    
+    <main class="main-content">
+        <div class="page-header d-flex align-items-center">
+            <h2 class="mb-0">Student Management</h2>
 
-        <!-- Sidebar -->
-        <?php include "includes/sidebar.php" ?>
-
-        <main class="main-content">
-            <div class="page-header d-flex align-items-center">
-                <button class="sidebar-menu-button me-2">
-                    <span class="material-symbols-rounded">menu</span>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <!-- <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
-                <h1 class="mb-0">Student Management</h1>
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
+                </button>
+                <div class="vr mx-2"></div> -->
+                <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                    <i class="bi bi-plus-lg"></i><span> Add Student</span>
+                </button>
+            </div>
+        </div>
 
-                <div class="ms-auto d-flex align-items-center gap-2">
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-download"></i><span><strong> Import</strong></span> 
-                    </button>
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                    </button>
-                    <div class="vr mx-2"></div>
-                    <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
-                        <i class="bi bi-plus-lg"></i><span> Add Student</span>
-                    </button>
+        <!-- KPI -->
+        <div class="container-fluid py-4">
+            <div class="row g-3">
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-success text-white me-3">
+                                <i class="bi bi-person fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Total Students</h5>
+                                <h3 class="fw-bold" id="kpi_total_students">0</h3>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-primary text-white me-3">
+                                <i class="bi bi-person-check fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Active Accounts</h5>
+                                <h3 class="fw-bold" id="kpi_active_students">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-danger text-white me-3">
+                                <i class="bi bi-person-slash fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Inactive Accounts</h5>
+                                <h3 class="fw-bold" id="kpi_inactive_students">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-info text-white me-3">
+                                <i class="bi bi-speedometer2 fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Total Customers</h5>
+                                <h3 class="fw-bold" id="kpi_total_customers">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
-            <div class="content">
-                <div class="container-fluid p-4">
-                    <table id="studentsTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>ID</th>
-                                <th>Lastname</th>
-                                <th>Firstname</th>
-                                <th>SR Code</th>
-                                <th>Email</th>
-                                <th>Mobile</th>
-                                <!-- <th>Created at</th> -->
-                                <th>Action</th> 
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
+        </div>
+
+        <div class="content">
+            <div class="container-fluid p-4">
+                <table id="studentsTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Lastname</th>
+                            <th>Firstname</th>
+                            <th>SR Code</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <!-- <th>Created at</th> -->
+                            <th>Action</th> 
+                        </tr>
+                    </thead>
+                </table>
             </div>
+        </div>
 
 
-            
-        </main>
-
-    </div>
+        
+    </main>
+    
+    <label for="sidebar-toggle" class="overlay"></label>
 
 
     <!-- Modals -->

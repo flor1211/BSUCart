@@ -334,10 +334,16 @@
                                 <h4><?= htmlspecialchars($prod['product_name']) ?></h4>
                                 <div class="price-row">
                                     <p>₱<?= htmlspecialchars($prod['price']) ?></p>
+                                    <?php if ($prod['stock'] == 0): ?>
+                                    <div class="buttons">
+                                        <span>Out of Stock</span>
+                                    </div>
+                                    <?php else : ?>
                                     <div class="buttons">
                                         <button class="btn btn-buy">Buy</button>
                                         <button class="btn btn-cart"><i class="bi bi-cart-plus"></i></button>
                                     </div>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         <?php else: ?>

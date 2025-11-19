@@ -43,12 +43,43 @@
               All Orders
             </a>
           </li>
-          <li>
+          <!-- <li>
             <a href="/bsucart/public/staff/orders/pendingOrders.php">
               <span class="las la-envelope"></span>
               Pending Orders
             </a>
           </li>
+          <li>
+            <a href="/bsucart/public/staff/orders/approvedOrders.php">
+              <span class="las la-envelope"></span>
+              Aproved Orders
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/staff/orders/readytopickupOrders.php">
+              <span class="las la-envelope"></span>
+              Ready to Pick Up Orders
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/staff/orders/completedOrders.php">
+              <span class="las la-envelope"></span>
+              Completed Orders
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/staff/orders/rejectedOrders.php">
+              <span class="las la-envelope"></span>
+              Rejected Orders
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/staff/orders/cancelledOrders.php">
+              <span class="las la-envelope"></span>
+              Cancelled Orders
+            </a>
+          </li> -->
+
           <!-- <li>
             <a href="orderlogging.php">
               <span class="las la-envelope"></span>
@@ -70,6 +101,23 @@
             <a href="/bsucart/public/staff/categories.php">
               <span class="las la-users"></span>
               All Categories
+            </a>
+          </li>
+        </ul>
+        <div class="menu-head">
+          <span>INVENTORY</span>
+        </div>
+        <ul>
+          <li>
+            <a href="/bsucart/public/staff/transactions.php">
+              <span class="las la-calendar"></span>
+              Transactions
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/staff/refunds.php">
+              <span class="las la-users"></span>
+              Refunds
             </a>
           </li>
         </ul>

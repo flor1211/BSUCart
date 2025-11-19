@@ -20,6 +20,7 @@
 
     $userID = $_SESSION['user_id'];
     $sessionID = $_SESSION['checkout_session_id'];
+    unset($_SESSION['checkout_session_id']);
   
     $paymentController = new PaymentController();
 
@@ -46,9 +47,9 @@
         $data = [
             "order_reference" => $payment['metadata']['order_reference'],
             "transaction_id" => $paymentId,
-            "amount" => $payment['amount'],
-            "fee" => $payment['fee'],
-            "net_amount" => $payment['net_amount'],
+            "amount" => $payment['amount'] / 100,
+            "fee" => $payment['fee'] / 100,
+            "net_amount" => $payment['net_amount'] / 100,
             "status" => $paymentStatus,
             "paid_at" => $payment['paid_at'],
             "raw_response" => $data,
@@ -110,10 +111,11 @@
     $email = new EmailController();
     $name = $info['firstname'] . ' ' . $info['lastname'];
     $resultEmail = $email->sendOrderConfirmation($info['email'], $name, $payment['metadata']['order_reference']);
-
+    
     // $sms = new SMSController();
     // $resultSMS = $sms->sendOrderConfirmation($info['mobile'], $name, $payment['metadata']['order_reference']);
-
+    unset($_SESSION['orderInfo']);
+    
     echo json_encode([
         'success' => true,
         'redirect' => '../../public/checkout/successCheckout.php'

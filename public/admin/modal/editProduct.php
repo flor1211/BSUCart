@@ -147,7 +147,7 @@
             const categorySelect = document.getElementById("editproductCategory");
 
             window.loadCategories = function() {
-                fetch("../../api/admin/fetchCategories.php")
+                fetch("/bsucart/api/admin/fetchCategories.php")
                     .then(response => response.json())
                     .then(data => {
 
@@ -296,7 +296,7 @@
             }));
 
             $.ajax({
-                url: '../../api/admin/product/updateProduct.php',
+                url: '/bsucart/api/admin/product/updateProduct.php',
                 type: 'POST',
                 data: formData,
                 processData: false,

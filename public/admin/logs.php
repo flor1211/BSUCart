@@ -1,8 +1,8 @@
 <?php
+
     session_start();
-
-    // include 'includes/auth.php';
-
+    
+    // include "includes/session.php";
 
 ?>
 
@@ -18,7 +18,7 @@
     <!-- Bootstrap Icon CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="../assets/css/admin/admin.css">
+    <link rel="stylesheet" href="../assets/css/admin/adminsidebar.css">
 
     <!-- Google Fonts Icons-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
@@ -28,83 +28,87 @@
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
     <style>
-        .content {
-            background-color: var(--bs-light);
-            min-height: calc(100vh - 60px);
+        .main-content {
+            margin-top: 70px;
+            padding: 1.5rem;
+            background: #ffffffff;
+            min-height: calc(100vh - 70px);
+            transition: all 0.3s ease;
         }
-        
+
+        .content {
+            background: #ffffffff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
     </style>
 
 </head>
 
 <body>
 
-    <div class="layout">
+    <!-- Sidebar -->
+    <?php include "includes/newsidebar.php" ?>
+    <?php include "includes/header.php" ?>
+    
 
-        <!-- Sidebar -->
-        <?php include "includes/sidebar.php" ?>
+    <main class="main-content">
+        <div class="page-header d-flex align-items-center">
+            <h1 class="mb-0">Logs</h1>
 
-        <main class="main-content">
-            <div class="page-header d-flex align-items-center">
-                <button class="sidebar-menu-button me-2">
-                    <span class="material-symbols-rounded">menu</span>
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
-                <h1 class="mb-0">Logs</h1>
+                <button class="btn btn-outline-dark btn-sm">
+                    <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
+                </button>
+                <div class="vr mx-2"></div>
+            </div>
+        </div>
 
-                <div class="ms-auto d-flex align-items-center gap-2">
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-download"></i><span><strong> Import</strong></span> 
-                    </button>
-                    <button class="btn btn-outline-dark btn-sm">
-                        <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                    </button>
-                    <div class="vr mx-2"></div>
-                </div>
+        <div class="content">
+            <!-- SMS -->
+            <div class="container-fluid p-4">
+                <h2>SMS Logs</h2>
+                <table id="smslogTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Recipient</th>
+                            <th>Type</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <!-- <th>Created at</th> -->
+                            <th>Action</th> 
+                        </tr>
+                    </thead>
+                </table>
             </div>
 
-            <div class="content">
-                <!-- SMS -->
-                <div class="container-fluid p-4">
-                    <h2>SMS Logs</h2>
-                    <table id="smslogTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>ID</th>
-                                <th>Recipient</th>
-                                <th>Type</th>
-                                <th>Message</th>
-                                <th>Status</th>
-                                <!-- <th>Created at</th> -->
-                                <th>Action</th> 
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
-
-                <!-- Email -->
-                <div class="container-fluid p-4">
-                    <h2>Email Logs</h2>
-                    <table id="emailLogTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>ID</th>
-                                <th>Recipient</th>
-                                <th>Type</th>
-                                <th>Message</th>
-                                <th>Status</th>
-                                <!-- <th>Created at</th> -->
-                                <th>Action</th> 
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
+            <!-- Email -->
+            <div class="container-fluid p-4">
+                <h2>Email Logs</h2>
+                <table id="emailLogTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Recipient</th>
+                            <th>Type</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                            <!-- <th>Created at</th> -->
+                            <th>Action</th> 
+                        </tr>
+                    </thead>
+                </table>
             </div>
+        </div>
+        
+    </main>
 
 
-            
-        </main>
-
-    </div>
+    <label for="sidebar-toggle" class="overlay"></label>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>

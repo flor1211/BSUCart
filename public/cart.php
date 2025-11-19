@@ -1,9 +1,9 @@
 <?php
   session_start();
 
-  echo "<pre>";
-  print_r ($_SESSION);
-  echo "</pre>";
+  // echo "<pre>";
+  // print_r ($_SESSION);
+  // echo "</pre>";
 
   require_once __DIR__ . '/../controllers/CartController.php';
   require_once __DIR__ . '/../config/helpers.php';
@@ -390,9 +390,13 @@
         <p class="mb-0">You have <?= $count ?> product/s in your cart</p>
       </div>
       <div>
+        <?php
+          if (!empty($items['data'])):
+        ?>
         <button class="btn btn-danger">
           <i class="bi bi-trash"></i> Clear Cart
         </button>
+        <?php endif; ?>
       </div>
     </div>
     <div class="table-responsive">
@@ -454,15 +458,22 @@
       </table>
     </div>
 
-    <div class="cart-summary">
-      <p class="grandTotal"  ><strong>₱ <?= number_format($grandTotal, 2) ?></strong></p>
-      <p>Excl. Handling Charge</p>
-    </div>
+    <?php
+      $grandTotal = 0;
+      if (!empty($items['data'])):
+    ?>
+      <div class="cart-summary">
 
-    <div class="cart-actions">
-      <a href="products.php" class="continue-link"><i class="bi bi-arrow-left-square"></i>  Continue Shopping</a>
-      <a href="checkout/checkout.php" class="btn">GO TO CHECKOUT</a>
-    </div>
+        <p class="grandTotal"  ><strong>₱ <?= number_format($grandTotal, 2) ?></strong></p>
+        <p>Excl. Handling Charge</p>
+      </div>
+
+      <div class="cart-actions">
+        <a href="products.php" class="continue-link"><i class="bi bi-arrow-left-square"></i>  Continue Shopping</a>
+        <a href="checkout/checkout.php" class="btn">GO TO CHECKOUT</a>
+
+      </div>
+    <?php endif; ?>
   </div>
 </main>
 

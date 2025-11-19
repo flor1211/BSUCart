@@ -33,9 +33,7 @@
             $email = $data["staffEmail"];
             $mobile = $data["staffMobile"];
 
-
-            
-
+            $fullname = $fname . " " . $lname;
             $username = "staff_" . trim(strtolower($lname));
             $password = "RGO_" . $lname[0] . $fname[0] . random_int(10000, 99999);
             // echo $username;
@@ -48,7 +46,7 @@
             try {
                 $result = $this->staffModel->createStaff($lname, $fname, $email, $mobile, $username, $hashedPass);
                 if ($result) {
-                    return ['success' => true, 'message' => 'Successfully added.', 'data' => ['username' => $username, 'password' => $password]];
+                    return ['success' => true, 'message' => 'Successfully added.', 'data' => ['username' => $username, 'password' => $password, 'fullname' => $fullname, 'email' => $email]];
                 } else {
                     return ['success' => false, 'message' => 'An error occured. Try again!'];
                 }

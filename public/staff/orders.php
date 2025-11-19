@@ -77,6 +77,20 @@
         }
 
 
+        .card-body span.status-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1 1 auto;
+            margin-right: 0.5rem;
+        }
+
+        .card-body span.badge {
+            flex: 0 0 auto;
+        }
+
+
+
     </style>
 
 </head>
@@ -106,7 +120,7 @@
             <h2>Orders</h2>
             <!-- KPI -->
             <div class="container-fluid py-3">
-                <div class="row g-3">
+                <div class="row g-3 mb-4">
 
                     <div class="col-sm-6 col-md-3">
                         <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
@@ -116,7 +130,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Orders</h5>
-                                    <h3 class="fw-bold">1,254</h3>
+                                    <h3 class="fw-bold" id="kpi_total_orders">0</h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
                                 </div>
                             </div>
@@ -131,7 +145,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Revenue</h5>
-                                    <h3 class="fw-bold">$24,530</h3>
+                                    <h3 class="fw-bold" id="kpi_total_revenue">0</h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
                                 </div>
                             </div>
@@ -146,7 +160,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Items</h5>
-                                    <h3 class="fw-bold">342</h3>
+                                    <h3 class="fw-bold" id="kpi_total_items">0</h3>
                                     <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
                                 </div>
                             </div>
@@ -161,7 +175,7 @@
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Customers</h5>
-                                    <h3 class="fw-bold">5,120</h3>
+                                    <h3 class="fw-bold" id="kpi_total_customers">0</h3>
                                     <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
                                 </div>
                             </div>
@@ -169,6 +183,64 @@
                     </div>
 
                 </div>
+
+                <div class="row g-2">
+                    <a href="/bsucart/public/staff/orders/pendingOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-warning">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Pending</span>
+                                <span id="totalPending" class="badge bg-warning text-dark fs-6">3</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/staff/orders/approvedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-primary">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text"> Approved</span>
+                                <span id="totalApproved" class="badge bg-primary fs-6">4</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/staff/orders/readytopickupOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-secondary">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Ready to Pickup</span>
+                                <span id="totalReady" class="badge bg-secondary fs-6">2</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/staff/orders/completedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-success">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Completed</span>
+                                <span id="totalClaimed" class="badge bg-success fs-6">3</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/staff/orders/rejectedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-danger">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Rejected</span>
+                                <span id="totalRejected" class="badge bg-danger fs-6">1</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/staff/orders/cancelledOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-danger">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Cancelled</span>
+                                <span id="totalCancelled" class="badge bg-danger fs-6">5</span>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+
             </div>
             
             <div class="container-fluid px-1 py-2">
@@ -179,8 +251,9 @@
                             <th>Order Reference</th>
                             <th>Name</th>
                             <th>Status</th>
-                            <th>Payment Type</th>
+                            <th>Payment</th>
                             <th>Amount</th>
+                            <th>Items</th>
                             <th>Order Date</th>
                             <th>Actions</th> 
                         </tr>
@@ -195,6 +268,8 @@
 
     <!-- </?php include 'modal/manageOrder.php' ?> -->
     <div id="viewOrderModalContainer"></div>
+
+    <?php include "modal/editProduct.php" ?>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -273,6 +348,7 @@
                         }
                     },
                     {data: 'total_amount'},
+                    {data: 'items'},
                     {data: 'created_at'},
                     {
                         data: null,
@@ -345,8 +421,107 @@
 
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
             $('div.dataTables_filter input').addClass('form-control form-control-sm ms-2').attr('placeholder', 'Search...');
+
+            // Trigger KPI update every time the table redraws
+            window.ordersTable.on('draw', function () {
+                updateKPI();
+                updateStatusCount();
+            });
         });
-        
+    </script>
+
+    <!-- KPI -->
+    <script>
+
+        function animateCount(element, start, end, duration = 300) {
+            const range = end - start;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * range + start);
+
+                element.textContent = value.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        function updateStatusCount(){
+
+            const table = window.ordersTable;
+            const data = table.rows().data();
+
+            // Count orders per status
+            let statusCounts = {
+                "Pending": 0,
+                "Approved": 0,
+                "Ready to Pick Up": 0,
+                "Completed": 0,
+                "Rejected": 0,
+                "Cancelled": 0
+            };
+
+            for (let i = 0; i < data.length; i++) {
+                let status = data[i].order_status;
+
+                if (statusCounts[status] !== undefined) {
+                    statusCounts[status]++;
+                }
+            }
+
+            // Update KPI per status
+            document.getElementById("totalPending").textContent = statusCounts["Pending"];
+            document.getElementById("totalApproved").textContent = statusCounts["Approved"];
+            document.getElementById("totalReady").textContent = statusCounts["Ready to Pick Up"];
+            document.getElementById("totalClaimed").textContent = statusCounts["Completed"]; 
+            document.getElementById("totalRejected").textContent = statusCounts["Rejected"];
+            document.getElementById("totalCancelled").textContent = statusCounts["Cancelled"];
+
+        }
+
+        function updateKPI() {
+            const table = window.ordersTable;
+            const data = table.rows({ filter: 'applied' }).data();
+
+            let totalOrders = data.length;
+            let totalRevenue = 0;
+            let totalItems = 0;
+            let customers = new Set();
+
+            for (let i = 0; i < data.length; i++) {
+                let row = data[i];
+
+                totalRevenue += parseFloat(row.total_amount);
+
+                if (row.items) {
+                    totalItems += parseInt(row.items);
+                }
+
+                customers.add(row.fullname);
+            }
+
+            const elOrders = document.getElementById("kpi_total_orders");
+            const elRevenue = document.getElementById("kpi_total_revenue");
+            const elItems = document.getElementById("kpi_total_items");
+            const elCustomers = document.getElementById("kpi_total_customers");
+
+            animateCount(elOrders, parseInt(elOrders.textContent.replace(/[^0-9]/g, "")), totalOrders);
+            animateCount(elRevenue, parseInt(elRevenue.textContent.replace(/[^0-9]/g, "")), totalRevenue);
+            animateCount(elItems, parseInt(elItems.textContent.replace(/[^0-9]/g, "")), totalItems);
+            animateCount(elCustomers, parseInt(elCustomers.textContent.replace(/[^0-9]/g, "")), customers.size);
+
+            setTimeout(() => {
+                elRevenue.textContent = "₱" + totalRevenue.toLocaleString();
+            }, 500);
+        }
+
+
     </script>
 
     <!-- View Order --> 

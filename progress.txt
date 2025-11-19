@@ -227,4 +227,31 @@ done fixing DATA saves in Order Processing
 11/16
     done
         integrating paymongo api (hindi makita kapag nagcancel si user)
+    
+11/17
+    done
+        staff order status pages
+        to do: admin pages
+        to do: transactions table (refund process if online tapos cinancel)
 
+11/19
+    staff
+        to do: viewProduct (suggestion: use $_GET)
+    
+    admin
+        done:
+            display Transactions table (onsite and online)
+            to do:
+                KPI
+                view more
+
+    admin: 
+        working on Account Management
+            to do: (student and staff)
+                modify user info
+                kpi
+                Add Student?
+
+        working on Admin login
+
+        

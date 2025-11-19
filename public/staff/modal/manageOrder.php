@@ -414,7 +414,7 @@
                                             <?php foreach ($items as $item): ?>
                                                 <tr>
                                                     <td>
-                                                        <img src="<?= !empty($item['image']) ? image($item['image']) : '../assets/images/img_placeholder.jpg' ?>" 
+                                                        <img src="<?= !empty($item['image']) ? image($item['image']) : '/bsucart/public/assets/images/img_placeholder.jpg' ?>" 
                                                             alt="<?= htmlspecialchars($item['product_name'] ?? '') ?>" 
                                                             class="img-fluid rounded shadow-sm"
                                                             style="width: 60px; height: 60px; object-fit: cover;">
@@ -573,7 +573,7 @@
                     $('.modal-backdrop').remove();
 
                     // Reload modal
-                    $('#viewOrderModalContainer').load('modal/manageOrder.php?id=' + encodeURIComponent(orderReference), function() {
+                    $('#viewOrderModalContainer').load('/bsucart/public/staff/modal/manageOrder.php?id=' + encodeURIComponent(orderReference), function() {
                         const modalEl = document.getElementById('viewOrderModal');
                         const bsModal = new bootstrap.Modal(modalEl);
                         bsModal.show();
@@ -603,7 +603,7 @@
         const orderRef = $('.order-reference').text().trim();
         const totalAmount = $('.total-amount').text().trim();
 
-        $('#actionModalContainer').load('modal/rejectOrder.php', {
+        $('#actionModalContainer').load('/bsucart/public/staff/modal/rejectOrder.php', {
             order_reference: orderRef,
             total_amount: totalAmount
         }, function() {
@@ -628,7 +628,7 @@
         const orderRef = $('.order-reference').text().trim();
         const totalAmount = $('.total-amount').text().trim();
 
-        $('#actionModalContainer').load('modal/cancelOrder.php', {
+        $('#actionModalContainer').load('/bsucart/public/staff/modal/cancelOrder.php', {
             order_reference: orderRef,
             total_amount: totalAmount
         }, function() {
@@ -656,7 +656,7 @@
         const amount = parseFloat(amountText.replace('₱', '').replace(',', ''));
 
 
-        $('#actionModalContainer').load('modal/payOnsite.php', {
+        $('#actionModalContainer').load('/bsucart/public/staff/modal/payOnsite.php', {
             order_reference: orderRef,
             order_note: orderNote,
             total_amount: amount
@@ -681,7 +681,7 @@
         const orderRef = $('.order-reference').text().trim();
         const orderNote = $('.order-note').text().trim();
 
-        $('#actionModalContainer').load('modal/updatePickupInfo.php', {
+        $('#actionModalContainer').load('/bsucart/public/staff/modal/updatePickupInfo.php', {
             order_reference: orderRef,
             order_note: orderNote
         }, function() {
@@ -704,7 +704,7 @@
         const orderRef = $('.order-reference').text().trim();
         const orderNote = $('.order-note').text().trim();
 
-        $('#actionModalContainer').load('modal/claimOrder.php', {
+        $('#actionModalContainer').load('/bsucart/public/staff/modal/claimOrder.php', {
             order_reference: orderRef,
             order_note: orderNote
         }, function() {
