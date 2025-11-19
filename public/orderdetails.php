@@ -134,21 +134,6 @@
             <!-- ORDER DETAILS -->
             <h2 class="fw-bold mb-0 mt-2">Order Details</h2>
         </div>
-  <!-- NAVBAR -->
-  <?php include "includes/topnavbar.php" ?>
-
-  <main>
-    <div class="container py-4 px-5">
-
-    <div class="mb-4">
-
-    <!-- BACK -->
-    <a href="order.php" 
-        class="d-inline-flex align-items-center"
-        style="color:#6c757d; font-weight:500; font-size:0.95rem; text-decoration:none;">
-            <i class="bi bi-chevron-left" style="font-size: 1.1rem; margin-top: 1px;"></i>
-            <span class="ms-1" style="letter-spacing:0.5px;">BACK</span>
-    </a>
 
         <!-- Order Header -->
          
@@ -221,74 +206,6 @@
                         }
                     ?>
 
-    <div class="row g-4">
-
-        <!-- LEFT SIDE - ORDER ITEMS + STATUS -->
-        <div class="col-lg-8">
-
-            <!-- ORDER PRODUCTS -->
-            <div class="section-card mb-4 p-3 ">
-
-                <h5 class="fw-bold mb-3">Order No. 5602749</h5>
-
-                <div class="table-responsive">
-                    <table class="table align-middle">
-                        <thead class="bg-light">
-                            <tr>
-                                <th>Image</th>
-                                <th>Product Name</th>
-                                <th>Price</th>
-                                <th>Qty</th>
-                                <th>Total</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <td><img src="assets/images/mini_fan.jpg" class="box rounded" height="70"></td>
-                                <td>
-                                    <p class="fw-semibold mb-0">BatStateU Mini Fan</p>
-                                    <small class="text-muted">Color: Pink</small>
-                                </td>
-                                <td>₱150.00</td>
-                                <td>2</td>
-                                <td>₱300.00</td>
-                            </tr>
-
-                            <tr>
-                                <td><img src="assets/images/CollegeID.jpg" class="box rounded" height="70"></td>
-                                <td>
-                                    <p class="fw-semibold mb-0">BatStateU ID Lace</p>
-                                    <small class="text-muted">Type: Version 1</small>
-                                </td>
-                                <td>₱60.00</td>
-                                <td>1</td>
-                                <td>₱60.00</td>
-                            </tr>
-
-                            <tr>
-                                <td><img src="assets/images/pins.jpg" class="box rounded" height="70"></td>
-                                <td>
-                                    <p class="fw-semibold mb-0">BatStateU Pins</p>
-                                    <small class="text-muted">Type: Version 1</small>
-                                </td>
-                                <td>₱50.00</td>
-                                <td>1</td>
-                                <td>₱50.00</td>
-                            </tr>
-
-                            <tr>
-                                <td><img src="assets/images/vacuum_flask.jpg" class="box rounded" height="70"></td>
-                                <td>
-                                    <p class="fw-semibold mb-0">BatStateU Vacuum Flask</p>
-                                    <small class="text-muted">Color: Black | Customized Name: Cassie</small>
-                                </td>
-                                <td>₱250.00</td>
-                                <td>1</td>
-                                <td>₱250.00</td>
-                            </tr>
-                        </tbody>
-                    </table>
                 </div>
             </div>
         </div>
@@ -483,17 +400,6 @@
                             <span><?= htmlspecialchars($details['profile_number']) ?></span>
                         </div>
                     </div>
-        <!-- RIGHT SIDE - STATUS + CUSTOMER + PAYMENT -->
-        <div class="col-lg-4">
-
-            <!-- ORDER STATUS BOX -->
-            <div class="section-card mobile-stack mb-4 ">
-                <h5 class="fw-bold mb-3">Order Status</h5>
-                <div class="text-center">
-                    <i class="bi bi-box-seam" style="font-size:70px;"></i>
-                    <h5 class="fw-bold mt-3">Order Completed</h5>
-                    <p class="mb-0">ID: 12345678</p>
-                    <p class="text-muted">Payment Mode: Online Payment</p>
                 </div>
             </div>
 
