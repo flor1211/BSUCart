@@ -160,13 +160,13 @@
                 <table id="productsTable" class="table table-striped table-bordered align-middle" style="width:100%">
                     <thead class="table-dark">
                         <tr>
-                            <th>ID</th>
+                            <!-- <th>ID</th> -->
                             <!-- <th>Image</th> -->
                             <th>Category</th>
                             <th>Product Name</th>
                             <th>Stocks Available</th>
-                            <th>Starting Price</th>
-                            <th>Created at</th>
+                            <!-- <th>Starting Price</th> -->
+                            <th>Action</th>
                         </tr>
                     </thead>
                 </table>
@@ -201,6 +201,8 @@
         
     <script src="../assets/js/admin.js"></script>
 
+    <?php include "modal/viewProduct.php" ?>
+
     <script>
         $(document).ready(function() {
             const table = $('#productsTable').DataTable({
@@ -210,12 +212,23 @@
                     dataSrc: ''
                 },
                 columns: [
-                    {data: 'product_id', responsivePriority:1},
+                    // {data: 'product_id', responsivePriority:1},
                     {data: 'category_name', responsivePriority: 2},
                     {data: 'product_name', responsivePriority: 3},
                     {data: 'total_stock', responsivePriority: 4},
-                    {data: 'price', responsivePriority: 5},
-                    {data: 'created_at', responsivePriority: 6},
+                    // {data: 'price', responsivePriority: 5},
+                    {
+                        data: null,
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            return `
+                                <button class="btn btn-sm btn-warning me-1 viewProduct" data-id="${row.product_id}">
+                                    <i class="bi bi-eye"></i> View More
+                                </button>
+                            `;
+                        }
+                    }
                 ],
                 dom: `
                     <'row mb-3 d-flex align-items-center justify-content-between'
@@ -268,6 +281,168 @@
 
         
     </script>
+
+    <!-- Edit Product -->
+    <script>
+
+        let productID = 0;
+
+        function loadCategories(callback) {
+            const categorySelect = document.getElementById("editproductCategory");
+            fetch("/bsucart/api/admin/fetchCategories.php")
+                .then(res => res.json())
+                .then(data => {
+                    categorySelect.innerHTML = '';
+
+                    const selectOption = document.createElement("option");
+                    selectOption.value = '';
+                    selectOption.disabled = true;
+                    selectOption.selected = true;
+                    selectOption.textContent = 'Select Category';
+                    categorySelect.appendChild(selectOption);
+
+                    // Add fetched categories
+                    if (data.success && data.data.length > 0) {
+                        data.data.forEach(cat => {
+                            const option = document.createElement("option");
+                            option.value = cat.category_id;
+                            option.textContent = cat.category_name;
+                            categorySelect.appendChild(option);
+                        });
+                    }
+
+                    // add "+ Add Category" 
+                    const addOption = document.createElement("option");
+                    addOption.value = "addCategory";
+                    addOption.textContent = "+ Add Category";
+                    categorySelect.appendChild(addOption);
+
+                    if (callback) callback();
+                })
+                .catch(err => {
+                    console.error("Error loading categories:", err);
+                    if (callback) callback();
+                });
+        }
+
+        $(document).on('click', '.viewProduct', function() {
+            productID = $(this).data('id');
+
+            $.ajax({
+                url: '/bsucart/api/admin/product/fetchProductDetails.php',
+                type: 'GET',
+                data: { id: productID },
+                dataType: 'json',
+                success: function(res) {
+                    if (!res.success) {
+                        alert('Product not found.');
+                        return;
+                    }
+
+                    const data = res.data;
+
+                    $('#editproductID').val(data.product_id);
+                    $('#editproductName').val(data.product_name);
+                    tinymce.get('editProductDescription').setContent(data.product_description || '');
+
+                    loadCategories(() => {
+                        if(data.category_id){
+                            $('#editproductCategory').val(data.category_id);
+                        }
+                    });
+
+                    const container = $('#editvariationContainer');
+                    container.empty();
+
+                    const variations = data.variations?.data || [];
+
+                    if (variations.length > 0) {
+                        variations.forEach(v => {
+                            const row = `
+                            <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap" data-id="${v.id}">
+                                <div class="flex-grow-1">
+                                    <input type="text" class="form-control shadow-sm" name="variationName[]" value="${v.name}" readonly data-existing="true">
+                                </div>
+                                <div class="flex-grow-2">
+                                    <div class="input-group">
+                                        <input type="number" class="form-control shadow-sm price-input"
+                                            name="variationPrice[]"
+                                            value="${v.price}"
+                                            data-id="${v.id}"
+                                            placeholder="${v.price}"
+                                            required>
+                                        <button type="button" class="btn btn-outline-success update-price-btn"
+                                            data-id="${v.id}">
+                                            <i class="bi bi-arrow-repeat"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-2">
+                                    <div class="input-group">
+                                        <input type="number" class="form-control shadow-sm stock-input"
+                                            name="variationStock[]"
+                                            value="${v.stock}"
+                                            data-id="${v.id}"
+                                            placeholder="${v.stock}"
+                                            required>
+                                        <button type="button" class="btn btn-outline-success update-stock-btn"
+                                            data-id="${v.id}">
+                                            <i class="bi bi-arrow-repeat"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-center" style="width: 130px;">
+                                    <div class="form-check form-switch d-flex align-items-center justify-content-center">
+                                        <input class="form-check-input toggle-status-switch shadow-sm"
+                                            type="checkbox"
+                                            id="toggleStatus${v.id}"
+                                            data-status="${v.onsale ? 'active' : 'inactive'}"
+                                            data-id="${v.id}"
+                                            ${v.onsale ? 'checked' : ''}
+                                            data-existing="true">
+                                        <label class="form-check-label ms-2 mt-1 fw-semibold ${v.onsale ? 'text-success' : 'text-secondary'}"
+                                            for="toggleStatus${v.id}">
+                                            ${v.onsale ? 'Active' : 'Inactive'}
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            `;
+                            container.append(row);
+                        });
+                    } else {
+                        // if no variations
+                        const emptyRow = `
+                        <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap">
+                            <div class="flex-grow-1">
+                                <input type="text" class="form-control shadow-sm" name="variationName[]" placeholder="Variation name" required>
+                            </div>
+                            <div class="flex-grow-2">
+                                <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
+                            </div>
+                            <div class="flex-grow-2">
+                                <input type="number" class="form-control shadow-sm stock-input" name="variationStock[]" placeholder="0" required>
+                            </div>
+                            <div style="width:50px;">
+                                <button type="button" class="btn btn-danger w-100 remove-variation d-none">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        `;
+                        container.append(emptyRow);
+                    }
+
+                    $('#editProductModal').modal('show');
+                },
+                error: function(err){
+                    console.error(err);
+                    alert('Failed to fetch product data.');
+                }
+            });
+        });
+    </script>
+
 </body>
 </html>
 

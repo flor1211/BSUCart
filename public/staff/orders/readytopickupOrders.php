@@ -203,6 +203,7 @@
 
     <!-- </?php include 'modal/manageOrder.php' ?> -->
     <div id="viewOrderModalContainer"></div>
+    <div id="actionModalContainer"></div>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -266,6 +267,9 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
+                                <button class="btn btn-sm btn-danger me-1 claimOrder" data-id="${row.order_reference}">
+                                    <i class="bi bi-box-seam"></i> Claim
+                                </button>
                                 <button class="btn btn-sm btn-warning me-1 viewOrder" data-id="${row.order_reference}">
                                     <i class="bi bi-eye"></i> View More
                                 </button>
@@ -407,6 +411,29 @@
 
 
     </script>
+
+
+    <!-- Claim Order --> 
+    <script>
+        $(document).off('click', '.claimOrder').on('click', '.claimOrder', function() {
+            const orderRef = $(this).data('id');
+
+            $('#actionModalContainer').load('/bsucart/public/staff/modal/claimOrder.php', {
+                order_reference: orderRef,
+            }, function() {
+                const modalEl = document.getElementById('claimOrderModal');
+                if (!modalEl) return;
+
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
+
+                modalEl.addEventListener('hidden.bs.modal', function() {
+                    modalEl.remove();
+                }, { once: true });
+            });
+        });
+    </script>
+
 
 
     <!-- View Order --> 

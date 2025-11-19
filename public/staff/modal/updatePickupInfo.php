@@ -91,7 +91,7 @@
         `);
 
         $.ajax({
-            url: '../../api/staff/order/updatePickup.php',
+            url: '/bsucart/api/staff/order/updatePickup.php',
             type: 'POST',
             data: {
                 order_reference: orderReference,

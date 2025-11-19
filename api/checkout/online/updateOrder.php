@@ -47,9 +47,9 @@
         $data = [
             "order_reference" => $payment['metadata']['order_reference'],
             "transaction_id" => $paymentId,
-            "amount" => $payment['amount'],
-            "fee" => $payment['fee'],
-            "net_amount" => $payment['net_amount'],
+            "amount" => $payment['amount'] / 100,
+            "fee" => $payment['fee'] / 100,
+            "net_amount" => $payment['net_amount'] / 100,
             "status" => $paymentStatus,
             "paid_at" => $payment['paid_at'],
             "raw_response" => $data,

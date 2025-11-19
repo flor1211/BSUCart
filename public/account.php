@@ -295,7 +295,7 @@
                       <?php endforeach; ?>
 
                       <div class="order-footer">
-                          <span><a style="text-decoration: none; color: black;" href="order.php?<?= $orderID ?>">View Details</a></span>
+                          <span><a style="text-decoration: none; color: black;" href="orderdetails.php?<?= $orderID ?>">View Details</a></span>
                           <span style="font-weight: bold">Total: ₱<?= htmlspecialchars($order['total_amount'])?></span>
                       </div>
                   </div>

@@ -67,7 +67,7 @@
         `);
 
         $.ajax({
-            url: '../../api/staff/order/claimOrder.php',
+            url: '/bsucart/api/staff/order/claimOrder.php',
             type: 'POST',
             data: {
                 order_reference: orderReference
