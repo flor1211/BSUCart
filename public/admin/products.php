@@ -1,7 +1,8 @@
 <?php
-    session_start();
 
-    // include 'includes/auth.php';
+    session_start();
+    
+    // include "includes/session.php";
 
 ?>
 
@@ -52,19 +53,8 @@
 
     <!-- Sidebar -->
     <?php include "includes/newsidebar.php" ?>
-    <header>
-        <div class="menu-toggle">
-            <label for="sidebar-toggle">
-                <i class="bi bi-list"></i>
-            </label>
-        </div>
-
-        <div class="header-icons">
-            <i class="bi bi-search"></i>
-            <i class="bi bi-bookmark"></i>
-            <i class="bi bi-envelope"></i>
-        </div>
-    </header>
+    <?php include "includes/header.php" ?>
+    
     <main class="main-content">
         <div class="page-header d-flex align-items-center">
             <h1 class="mb-0">Products</h1>

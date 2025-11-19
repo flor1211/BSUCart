@@ -1,7 +1,8 @@
 <?php
-    session_start();
 
-    // include 'includes/auth.php';
+    session_start();
+    
+    // include "includes/session.php";
 
 ?>
 
@@ -41,44 +42,112 @@
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0,0,0,0.05);
         }
+
+
+        .border-start-thick {
+            border-left-width: 5px !important;
+        }
+
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
     </style>
 
 </head>
 
 <body>
 
-
     <!-- Sidebar -->
     <?php include "includes/newsidebar.php" ?>
-    <header>
-        <div class="menu-toggle">
-            <label for="sidebar-toggle">
-                <i class="bi bi-list"></i>
-            </label>
-        </div>
-
-        <div class="header-icons">
-            <i class="bi bi-search"></i>
-            <i class="bi bi-bookmark"></i>
-            <i class="bi bi-envelope"></i>
-        </div>
-    </header>
+    <?php include "includes/header.php" ?>
+    
     <main class="main-content">
         <div class="page-header d-flex align-items-center">
-            <h1 class="mb-0">Staff Management</h1>
+            <h2 class="mb-0">Staff Management</h2>
 
             <div class="ms-auto d-flex align-items-center gap-2">
-                <button class="btn btn-outline-dark btn-sm">
+                <!-- <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
                 <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
                 </button>
-                <div class="vr mx-2"></div>
+                <div class="vr mx-2"></div> -->
                 <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addStaffModal">
                     <i class="bi bi-plus-lg"></i><span> Add Staff</span>
                 </button>
             </div>
+        </div>
+
+        <!-- KPI -->
+        <div class="container-fluid py-4">
+            <div class="row g-3">
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-success text-white me-3">
+                                <i class="bi bi-person fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Total Staff</h5>
+                                <h3 class="fw-bold" id="kpi_total_staff">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-primary text-white me-3">
+                                <i class="bi bi-person-check fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Active Accounts</h5>
+                                <h3 class="fw-bold" id="kpi_active_staff">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-danger text-white me-3">
+                                <i class="bi bi-person-slash fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Inactive Accounts</h5>
+                                <h3 class="fw-bold" id="kpi_inactive_staff">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-3">
+                    <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="icon-circle bg-info text-white me-3">
+                                <i class="bi bi-speedometer2 fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="card-title mb-1">Total Customers</h5>
+                                <h3 class="fw-bold" id="kpi_total_customers">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
 
         <div class="content">
@@ -92,7 +161,7 @@
                             <th>Mobile</th>
                             <th>Email</th>
                             <th>Username</th>
-                            <!-- <th>Created at</th> -->
+                            <th>Created at</th>
                             <th>Action</th> 
                         </tr>
                     </thead>
@@ -134,19 +203,19 @@
     <!-- Display -->
     <script>
         $(document).ready(function() {
-            const table = $('#staffTable').DataTable({
+            window.staffTable = $('#staffTable').DataTable({
                 ajax: {
-                    url: '../../api/admin/staff/fetchUserStaff.php',
+                    url: '/bsucart/api/admin/staff/fetchUserStaff.php',
                     dataSrc: ''
                 },
                 columns: [
-                    {data: 'user_id'},
-                    {data: 'staff_lastname'},
-                    {data: 'staff_firstname'},
-                    {data: 'staff_mobile'},
-                    {data: 'user_email'},
-                    {data: 'user_username'},
-                    // {data: 'created_at'},
+                    {data: 'user_id', orderable: false},
+                    {data: 'staff_lastname', orderable: false},
+                    {data: 'staff_firstname', orderable: false},
+                    {data: 'staff_mobile', orderable: false},
+                    {data: 'user_email', orderable: false},
+                    {data: 'user_username', orderable: false},
+                    {data: 'created_at'},
                     {
                         data: null,
                         orderable: false,
