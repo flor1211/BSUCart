@@ -263,7 +263,7 @@
                       <div class="order-header">
                           <div><strong><u>Order Code: <?=  htmlspecialchars($order['order_reference'])?></u></strong></div>
                           <div class="status-pill <?php
-                              $orderID = $order['order_id'];
+                              $orderRef = $order['order_reference'];
                               $status = $order['order_status'];
 
                               if ($status == "Approved"){
@@ -295,7 +295,7 @@
                       <?php endforeach; ?>
 
                       <div class="order-footer">
-                          <span><a style="text-decoration: none; color: black;" href="orderdetails.php?<?= $orderID ?>">View Details</a></span>
+                          <span><a style="text-decoration: none; color: black;" href="orderdetails.php?<?= $orderRef ?>">View Details</a></span>
                           <span style="font-weight: bold">Total: ₱<?= htmlspecialchars($order['total_amount'])?></span>
                       </div>
                   </div>
