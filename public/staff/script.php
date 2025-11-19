@@ -11,7 +11,6 @@ if ($mysqli->connect_error) {
     die(json_encode(["error" => "Connection failed: " . $mysqli->connect_error]));
 }
 
-// Initialize final response array
 $response = [];
 
 // 1. Top 5 Products by Quantity Sold
@@ -88,6 +87,5 @@ while ($row = $result->fetch_assoc()) {
 
 $response["weekly_sales"] = $weekly_sales;
 
-// Output the consolidated JSON
 echo json_encode($response);
 ?>

@@ -292,9 +292,9 @@
                         },
                             options: {
                                 responsive: true,
-                                maintainAspectRatio: false, // keep container size
+                                maintainAspectRatio: false, 
                                 layout: {
-                                    padding: 20 // prevents axes from going outside
+                                    padding: 20 
                                 },
                                 plugins: {
                                     legend: {
