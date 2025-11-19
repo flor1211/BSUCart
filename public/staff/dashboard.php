@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="../assets/css/staff/newstaff.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <style>
         .main-content {
@@ -39,6 +40,48 @@
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
+        }
+
+        .charts-wrapper {
+            width: 100%;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .chart-container {
+            flex: 1 1 400px;       /* allow charts to grow/shrink, min width 400px */
+            max-width: 600px;      /* optional: prevent them from getting too wide */
+            height: 300px;         /* fixed height */
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .chart-container h5 {
+            margin: 20px 0 0 0;    /* remove top margin, small bottom margin */
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .chart-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+
+        .top-charts {
+            flex-wrap: wrap;
+        }
+
+        .bottom-chart {
+            flex-wrap: nowrap;
         }
     </style>
 
@@ -188,11 +231,172 @@
                         </div>
                     </div>
 
-            </div>
+                </div>
+                <div class="charts-wrapper mt-4">
+                    <!-- Top Row -->
+                    <div class="top-charts d-flex flex-wrap justify-content-center gap-3 mb-4">
+                        <div class="chart-container">
+                            <h5 class="text-center">Top Selling Products</h5>
+                            <canvas id="myChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h5 class="text-center">Total Sales per Category</h5>
+                            <canvas id="PieChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="bottom-chart d-flex justify-content-center">
+                        <div class="chart-container">
+                            <h5 class="text-center">Weekly Total Sales per Category</h5>
+                            <canvas id="LineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+        </div>
         </div>
 
     </main>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Fetch data from your PHP endpoint
+            fetch('script.php')
+                .then(response => response.json())
+                .then(data => {
+
+                    // 1. Top Selling Products (Bar Chart)
+                    const topProductsLabels = data.top_products.labels;
+                    const topProductsData = data.top_products.data;
+
+                    new Chart(document.getElementById('myChart'), {
+                        type: 'bar',
+                        data: {
+                            labels: topProductsLabels,
+                            datasets: [{
+                                label: 'Top Selling Products',
+                                data: topProductsData,
+                                backgroundColor: [
+                                    'rgba(255, 99, 132, 0.2)',
+                                    'rgba(255, 159, 64, 0.2)',
+                                    'rgba(255, 205, 86, 0.2)',
+                                    'rgba(75, 192, 192, 0.2)',
+                                    'rgba(54, 162, 235, 0.2)'
+                                ],
+                                borderColor: [
+                                    'rgb(255, 99, 132)',
+                                    'rgb(255, 159, 64)',
+                                    'rgb(255, 205, 86)',
+                                    'rgb(75, 192, 192)',
+                                    'rgb(54, 162, 235)'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false, 
+                                layout: {
+                                    padding: 20 
+                                },
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            padding: 15  // space between legend and chart
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true
+                                    }
+                                },
+                            }
+                        });
+
+                    // 2. Sales by Category (Pie Chart)
+                    const categoryLabels = data.sales_per_category.labels;
+                    const categoryData = data.sales_per_category.data;
+
+                    new Chart(document.getElementById('PieChart'), {
+                        type: 'pie',
+                        data: {
+                            labels: categoryLabels,
+                            datasets: [{
+                                label: 'Sales by Category',
+                                data: categoryData,
+                                backgroundColor: [
+                                    'rgb(255, 99, 132)',
+                                    'rgb(54, 162, 235)',
+                                    'rgb(255, 205, 86)',
+                                    'rgb(75, 192, 192)',
+                                    'rgb(153, 102, 255)'
+                                ],
+                                hoverOffset: 4
+                            }]
+                        },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false, // keep container size
+                                layout: {
+                                    padding: 20 // prevents axes from going outside
+                                },    
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            padding: 15  // space between legend and chart
+                                        }
+                                    }
+                                },
+                            }
+                        });
+
+                    // 3. Weekly Sales (Line Chart)
+                    const weeklyLabels = data.weekly_sales.labels;
+                    const weeklyData = data.weekly_sales.data;
+
+                    new Chart(document.getElementById('LineChart'), {
+                        type: 'line',
+                        data: {
+                            labels: weeklyLabels,
+                            datasets: [{
+                                label: 'Weekly Sales',
+                                data: weeklyData,
+                                fill: false,
+                                borderColor: 'rgb(75, 192, 192)',
+                                tension: 0.1
+                            }]
+                        },
+                             options: {
+                                responsive: true,
+                                maintainAspectRatio: false, // keep container size
+                                layout: {
+                                    padding: 20 // prevents axes from going outside
+                                },
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            padding: 15  // space between legend and chart
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true
+                                    }
+                                },
+                            }
+                        });
+
+                })
+                .catch(error => console.error('Error fetching chart data:', error));
+
+        });
+    </script>
 
     <label for="sidebar-toggle" class="overlay"></label>
 
