@@ -44,9 +44,9 @@
             </a>
           </li>
           <li>
-            <a href="/bsucart/public/admin/orders/pendingOrders.php">
-              <span class="las la-envelope"></span>
-              Pending Orders
+            <a href="/bsucart/public/admin/transactions.php">
+              <span class="las la-shopping-cart"></span>
+              Transactions
             </a>
           </li>
           <!-- <li>
@@ -70,6 +70,23 @@
             <a href="/bsucart/public/admin/categories.php">
               <span class="las la-users"></span>
               All Categories
+            </a>
+          </li>
+        </ul>
+        <div class="menu-head">
+          <span>ACCOUNTS</span>
+        </div>
+        <ul>
+          <li>
+            <a href="/bsucart/public/admin/students.php">
+              <span class="las la-calendar"></span>
+              Students
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/admin/staff.php">
+              <span class="las la-users"></span>
+              Staff
             </a>
           </li>
         </ul>
@@ -97,13 +114,19 @@
           </li>
         </ul> -->
         <div class="menu-head">
-          <span>Reports</span>
+          <span>OTHERS</span>
         </div>
         <ul>
           <li>
             <a href="/bsucart/public/admin/reports.php">
               <span class="las la-shopping-cart"></span>
               Reports
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/admin/logs.php">
+              <span class="las la-shopping-cart"></span>
+              Logs
             </a>
           </li>
         </ul>

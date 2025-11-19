@@ -31,14 +31,10 @@
                 $_SESSION['loggedIn'] = true;
                 $_SESSION['user_fullname'] = $profile['data']['profile_firstname'] . " " . $profile['data']['profile_lastname'];
 
-                header("Location: ../../public/homepage.php");
-            }
-            else if ($result['user']['role'] === "staff"){
-
-                header("Location: ../../public/staff/dashboard.php");
-            } else if ($result['user']['role'] === "admin"){
-
-                header("Location: ../../public/admin/dashboard.php");
+                header("Location: /bsucart/public/homepage.php");
+            } else {
+                $_SESSION['message'] = "Invalid account credentials. Try again";
+                header("Location: /bsucart/public/signIn.php");
             }
 
         } else {
