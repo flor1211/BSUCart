@@ -202,7 +202,9 @@
     <label for="sidebar-toggle" class="overlay"></label>
 
     <!-- </?php include 'modal/manageOrder.php' ?> -->
+    <div id="viewOrderModalContainer"></div>
     <div id="actionModalContainer"></div>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -265,6 +267,9 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
+                                <button class="btn btn-sm btn-primary me-1 selectPickupDate" data-id="${row.order_reference}">
+                                    <i class="bi bi-calendar-check"></i> Pick Up Date
+                                </button>                        
                                 <button class="btn btn-sm btn-warning me-1 viewOrder" data-id="${row.order_reference}">
                                     <i class="bi bi-eye"></i> View More
                                 </button>
@@ -381,12 +386,34 @@
 
     </script>
 
+    <!-- Approve Order --> 
+    <script>
+        $(document).off('click', '.selectPickupDate').on('click', '.selectPickupDate', function() {
+            const orderRef = $(this).data('id');
+
+            $('#actionModalContainer').load('/bsucart/public/staff/modal/updatePickupInfo.php', {
+                order_reference: orderRef,
+
+            }, function() {
+                const modalEl = document.getElementById('setPickupModal');
+                if (!modalEl) return;
+
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
+
+                modalEl.addEventListener('hidden.bs.modal', function() {
+                    modalEl.remove();
+                }, { once: true });
+            });
+        });
+    </script>
+
     <!-- View Order --> 
     <script>
         $(document).on('click', '.viewOrder', function() {
             const orderID = $(this).data('id');
 
-            $.get('modal/manageOrder.php', { id: orderID }, function(modalHtml) {
+            $.get('/bsucart/public/staff/modal/manageOrder.php', { id: orderID }, function(modalHtml) {
                 $('#viewOrderModalContainer').html(modalHtml);
 
                 const modalEl = document.getElementById('viewOrderModal');

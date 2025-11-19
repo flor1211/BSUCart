@@ -232,3 +232,17 @@ done fixing DATA saves in Order Processing
     done
         staff order status pages
         to do: admin pages
+        to do: transactions table (refund process if online tapos cinancel)
+
+11/19
+    staff
+        to do: viewProduct (suggestion: use $_GET)
+    
+    admin
+        done:
+            display Transactions table (onsite and online)
+            to do:
+                KPI
+                view more
+
+        

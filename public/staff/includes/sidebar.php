@@ -104,6 +104,23 @@
             </a>
           </li>
         </ul>
+        <div class="menu-head">
+          <span>INVENTORY</span>
+        </div>
+        <ul>
+          <li>
+            <a href="/bsucart/public/staff/transactions.php">
+              <span class="las la-calendar"></span>
+              Transactions
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/staff/refunds.php">
+              <span class="las la-users"></span>
+              Refunds
+            </a>
+          </li>
+        </ul>
         <!-- <div class="menu-head">
           <span>USERS</span>
         </div>

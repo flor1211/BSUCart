@@ -293,7 +293,7 @@
 
         function loadCategories(callback) {
             const categorySelect = document.getElementById("editproductCategory");
-            fetch("../../api/admin/fetchCategories.php")
+            fetch("/bsucart/api/admin/fetchCategories.php")
                 .then(res => res.json())
                 .then(data => {
                     categorySelect.innerHTML = '';

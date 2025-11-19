@@ -1,3 +1,8 @@
+<?php
+    session_start();
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,12 +77,12 @@
   <?php include "includes/topnavbar.php" ?>
 
   <main>
-    <div class="container my-4 px-2">
+    <div class="container py-4 px-5">
 
     <div class="mb-4">
 
     <!-- BACK -->
-    <a href="orders.php" 
+    <a href="order.php" 
         class="d-inline-flex align-items-center"
         style="color:#6c757d; font-weight:500; font-size:0.95rem; text-decoration:none;">
             <i class="bi bi-chevron-left" style="font-size: 1.1rem; margin-top: 1px;"></i>
@@ -96,7 +101,7 @@
         <div class="col-lg-8">
 
             <!-- ORDER PRODUCTS -->
-            <div class="section-card mb-4 p-3 border rounded shadow-sm bg-white">
+            <div class="section-card mb-4 p-3 ">
 
                 <h5 class="fw-bold mb-3">Order No. 5602749</h5>
 
@@ -239,7 +244,7 @@
         <div class="col-lg-4">
 
             <!-- ORDER STATUS BOX -->
-            <div class="section-card mobile-stack mb-4">
+            <div class="section-card mobile-stack mb-4 ">
                 <h5 class="fw-bold mb-3">Order Status</h5>
                 <div class="text-center">
                     <i class="bi bi-box-seam" style="font-size:70px;"></i>

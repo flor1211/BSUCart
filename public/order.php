@@ -10,11 +10,18 @@
         exit();
     }
     require_once __DIR__ . '/../config/helpers.php';
+    require_once __DIR__ . '/../controllers/UserController.php';
     require_once __DIR__ . '/../controllers/OrderController.php';
+    
+    $userController = new UserController();
 
     $userID = $_SESSION['user_id'];
+
+    $profile = $userController->fetchUserProfile($userID);
+
     $orderController = new OrderController();
     $orders = $orderController->fetchUserOrders($userID);
+
 ?>
 
 <!DOCTYPE html>
@@ -33,6 +40,76 @@
       margin: 0;
     }
     
+    main { padding: 30px 0; }
+    .navbar { background: #b10000; }
+    .navbar-brand { font-weight: 700; font-size: 1.4rem; }
+    .navbar .nav-link { color: #fff !important; font-weight: 500; }
+    .section-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-card h5 {
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+    }
+    .section-card h5 i { font-size: 3.3rem; color: #b10000; }
+    .form-control {
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      width: 100%;
+      max-width: 100%;
+    }
+    .section-card.account-section { padding: 30px; }
+    .section-card.account-section form {
+      padding: 50px;              
+      background: #fff;
+      border: 1px solid #fff;
+      border-radius: 8px;
+    }
+    .section-card.account-section label {
+      display: block;
+      font-weight: 500;
+      margin: 12px 0 5px;
+    }
+    .section-card.account-section .form-control {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .profile-header {
+      justify-content: space-between;
+      align-items: center;
+      display: flex;
+      padding: 12px 16px;
+      background: #fff;
+      border-bottom: 1px solid #ccc;
+      position: relative;
+    }
+    .profile-header strong {
+      font-weight: 600;
+      background: #fff;
+      padding: 0 6px;
+      position: relative;
+      top: 4px;
+    }
+
+    .profile-item form label.form-label {
+      font-weight: 400 !important;
+      font-size: 0.9rem;
+    }
     .order-box, .profile-box {
       border: 1px solid #999;
       border-radius: 8px;
@@ -218,7 +295,7 @@
                       <?php endforeach; ?>
 
                       <div class="order-footer">
-                          <span><a style="text-decoration: none; color: black;" href="order.php?<?= $orderID ?>">View Details</a></span>
+                          <span><a style="text-decoration: none; color: black;" href="orderdetails.php?<?= $orderID ?>">View Details</a></span>
                           <span style="font-weight: bold">Total: ₱<?= htmlspecialchars($order['total_amount'])?></span>
                       </div>
                   </div>
@@ -227,7 +304,7 @@
               <div class="order-box text-center py-5">
                   <i class="bi bi-cart-x" style="font-size: 3rem; color: #ccc;"></i>
                   <p class="mt-3 mb-0" style="color: #555;">You have no orders yet.</p>
-                  <a href="shop.php" class="btn btn-primary mt-2">Start Shopping</a>
+                  <a href="products.php" class="btn btn-danger mt-2">Start Shopping</a>
               </div>
           <?php endif; ?>
       </div>

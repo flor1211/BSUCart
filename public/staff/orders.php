@@ -251,7 +251,7 @@
                             <th>Order Reference</th>
                             <th>Name</th>
                             <th>Status</th>
-                            <th>Payment Type</th>
+                            <th>Payment</th>
                             <th>Amount</th>
                             <th>Items</th>
                             <th>Order Date</th>
@@ -268,6 +268,8 @@
 
     <!-- </?php include 'modal/manageOrder.php' ?> -->
     <div id="viewOrderModalContainer"></div>
+
+    <?php include "modal/editProduct.php" ?>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -429,98 +431,98 @@
     </script>
 
     <!-- KPI -->
-        <script>
+    <script>
 
-            function animateCount(element, start, end, duration = 300) {
-                const range = end - start;
-                let startTime = null;
+        function animateCount(element, start, end, duration = 300) {
+            const range = end - start;
+            let startTime = null;
 
-                function step(timestamp) {
-                    if (!startTime) startTime = timestamp;
-                    const progress = Math.min((timestamp - startTime) / duration, 1);
-                    const value = Math.floor(progress * range + start);
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * range + start);
 
-                    element.textContent = value.toLocaleString();
+                element.textContent = value.toLocaleString();
 
-                    if (progress < 1) {
-                        requestAnimationFrame(step);
-                    }
+                if (progress < 1) {
+                    requestAnimationFrame(step);
                 }
-
-                requestAnimationFrame(step);
             }
 
-            function updateStatusCount(){
+            requestAnimationFrame(step);
+        }
 
-                const table = window.ordersTable;
-                const data = table.rows().data();
+        function updateStatusCount(){
 
-                // Count orders per status
-                let statusCounts = {
-                    "Pending": 0,
-                    "Approved": 0,
-                    "Ready to Pick Up": 0,
-                    "Completed": 0,
-                    "Rejected": 0,
-                    "Cancelled": 0
-                };
+            const table = window.ordersTable;
+            const data = table.rows().data();
 
-                for (let i = 0; i < data.length; i++) {
-                    let status = data[i].order_status;
+            // Count orders per status
+            let statusCounts = {
+                "Pending": 0,
+                "Approved": 0,
+                "Ready to Pick Up": 0,
+                "Completed": 0,
+                "Rejected": 0,
+                "Cancelled": 0
+            };
 
-                    if (statusCounts[status] !== undefined) {
-                        statusCounts[status]++;
-                    }
+            for (let i = 0; i < data.length; i++) {
+                let status = data[i].order_status;
+
+                if (statusCounts[status] !== undefined) {
+                    statusCounts[status]++;
                 }
-
-                // Update KPI per status
-                document.getElementById("totalPending").textContent = statusCounts["Pending"];
-                document.getElementById("totalApproved").textContent = statusCounts["Approved"];
-                document.getElementById("totalReady").textContent = statusCounts["Ready to Pick Up"];
-                document.getElementById("totalClaimed").textContent = statusCounts["Completed"]; 
-                document.getElementById("totalRejected").textContent = statusCounts["Rejected"];
-                document.getElementById("totalCancelled").textContent = statusCounts["Cancelled"];
-
             }
 
-            function updateKPI() {
-                const table = window.ordersTable;
-                const data = table.rows({ filter: 'applied' }).data();
+            // Update KPI per status
+            document.getElementById("totalPending").textContent = statusCounts["Pending"];
+            document.getElementById("totalApproved").textContent = statusCounts["Approved"];
+            document.getElementById("totalReady").textContent = statusCounts["Ready to Pick Up"];
+            document.getElementById("totalClaimed").textContent = statusCounts["Completed"]; 
+            document.getElementById("totalRejected").textContent = statusCounts["Rejected"];
+            document.getElementById("totalCancelled").textContent = statusCounts["Cancelled"];
 
-                let totalOrders = data.length;
-                let totalRevenue = 0;
-                let totalItems = 0;
-                let customers = new Set();
+        }
 
-                for (let i = 0; i < data.length; i++) {
-                    let row = data[i];
+        function updateKPI() {
+            const table = window.ordersTable;
+            const data = table.rows({ filter: 'applied' }).data();
 
-                    totalRevenue += parseFloat(row.total_amount);
+            let totalOrders = data.length;
+            let totalRevenue = 0;
+            let totalItems = 0;
+            let customers = new Set();
 
-                    if (row.items) {
-                        totalItems += parseInt(row.items);
-                    }
+            for (let i = 0; i < data.length; i++) {
+                let row = data[i];
 
-                    customers.add(row.fullname);
+                totalRevenue += parseFloat(row.total_amount);
+
+                if (row.items) {
+                    totalItems += parseInt(row.items);
                 }
 
-                const elOrders = document.getElementById("kpi_total_orders");
-                const elRevenue = document.getElementById("kpi_total_revenue");
-                const elItems = document.getElementById("kpi_total_items");
-                const elCustomers = document.getElementById("kpi_total_customers");
-
-                animateCount(elOrders, parseInt(elOrders.textContent.replace(/[^0-9]/g, "")), totalOrders);
-                animateCount(elRevenue, parseInt(elRevenue.textContent.replace(/[^0-9]/g, "")), totalRevenue);
-                animateCount(elItems, parseInt(elItems.textContent.replace(/[^0-9]/g, "")), totalItems);
-                animateCount(elCustomers, parseInt(elCustomers.textContent.replace(/[^0-9]/g, "")), customers.size);
-
-                setTimeout(() => {
-                    elRevenue.textContent = "₱" + totalRevenue.toLocaleString();
-                }, 500);
+                customers.add(row.fullname);
             }
 
-   
-        </script>
+            const elOrders = document.getElementById("kpi_total_orders");
+            const elRevenue = document.getElementById("kpi_total_revenue");
+            const elItems = document.getElementById("kpi_total_items");
+            const elCustomers = document.getElementById("kpi_total_customers");
+
+            animateCount(elOrders, parseInt(elOrders.textContent.replace(/[^0-9]/g, "")), totalOrders);
+            animateCount(elRevenue, parseInt(elRevenue.textContent.replace(/[^0-9]/g, "")), totalRevenue);
+            animateCount(elItems, parseInt(elItems.textContent.replace(/[^0-9]/g, "")), totalItems);
+            animateCount(elCustomers, parseInt(elCustomers.textContent.replace(/[^0-9]/g, "")), customers.size);
+
+            setTimeout(() => {
+                elRevenue.textContent = "₱" + totalRevenue.toLocaleString();
+            }, 500);
+        }
+
+
+    </script>
 
     <!-- View Order --> 
     <script>
