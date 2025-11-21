@@ -30,7 +30,7 @@
                 <?php echo htmlspecialchars($_SESSION['user_fullname'] ?? 'Student'); ?>
               </li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="./account.php"><i class="bi bi-bag"></i> My Orders</a></li>
+              <li><a class="dropdown-item" href="./orders.php"><i class="bi bi-bag"></i> My Orders</a></li>
               <li><a class="dropdown-item" href="./account.php"><i class="bi bi-person"></i> My Profile</a></li>
               <li><a class="dropdown-item" href="./settings.php"><i class="bi bi-gear"></i> Settings</a></li>
               <li><hr class="dropdown-divider"></li>
