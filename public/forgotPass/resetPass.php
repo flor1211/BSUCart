@@ -1,5 +1,5 @@
 <?php
-
+  /*
   session_start();
 
     if (!isset($_SESSION['forgotPassPAGE']) == true) {
@@ -11,7 +11,7 @@
   echo "<pre>";
   print_r($_SESSION);
   echo "</pre>";
-
+  */
 ?>
 
 <!DOCTYPE html>
@@ -28,20 +28,100 @@
     <link rel="stylesheet" href="../assets/css/signstyles.css">
 
     <style>
-        main {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          min-height: calc(100vh - 120px); 
+        body{
+            font-family: 'Nunito Sans', sans-serif;
+            background-color: #fff;
         }
 
-          .main-container {
-          background: #fff;
-          padding: 40px;
-          border-radius: 10px;
-          width: 500px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        a {
+            text-decoration: none;
+            color: rgb(220, 53, 680);
+            transition: color 0.3s ease;
         }
+
+        a:hover {
+            text-decoration: underline;
+            color: rgb(220, 53, 680);
+        }
+
+        .btn {
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .btn i {
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        .btn-custom {
+            background-color: rgb(220, 53, 68);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background-color: rgb(200, 47, 61);
+            color: #fff;
+        }
+
+        .btn-outline-custom {
+            color: rgb(220, 53, 68);
+            border: 2px solid rgb(220, 53, 68);
+            background-color: #fff;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: rgba(220, 53, 68, 0.1);
+            color: rgb(190, 43, 60);
+            border-color: rgb(190, 43, 60);
+        }
+
+        .bg-holder {
+            position: absolute;
+            width: 100%;
+            min-height: 100%;
+            top: 0;
+            left: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .divider-content-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 0 0.5rem;
+            background-color: #fff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #999;
+        }
+
+        .divider {
+            margin: 2rem 0;
+        }
+
+        .input-group-text {
+            background-color: #f8f9fa;
+            border-right: 0;
+            color: #555;
+        }
+
+        .form-control:focus {
+            border-color: rgb(220, 53, 68);
+            box-shadow: 0 0 0 0.1rem rgba(220, 53, 68, 0.25);
+        }
+
+        .text-center.mb-5 h3 {
+            font-size: 1.8rem;
+            color: rgb(220, 53, 68);
+        }
+
 
     </style>
 
@@ -67,35 +147,61 @@
         </div>
     </nav>
 
-    <main>
-        <div class="main-container d-flex flex-column justify-content-center align-items-center m-3">
-            <h2 class="mb-3 text-center">New Password</h2>
+    <div class="row vh-100 g-0">
 
-            <form id="resetPasswordForm" method="POST" class="w-100 m-3">
-
-              <div class="input-group mb-3">
-                <input type="password" class="form-control" placeholder="Enter New Password" name="newpassword" id="newPassword" required>
-                <span class="input-group-text" id="toggleNewPassword" style="cursor: pointer;">
-                  <i class="bi bi-eye" id="toggleNewIcon"></i>
-                </span>
-              </div>
-
-              <div class="input-group mb-4">
-                <input type="password" class="form-control" placeholder="Confirm Password" name="confirmpassword" id="confirmPassword" required>
-                <span class="input-group-text" id="toggleConfirmPassword" style="cursor: pointer;">
-                  <i class="bi bi-eye" id="toggleConfirmIcon"></i>
-                </span>
-              </div>
-
-              <button type="submit" id="resetBtn" class="btn btn-danger w-100 mb-2">Save Password</button>
-
-            </form>
-
-            <p id="resetPasswordError" style="color: red"></p>
-
-
+        <!-- Left Image Section -->
+        <div class="col-lg-6 position-relative d-none d-lg-block">
+            <div class="bg-holder" style="background-image:url('/BSUCart/public/assets/images/LovelyRunner.jpg')"></div>
         </div>
-    </main>
+
+        <!-- Reset Password Form Section -->
+        <div class="col-lg-6">
+            <div class="row align-items-center justify-content-center h-100 g-0 px-4 px-sm-0">
+                <div class="col col-sm-6 col-lg-7 col-xl-6">
+
+                    <div class="text-center mb-5">
+                        <h3 class="fw-bold">New Password</h3>
+                        <p class="text-secondary">Set a new password for your account.</p>
+                    </div>
+
+                    <form id="resetPasswordForm" method="POST">
+
+                        <!-- New Password -->
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" class="form-control form-control-lg fs-6"
+                                  placeholder="Enter New Password"
+                                  name="newpassword" id="newPassword" required>
+                            <span class="input-group-text" id="toggleNewPassword" style="cursor:pointer;">
+                                <i class="bi bi-eye" id="toggleNewIcon"></i>
+                            </span>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="input-group mb-4">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" class="form-control form-control-lg fs-6"
+                                  placeholder="Confirm Password"
+                                  name="confirmpassword" id="confirmPassword" required>
+                            <span class="input-group-text" id="toggleConfirmPassword" style="cursor:pointer;">
+                                <i class="bi bi-eye" id="toggleConfirmIcon"></i>
+                            </span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="resetBtn" class="btn btn-danger w-100 mb-2">
+                            Save Password
+                        </button>
+
+                        <p id="resetPasswordError" class="text-center mt-2" style="color: red;"></p>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
 
     <!-- FOOTER -->
     <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
