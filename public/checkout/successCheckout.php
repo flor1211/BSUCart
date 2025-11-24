@@ -70,7 +70,7 @@
 
             </div>
 
-            <a href="../account.php" class="btn btn-outline-danger">Go to My Orders</a>
+            <a href="../orders.php" class="btn btn-outline-danger">Go to My Orders</a>
         </div>
     </div>
 
