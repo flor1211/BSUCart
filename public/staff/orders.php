@@ -1,3 +1,8 @@
+<?php
+    session_start();
+    
+    include "includes/session.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -100,20 +105,7 @@
     <!-- Sidebar -->
     <?php include "includes/sidebar.php" ?>
 
-    <header>
-        <div class="menu-toggle">
-            <label for="sidebar-toggle">
-                <i class="bi bi-list"></i>
-            </label>
-        </div>
-
-        <div class="header-icons">
-            <i class="bi bi-search"></i>
-            <i class="bi bi-bookmark"></i>
-            <i class="bi bi-envelope"></i>
-        </div>
-    </header>
-
+    <?php include 'includes/header.php'; ?>
 
     <main class="main-content">
         <div class="content">
@@ -122,8 +114,8 @@
             <div class="container-fluid py-3">
                 <div class="row g-3 mb-4">
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
+                        <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
                             <div class="card-body d-flex align-items-center">
                                 <div class="icon-circle bg-primary text-white me-3">
                                     <i class="bi bi-cart3 fs-3"></i>
@@ -137,8 +129,8 @@
                         </div>
                     </div>
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
+                        <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
                             <div class="card-body d-flex align-items-center">
                                 <div class="icon-circle bg-success text-white me-3">
                                     <i class="bi bi-currency-dollar fs-3"></i>
@@ -152,8 +144,8 @@
                         </div>
                     </div>
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
+                        <div class="card shadow border-0 rounded-start border-start border-warning border-start-thick">
                             <div class="card-body d-flex align-items-center">
                                 <div class="icon-circle bg-warning text-dark me-3">
                                     <i class="bi bi-people fs-3"></i>
@@ -167,8 +159,8 @@
                         </div>
                     </div>
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
+                        <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
                             <div class="card-body d-flex align-items-center">
                                 <div class="icon-circle bg-info text-white me-3">
                                     <i class="bi bi-speedometer2 fs-3"></i>
@@ -244,21 +236,23 @@
             </div>
             
             <div class="container-fluid px-1 py-2">
-                <table id="ordersTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                    <thead class="table-dark">
-                        <tr>
-                            <!-- <th>ID</th> -->
-                            <th>Order Reference</th>
-                            <th>Name</th>
-                            <th>Status</th>
-                            <th>Payment</th>
-                            <th>Amount</th>
-                            <th>Items</th>
-                            <th>Order Date</th>
-                            <th>Actions</th> 
-                        </tr>
-                    </thead>
-                </table>
+                <div class="table-responsive">
+                    <table id="ordersTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                        <thead class="table-dark">
+                            <tr>
+                                <!-- <th>ID</th> -->
+                                <th>Order Reference</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Payment</th>
+                                <th>Amount</th>
+                                <th>Items</th>
+                                <th>Order Date</th>
+                                <th>Actions</th> 
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
             </div>
 
         </div>
@@ -269,7 +263,7 @@
     <!-- </?php include 'modal/manageOrder.php' ?> -->
     <div id="viewOrderModalContainer"></div>
 
-    <?php include "modal/editProduct.php" ?>
+    <!-- </?php include "modal/editProduct.php" ?> -->
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -282,6 +276,11 @@
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
 
+    <!-- DataTables Responsive JS -->
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
+
     <!-- File generators -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
@@ -291,6 +290,7 @@
 
         $(document).ready(function() {
             window.ordersTable = $('#ordersTable').DataTable({
+                responsive: true,
                 ajax: {
                     url: '../../api/admin/fetchAdminOrders.php',
                     dataSrc: ''
@@ -298,10 +298,11 @@
                 order: [5, 'desc'],
                 columns: [
                     // {data: 'order_id'},
-                    {data: 'order_reference', orderable: false},
-                    {data: 'fullname', orderable: false},
+                    {data: 'order_reference', orderable: false, responsivePriority: 1},
+                    {data: 'fullname', orderable: false, responsivePriority: 3},
                     {
                         data: 'order_status',
+                        responsivePriority: 4,
                         render: function(data, type, row) {
                             let badgeClass = '';
                             switch (data) {
@@ -331,6 +332,7 @@
                     },
                     {
                         data: 'type',
+                        responsivePriority: 5,
                         render: function(data, type, row) {
                             const formatted = data.charAt(0).toUpperCase() + data.slice(1).toLowerCase();
                             let badgeClass = '';
@@ -347,13 +349,14 @@
                             return `<span class="badge rounded-pill ${badgeClass}">${formatted}</span>`;
                         }
                     },
-                    {data: 'total_amount'},
-                    {data: 'items'},
-                    {data: 'created_at'},
+                    {data: 'total_amount', responsivePriority: 6},
+                    {data: 'items', responsivePriority: 7},
+                    {data: 'created_at', responsivePriority: 8},
                     {
                         data: null,
                         orderable: false,
                         searchable: false,
+                        responsivePriority: 2,
                         render: function(data, type, row) {
                             return `
                                 <button class="btn btn-sm btn-warning me-1 viewOrder" data-id="${row.order_reference}">

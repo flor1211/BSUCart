@@ -28,7 +28,7 @@
     <div class="modal fade" id="viewOrderModal" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-labelledby="viewOrderModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content">
-                <div class="modal-header">
+                <div class="modal-header bg-danger text-white">
                     <h5 class="modal-title" id="viewOrderModalLabel">View Order</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -245,7 +245,7 @@
                     </div>
 
                     <!-- Student & Order Info Cards -->
-                    <div class="row g-3 mb-3">
+                    <div class="row g-2 mb-2">
                         <!-- Student Info -->
                         <div class="col-12 col-xl-4">
                             <div class="card shadow-sm h-100">

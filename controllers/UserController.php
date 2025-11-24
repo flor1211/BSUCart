@@ -20,6 +20,26 @@
             return ['success' => true, 'data' => $profile];
         }
 
+        public function fetchStaffProfile($userID){
+            $profile = $this->userModel->getStaffProfile($userID);
+
+            if (!$profile) {
+                return ['success' => false, 'message' => 'User profile not found.'];
+            }
+
+            return ['success' => true, 'data' => $profile];
+        }
+
+        public function fetchAdminProfile($userID){
+            $profile = $this->userModel->getAdminProfile($userID);
+
+            if (!$profile) {
+                return ['success' => false, 'message' => 'User profile not found.'];
+            }
+
+            return ['success' => true, 'data' => $profile];
+        }
+
         public function fetchUserStudents(){
             $students = $this->userModel->getUserStudents();
 

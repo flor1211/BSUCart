@@ -29,10 +29,11 @@
     // echo "<pre>";
         $payments = $data['payments'];
         usort($payments, fn($a, $b) =>
-            $b['attributes']['created_at'] <=> $a['attributes']['created_at']
+            $b['attributes']['created_at'] <=> $a['attributes']['created_at'],
         );
         $latest = $payments[0];
         $status = $latest['attributes']['status'] . "\n";
+        $sourceType = $latest['attributes']['source']['type'] ?? 'unknown';
         $paymentId = $latest['id'];
         
         $payment = $latest['attributes'];
@@ -47,6 +48,7 @@
         $data = [
             "order_reference" => $payment['metadata']['order_reference'],
             "transaction_id" => $paymentId,
+            "type" => $sourceType,
             "amount" => $payment['amount'] / 100,
             "fee" => $payment['fee'] / 100,
             "net_amount" => $payment['net_amount'] / 100,
@@ -56,18 +58,32 @@
 
         ];
         // print_r($payment);
-        // print_r($data);
-    // echo "</pre>";
+    // echo json_encode([
+    //     'success' => true,
+    //     'data' => $data
+    // ]);
 
+    // exit();
 
     // Update Payment Info
     $result = $paymentController->saveOnlinePayment($data);
 
     if (!$result['success']){
+    
         $_SESSION['message'] = $result['message'];
+        $orderController = new OrderController(); 
+
+        if ($payment['status'] == 'paid') {
+            $_SESSION['message'] = "Order failed. Contact support for assistance if you have been charged.";
+            $orderController->cancelPaidOrder($payment['metadata']['order_reference'], "Payment failed");
+        } else {
+            // Cancel Order
+            $orderController->cancelOrder($payment['metadata']['order_reference'], "Payment failed");
+        }
+
 
         echo json_encode([
-            'success' => false,
+            'success' => false, 
             'redirect' => '../../public/checkout/failedCheckout.php'
         ]);
         exit();

@@ -35,6 +35,27 @@
     
         if ($result['success']){
 
+            echo "<script>
+                    let timerInterval;
+                    Swal.fire({
+                    title: 'Verification',
+                    html: '" . $result['message'] ."',
+                    timer: 2000,
+                    timerProgressBar: true,
+                    didOpen: () => {
+                        Swal.showLoading();
+                        const timer = Swal.getPopup().querySelector('b');
+                        timerInterval = setInterval(() => {
+                        timer.textContent = `${Swal.getTimerLeft()}`;
+                        }, 100);
+                    },
+                    willClose: () => {
+                        clearInterval(timerInterval);
+                    }
+                    });
+            
+            </script>";
+
             session_destroy();
             session_start();
             $_SESSION['message'] = $result['message'];

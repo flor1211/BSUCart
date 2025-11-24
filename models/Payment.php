@@ -35,6 +35,24 @@
             }
         }
 
+        public function refundPayment($orderID, $amount, $method, $referenceNo) {
+            try {
+                $stmt = $this->conn->prepare("CALL refundPayment(:orderID, :amount, :method, :referenceNo)");
+                $stmt->bindParam(':orderID', $orderID, PDO::PARAM_INT);
+                $stmt->bindParam(':amount', $amount);
+                $stmt->bindParam(':method', $method, PDO::PARAM_STR);
+                $stmt->bindParam(':referenceNo', $referenceNo, PDO::PARAM_STR);
+
+                $stmt->execute();
+                $stmt->closeCursor();
+
+                return ['success' => true, 'message' => 'Refund recorded successfully.'];
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                return ['success' => false, 'message' => 'Failed to record refund.'];
+            }
+        }
+
 
     }
 

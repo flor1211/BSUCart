@@ -2,7 +2,7 @@
 
     session_start();
     
-    // include "includes/session.php";
+    include "includes/session.php";
 
 ?>
 
@@ -221,6 +221,9 @@
     
     <label for="sidebar-toggle" class="overlay"></label>
 
+    <div id="viewModalContainer"></div>
+    <div id="actionModalContainer"></div>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -233,6 +236,10 @@
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
 
+    <!-- DataTables Responsive JS -->
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
     <!-- File generators -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
@@ -242,6 +249,7 @@
     <script>
         $(document).ready(function() {
             window.OnlinePaymentTable = $('#OnlinePaymentTable').DataTable({
+                responsive: true,
                 ajax: {
                     url: '/bsucart/api/admin/fetchAdminOnlineTransactions.php',
                     dataSrc: 'data'
@@ -249,17 +257,20 @@
                 order: [6, 'desc'],
                 columns: [
                     // {data: 'order_id'},
-                    {data: 'order_reference', orderable: false},
-                    {data: 'transaction_id', orderable: false,
+                    {data: 'order_reference', orderable: false, responsivePriority: 1},
+                    {data: 'transaction_id', orderable: false, responsivePriority: 5,
                         render: function (data) {
                             return data ? data : "-";
                         }
                     },
                     {
-                        data: 'status',
+                        data: 'status', responsivePriority: 3,
                         render: function(data, type, row) {
                             let badgeClass = '';
                             switch (data) {
+                                case 'Refunded':
+                                    badgeClass = 'bg-primary text-white';
+                                    break;
                                 case 'Pending':
                                     badgeClass = 'bg-warning text-dark';
                                     break;
@@ -276,7 +287,7 @@
                         }
                     },
                     {
-                        data: 'amount',
+                        data: 'amount', responsivePriority: 4,
                         render: function (data) {
                             const value = parseFloat(data) || 0;
                             return `₱${value.toFixed(2)}`;
@@ -284,7 +295,7 @@
 
                     },
                     {
-                        data: 'fee',
+                        data: 'fee', responsivePriority: 6,
                         render: function (data) {
                             const value = parseFloat(data) || 0;
                             return `₱${value.toFixed(2)}`;
@@ -292,14 +303,14 @@
 
                     },
                     {
-                        data: 'net_amount',
+                        data: 'net_amount', responsivePriority: 7,
                         render: function (data) {
                             const value = parseFloat(data) || 0;
                             return `₱${value.toFixed(2)}`;
                         }
 
                     },
-                    {data: 'paid_at',
+                    {data: 'paid_at', responsivePriority: 8,
                         render: function (data) {
                             return data ? data : "-";
                         }
@@ -308,9 +319,10 @@
                         data: null,
                         orderable: false,
                         searchable: false,
+                        responsivePriority: 2,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-warning me-1 viewOrder" data-id="${row.order_reference}">
+                                <button class="btn btn-sm btn-warning me-1 viewTransaction" data-id="${row.order_reference}">
                                     <i class="bi bi-eye"></i> View More
                                 </button>
                             `;
@@ -347,6 +359,7 @@
                     <option value="Pending">Pending</option>
                     <option value="Success">Success</option>
                     <option value="Failed">Failed</option>
+                    <option value="Refunded">Refunded</option>
                 </select>
             `;
             $('div.onlinestatusFilter').html(dropdown);
@@ -372,16 +385,20 @@
     <script>
         $(document).ready(function() {
             window.OnsitePaymentTable = $('#OnsitePaymentTable').DataTable({
+                responsive: true,
                 ajax: {
                     url: '/bsucart/api/admin/fetchAdminOnsiteTransactions.php',
-                    dataSrc: 'data'
+                    dataSrc: 'data',
+                    
+                    
                 },
                 order: [4, 'desc'],
                 columns: [
                     // {data: 'order_id'},
-                    {data: 'order_reference', orderable: false},
+                    {data: 'order_reference', orderable: false, responsivePriority: 1},
                     {
                         data: 'status',
+                        responsivePriority: 2,
                         render: function(data, type, row) {
                             let badgeClass = '';
                             switch (data) {
@@ -402,13 +419,14 @@
                     },
                     {
                         data: 'amount',
+                        responsivePriority: 4,
                         render: function (data) {
                             const value = parseFloat(data) || 0;
                             return `₱${value.toFixed(2)}`;
                         }
 
                     },
-                    {data: 'paid_at',
+                    {data: 'paid_at', responsivePriority: 5,
                         render: function (data) {
                             return data ? data : "-";
                         }
@@ -417,6 +435,7 @@
                         data: null,
                         orderable: false,
                         searchable: false,
+                        responsivePriority: 3,
                         render: function(data, type, row) {
                             return `
                                 <button class="btn btn-sm btn-warning me-1 viewOrder" data-id="${row.order_reference}">
@@ -479,6 +498,31 @@
 
     <!-- KPI -->
 
+    <!-- View Transaction Modal -->
+
+    <script>
+        $(document).on('click', '.viewTransaction', function() {
+            const orderRef = $(this).data('id');
+
+            $.get('/bsucart/public/admin/modal/viewTransactions.php', { order_reference: orderRef }, function(modalHtml) {
+                $('#viewModalContainer').html(modalHtml);
+
+                const modalEl = document.getElementById('viewTransactionModal');
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
+
+                $(modalEl).on('hidden.bs.modal', function() {
+                    $(this).remove();
+
+                    $('.modal-backdrop').remove();
+
+                    $('#actionModalContainer').empty();
+                });
+            }).fail(function() {
+                alert('Failed to load modal.');
+            });
+        });
+    </script>
         
 </body>
 </html>

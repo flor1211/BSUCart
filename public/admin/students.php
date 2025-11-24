@@ -1,7 +1,7 @@
 <?php
     session_start();
 
-    // include 'includes/auth.php';
+    include "includes/session.php";
 
 ?>
 
@@ -42,6 +42,14 @@
             box-shadow: 0 0 10px rgba(0,0,0,0.05);
         }
 
+        .status-line {
+            height: 4px;
+            background-color: #dee2e6;
+            flex-grow: 1;
+            max-width: 80px;
+            min-width: 30px;
+            align-self: center;
+        }
 
         .border-start-thick {
             border-left-width: 5px !important;
@@ -86,32 +94,32 @@
         </div>
 
         <!-- KPI -->
-        <div class="container-fluid py-4">
-            <div class="row g-3">
+        <div class="container-fluid py-3">
+            <div class="row g-3 mb-1">
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
+                    <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-success text-white me-3">
-                                <i class="bi bi-person fs-3"></i>
+                            <div class="icon-circle bg-primary text-white me-3">
+                                <i class="bi bi-cart3 fs-3"></i>
                             </div>
                             <div>
-                                <h5 class="card-title mb-1">Total Students</h5>
-                                <h3 class="fw-bold" id="kpi_total_students">0</h3>
+                                <h5 class="card-title mb-1">Total Accounts</h5>
+                                <h3 class="fw-bold" id="kpi_total_accounts">0</h3>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                    <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-primary text-white me-3">
-                                <i class="bi bi-person-check fs-3"></i>
+                            <div class="icon-circle bg-success text-white me-3">
+                                <i class="bi bi-currency-dollar fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Active Accounts</h5>
-                                <h3 class="fw-bold" id="kpi_active_students">0</h3>
+                                <h3 class="fw-bold" id="kpi_total_active">0</h3>
                             </div>
                         </div>
                     </div>
@@ -121,18 +129,18 @@
                     <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
                             <div class="icon-circle bg-danger text-white me-3">
-                                <i class="bi bi-person-slash fs-3"></i>
+                                <i class="bi bi-people fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Inactive Accounts</h5>
-                                <h3 class="fw-bold" id="kpi_inactive_students">0</h3>
+                                <h3 class="fw-bold" id="kpi_total_inactive">0</h3>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-sm-6 col-md-3">
-                    <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                <!-- <div class="col-sm-6 col-md-3">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
                         <div class="card-body d-flex align-items-center">
                             <div class="icon-circle bg-info text-white me-3">
                                 <i class="bi bi-speedometer2 fs-3"></i>
@@ -140,31 +148,34 @@
                             <div>
                                 <h5 class="card-title mb-1">Total Customers</h5>
                                 <h3 class="fw-bold" id="kpi_total_customers">0</h3>
+                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
             </div>
-
         </div>
 
         <div class="content">
             <div class="container-fluid p-4">
-                <table id="studentsTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <th>Lastname</th>
-                            <th>Firstname</th>
-                            <th>SR Code</th>
-                            <th>Email</th>
-                            <th>Mobile</th>
-                            <!-- <th>Created at</th> -->
-                            <th>Action</th> 
-                        </tr>
-                    </thead>
-                </table>
+                <div class="table-responsive">
+                    <table id="studentsTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Lastname</th>
+                                <th>Firstname</th>
+                                <th>SR Code</th>
+                                <th>Email</th>
+                                <th>Mobile</th>
+                                <th>Status</th>
+                                <!-- <th>Created at</th> -->
+                                <th>Action</th> 
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
             </div>
         </div>
 
@@ -177,7 +188,9 @@
 
     <!-- Modals -->
     <!-- </?php include "modal/manageCategory.php" ?> -->
-
+    <div id="viewAccountModalContainer"></div>
+    
+    <div id="actionAccountModalContainer"></div>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -202,18 +215,40 @@
     <!-- Display -->
     <script>
         $(document).ready(function() {
-            const table = $('#studentsTable').DataTable({
+            window.studentTable = $('#studentsTable').DataTable({
                 ajax: {
                     url: '../../api/admin/fetchUserStudents.php',
                     dataSrc: ''
                 },
                 columns: [
                     {data: 'user_id'},
-                    {data: 'profile_lastname'},
-                    {data: 'profile_firstname'},
-                    {data: 'profile_srcode'},
-                    {data: 'user_email'},
-                    {data: 'profile_number'},
+                    {data: 'profile_lastname', orderable: false},
+                    {data: 'profile_firstname', orderable: false},
+                    {data: 'profile_srcode', orderable: false},
+                    {data: 'user_email', orderable: false},
+                    {data: 'profile_number', orderable: false},
+                    {
+                        data: 'status',
+                        render: function(data, type, row) {
+                            let badgeClass = '';
+                            let status = (data == 1) ? 'Active' : 'Inactive';
+
+                            switch (data) {
+                                case '0':
+                                case 0:
+                                    badgeClass = 'bg-danger';
+                                    break;
+                                case '1':
+                                case 1:
+                                    badgeClass = 'bg-success';
+                                    break;
+                                default:
+                                    badgeClass = 'bg-secondary';
+                            }
+
+                            return `<span class="badge rounded-pill ${badgeClass}">${status}</span>`;
+                        }
+                    },
                     // {data: 'created_at'},
                     {
                         data: null,
@@ -221,11 +256,8 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-primary me-1 editStudent" data-id="${row.user_id}">
+                                <button class="btn btn-sm btn-primary me-1 viewStudent" data-id="${row.user_id}">
                                     <i class="bi bi-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-danger deleteStudent" data-id="${row.user_id}">
-                                    <i class="bi bi-trash"></i>
                                 </button>
                             `;
                         }
@@ -233,7 +265,7 @@
                 ],
                 dom: `
                     <'row mb-3'
-                        <'col-sm-6 d-flex align-items-center'f>
+                        <'col-sm-6 d-flex align-items-center'f<'statusFilter'>>
                         <'col-sm-6 text-end'B>
                     >
                     <'row'<'col-sm-12'tr>>
@@ -262,11 +294,126 @@
                 ]
             });
 
+            let dropdown = `
+                <select id="statusFilterDropdown" class="form-select form-select-sm w-auto">
+                    <option value="">All Order Status</option>
+                    <option value="1">Active</option>
+                    <option value="0">Inactive</option>
+                </select>
+            `;
+            $('div.statusFilter').html(dropdown);
+
+            $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+                const selectedStatus = $('#statusFilterDropdown').val();
+                const tableData = window.studentTable.row(dataIndex).data();
+
+                if (!selectedStatus) return true; // Show all
+
+                return tableData.status == selectedStatus;
+            });
+
+            $('#statusFilterDropdown').on('change', function() {
+                window.studentTable.draw();
+            });
+
+
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
             $('div.dataTables_filter input').addClass('form-control form-control-sm ms-2').attr('placeholder', 'Search...');
+
+            // Trigger KPI update every time the table redraws
+            window.studentTable.on('draw', function () {
+                updateKPI();
+            });
         });
 
+
         
+    </script>
+    
+    <!-- KPI -->
+    <script>
+
+        function animateCount(element, start, end, duration = 300) {
+            const range = end - start;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * range + start);
+
+                element.textContent = value.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+
+        function updateKPI() {
+            const table = window.studentTable;
+            const data = table.rows({ filter: 'applied' }).data();
+
+            let totalAccounts = data.length;
+            let totalActive = 0;
+            let totalInactive = 0;
+            let accounts = new Set();
+
+            for (let i = 0; i < data.length; i++) {
+                let row = data[i];
+
+                if (row.status == 1) totalActive++;
+                if (row.status == 0) totalInactive++;
+
+                accounts.add(row.user_email);
+            }
+
+
+            const elAccounts = document.getElementById("kpi_total_accounts");
+            const elActive = document.getElementById("kpi_total_active");
+            const elInactive = document.getElementById("kpi_total_inactive");
+            // const elCustomers = document.getElementById("kpi_total_customers");
+
+            animateCount(elAccounts, parseInt(elAccounts.textContent.replace(/[^0-9]/g, "")), totalAccounts);
+            animateCount(elActive, parseInt(elActive.textContent.replace(/[^0-9]/g, "")), totalActive);
+            animateCount(elInactive, parseInt(elInactive.textContent.replace(/[^0-9]/g, "")), totalInactive);
+            // animateCount(elCustomers, parseInt(elCustomers.textContent.replace(/[^0-9]/g, "")), accounts.size);
+
+        }
+
+
+    </script>
+
+    <!-- View Account --> 
+    <script>
+        $(document).on('click', '.viewStudent', function() {
+            const studentID = $(this).data('id');
+            const viewBtn = this;
+            viewBtn.disabled = true;
+
+            $.get('/bsucart/public/admin/modal/viewStudent.php', { id: studentID }, function(modalHtml) {
+                $('#viewAccountModalContainer').html(modalHtml);
+
+                const modalEl = document.getElementById('viewStudentModal');
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
+
+                $(modalEl).on('hidden.bs.modal', function() {
+                    $(this).remove();
+
+                    $('.modal-backdrop').remove();
+
+                    $('#viewAccountModalContainer').empty();
+                    viewBtn.disabled = false;
+                });
+            }).fail(function() {
+                alert('Failed to load modal.');
+                   viewBtn.disabled = true;
+            });
+        });
     </script>
 
 

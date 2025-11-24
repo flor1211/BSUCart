@@ -1,3 +1,9 @@
+<?php
+    session_start();
+
+    include "includes/session.php";
+    
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

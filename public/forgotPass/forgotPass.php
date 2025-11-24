@@ -149,7 +149,7 @@
 
     <!-- Left Image Section -->
     <div class="col-lg-6 position-relative d-none d-lg-block">
-        <div class="bg-holder" style="background-image:url('/BSUCart/public/assets/images/LovelyRunner.jpg');"></div>
+        <div class="bg-holder" style="background-image:url('/BSUCart/public/assets/images/bsu background.jpg');"></div>
     </div>
 
     <!-- Forgot Password Form Section -->
@@ -159,15 +159,15 @@
 
                 <div class="text-center mb-5">
                     <h3 class="fw-bold">Forgot Password</h3>
-                    <p class="text-secondary">Enter your email to reset your password.</p>
+                    <p class="text-secondary">Enter your email address to reset your password.</p>
                 </div>
 
                 <form method="POST">
-                    <div class="input-group mb-3">
+                    <div class="input-group mb-4">
                         <span class="input-group-text"><i class="bi bi-envelope"></i></span>
                         <input type="email" 
                                class="form-control form-control-lg fs-6" 
-                               placeholder="Email address" 
+                               placeholder="23-xxxxx@g.batstate-u.edu.ph" 
                                name="Email" 
                                id="email" 
                                required>
@@ -193,9 +193,9 @@
     
 
     <!-- FOOTER -->
-    <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
+    <!-- <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
         <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
-    </footer>
+    </footer> -->
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
@@ -210,12 +210,19 @@
           return;
         }
 
+        let click = 0;
+
         btnNext.disabled = true;
         const originalText = btnNext.innerHTML;
         btnNext.innerHTML = `
           <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
           NEXT
         `;
+        click = 1;
+
+        if (click == 1){
+            return;
+        }
 
         try {
           const checkResponse = await fetch('../../api/auth/forgotPass/checkEmail.php', {
@@ -228,6 +235,7 @@
 
           if (!checkData.success) {
             alert(checkData.message || 'Email not found.');
+            click = 0;
             return;
           }
 
@@ -242,15 +250,17 @@
           if (sendData.success) {
             const emailModal = new bootstrap.Modal(document.getElementById('verifyEmailModal'));
             emailModal.show();
+
           } else {
             alert(sendData.message || 'Failed to send verification code. Please try again.');
           }
         } catch (error) {
-          alert('Error verifying email. Please try again.');
-          console.error(error);
+            alert('Error verifying email. Please try again.');
+            console.error(error);
         } finally {
-          btnNext.disabled = false;
-          btnNext.innerHTML = originalText;
+            btnNext.disabled = false;
+            btnNext.innerHTML = originalText;
+            click = 0;
         }
       });
 

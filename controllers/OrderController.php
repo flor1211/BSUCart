@@ -273,6 +273,27 @@
              
         }
 
+        public function cancelPaidOrder($reference, $reason){
+
+            // check if exist 
+            $exist = $this->fetchOrderbyReference($reference);
+            if (!$exist['success']){
+                return ['success' => false, 'message' => 'Failed to cancel order. Order not found'];
+            }
+
+            $orderID = $exist['data']['order_id'];
+
+            // cancelOrder
+            $result = $this->orderModel->cancelPaidOrder($orderID, $reason);
+
+            if (!$result){
+                return ['success' => false, 'message' => 'Failed to cancel order'];
+            }
+
+            return ['success' => true, 'message' => 'Order successfully cancelled']; 
+             
+        }
+
         public function updateOrderPickup($reference, $date, $note){
             // check if exist 
             $exist = $this->fetchOrderbyReference($reference);

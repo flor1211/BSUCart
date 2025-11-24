@@ -8,7 +8,7 @@
 
     $orderRef = $_SESSION['order_reference'];
     $amount = $_SESSION['total_amount'];
-    $description = 'Sample Payment';
+    $description = $_SESSION['order_reference'];
     $successUrl = 'http://localhost/BSUCART/public/checkout/processOnlineOrder.php';
     $cancelUrl = 'http://localhost/BSUCART/public/checkout/failedCheckout.php';
 

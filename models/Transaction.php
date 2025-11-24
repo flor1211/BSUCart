@@ -25,6 +25,21 @@
             return $data;
         }
 
+        public function getOnlineTransactionbyReference($transactionRef){
+            $stmt = $this->conn->prepare("CALL getOnlineTransactionbyReference(:transactionRef)");
+            $stmt->bindParam(':transactionRef', $transactionRef);
+            $stmt->execute();
+            $data = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
+        public function getRefundByOrderReference($orderRef){
+            $stmt = $this->conn->prepare("CALL getRefundByOrderReference(:orderRef)");
+            $stmt->bindParam(':orderRef', $orderRef);
+            $stmt->execute();
+            $data = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
 
     }
 

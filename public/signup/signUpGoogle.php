@@ -1,5 +1,5 @@
 <?php
-  /*
+    /*
     session_start();
 
     require_once __DIR__  . '/../../controllers/AuthController.php';
@@ -13,7 +13,7 @@
     echo "<pre>";
     print_r($_SESSION);
     echo "</pre>";
-  */
+    */
 ?>
 
 <!DOCTYPE html>
@@ -171,9 +171,9 @@
                 <form action="../../api/auth/signup.php" method="POST">
                     <!-- First Name -->
                     <div class="input-group mb-3">
-    <span class="input-group-text"><i class="bi bi-person"></i></span>
-    <input type="text" class="form-control form-control-lg fs-6" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($prefill['firstname']) ?>" readonly>
-</div>
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" class="form-control form-control-lg fs-6" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($prefill['firstname']) ?>" readonly>
+                    </div>
 
 
                     <!-- Last Name -->

@@ -255,3 +255,36 @@ done fixing DATA saves in Order Processing
         working on Admin login
 
         
+11/20
+    fixing login and sign up UI
+
+11/21
+    done office login
+
+    working Admin side
+        accounts EDIT AND DELETE
+
+        student modal
+            cant open activate modal
+            done
+            to do: api for activate
+
+11/22
+    admin -> student modal
+        done Account Activation at Deact
+            (cancel all orders)
+        done Edit Details
+
+    admin -> staff modal
+        done Edit Details
+        done Account Activation at Deact
+        
+    Admin - Transactions
+        View Modal    
+        done transaction modal  
+            to do: refund option
+            DONE refund option
+            suggestion: paymongo check if successful payment
+        
+    admin - orders
+        to do: order status pages

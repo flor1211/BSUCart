@@ -24,6 +24,7 @@
             return ['success' => true, 'message' => "Email is registered"];
         }
 
+        // Student
         public function signIn($srcode, $password){
             // Check if Google Sign In
             $user = $this->userModel->signIn($srcode);
@@ -37,6 +38,25 @@
             }
 
             
+            // Check password
+            if (!password_verify($password, $user['user_password'])){
+                return ['success' => false, 'message' => 'Invalid credentials.'];
+            }
+
+            return ['success' => true, 'user' => ['id' => $user['user_id'], 'role' => $user['user_role']], 'message' => 'sakses'];
+            
+        }
+
+        // Office
+        public function signInOffice($username, $password){
+            // Check if Google Sign In
+            $user = $this->userModel->signInOffice($username);
+
+
+            if (!$user){
+                return ['success' => false, 'message' => 'Account not found'];
+            }
+
             // Check password
             if (!password_verify($password, $user['user_password'])){
                 return ['success' => false, 'message' => 'Invalid credentials.'];
@@ -83,7 +103,7 @@
 
             // Check if email already exist
             if ($this->userModel->findByEmail($email)){
-                return ['success' => false, 'message' => 'This email is already registered. Please log in instead or use Google Sign-In'];
+                return ['success' => false, 'message' => 'This email is already registered. Please log in instead.'];
             }
 
             // Check if srcode already exist

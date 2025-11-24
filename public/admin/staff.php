@@ -2,7 +2,7 @@
 
     session_start();
     
-    // include "includes/session.php";
+    include "includes/session.php";
 
 ?>
 
@@ -87,8 +87,8 @@
         </div>
 
         <!-- KPI -->
-        <div class="container-fluid py-4">
-            <div class="row g-3">
+        <div class="container-fluid py-3">
+            <div class="row g-3 mb-1">
 
                 <div class="col-sm-6 col-md-3">
                     <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
@@ -112,7 +112,7 @@
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Active Accounts</h5>
-                                <h3 class="fw-bold" id="kpi_active_staff">0</h3>
+                                <h3 class="fw-bold" id="kpi_total_active">0</h3>
                             </div>
                         </div>
                     </div>
@@ -126,7 +126,7 @@
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Inactive Accounts</h5>
-                                <h3 class="fw-bold" id="kpi_inactive_staff">0</h3>
+                                <h3 class="fw-bold" id="kpi_total_inactive">0</h3>
                             </div>
                         </div>
                     </div>
@@ -161,6 +161,7 @@
                             <th>Mobile</th>
                             <th>Email</th>
                             <th>Username</th>
+                            <th>Status</th>
                             <th>Created at</th>
                             <th>Action</th> 
                         </tr>
@@ -178,6 +179,9 @@
 
     <!-- Modals -->
     <?php include "modal/manageStaff.php" ?>
+
+    <div id="viewAccountModalContainer"></div>
+    <div id="actionAccountModalContainer"></div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -210,11 +214,20 @@
                 },
                 columns: [
                     {data: 'user_id', orderable: false},
-                    {data: 'staff_lastname', orderable: false},
-                    {data: 'staff_firstname', orderable: false},
-                    {data: 'staff_mobile', orderable: false},
+                    {data: 'account_lastname', orderable: false},
+                    {data: 'account_firstname', orderable: false},
+                    {data: 'account_mobile', orderable: false},
                     {data: 'user_email', orderable: false},
                     {data: 'user_username', orderable: false},
+                    {data: 'status', orderable: false,
+                        render: function(data, type, row) {
+                            if (data === 1) {
+                                return `<span class="badge bg-success text-capitalize">Active</span>`;
+                            } else {
+                                return `<span class="badge bg-danger text-capitalize">Inactive</span>`;
+                            }
+                        }
+                    },
                     {data: 'created_at'},
                     {
                         data: null,
@@ -222,11 +235,8 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-primary me-1 editStudent" data-id="${row.user_id}">
-                                    <i class="bi bi-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-danger deleteStudent" data-id="${row.user_id}">
-                                    <i class="bi bi-trash"></i>
+                                <button class="btn btn-sm btn-danger me-1 viewStaff" data-id="${row.user_id}">
+                                    <i class="bi bi-pencil"></i> Edit
                                 </button>
                             `;
                         }
@@ -265,11 +275,101 @@
 
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
             $('div.dataTables_filter input').addClass('form-control form-control-sm ms-2').attr('placeholder', 'Search...');
+       
+            // Trigger KPI update every time the table redraws
+            window.staffTable.on('draw', function () {
+                updateKPI();
+            });
+       
         });
 
-        
+
     </script>
 
+    <!-- KPI -->
+    <script>
 
+        function animateCount(element, start, end, duration = 300) {
+            const range = end - start;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * range + start);
+
+                element.textContent = value.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+
+        function updateKPI() {
+            const table = window.staffTable;
+            const data = table.rows({ filter: 'applied' }).data();
+
+            let totalAccounts = data.length;
+            let totalActive = 0;
+            let totalInactive = 0;
+            let accounts = new Set();
+
+            for (let i = 0; i < data.length; i++) {
+                let row = data[i];
+
+                if (row.status == 1) totalActive++;
+                if (row.status == 0) totalInactive++;
+
+                accounts.add(row.user_email);
+            }
+
+
+            const elAccounts = document.getElementById("kpi_total_staff");
+            const elActive = document.getElementById("kpi_total_active");
+            const elInactive = document.getElementById("kpi_total_inactive");
+            // const elCustomers = document.getElementById("kpi_total_customers");
+
+            animateCount(elAccounts, parseInt(elAccounts.textContent.replace(/[^0-9]/g, "")), totalAccounts);
+            animateCount(elActive, parseInt(elActive.textContent.replace(/[^0-9]/g, "")), totalActive);
+            animateCount(elInactive, parseInt(elInactive.textContent.replace(/[^0-9]/g, "")), totalInactive);
+            // animateCount(elCustomers, parseInt(elCustomers.textContent.replace(/[^0-9]/g, "")), accounts.size);
+
+        }
+
+
+    </script>
+
+    <!-- View Account --> 
+    <script>
+        $(document).on('click', '.viewStaff', function() {
+            const staffID = $(this).data('id');
+            const viewBtn = this;
+            viewBtn.disabled = true;
+
+            $.get('/bsucart/public/admin/modal/viewStaff.php', { id: staffID }, function(modalHtml) {
+                $('#viewAccountModalContainer').html(modalHtml);
+
+                const modalEl = document.getElementById('viewStaffModal');
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
+
+                $(modalEl).on('hidden.bs.modal', function() {
+                    $(this).remove();
+
+                    $('.modal-backdrop').remove();
+
+                    $('#viewAccountModalContainer').empty();
+                    viewBtn.disabled = false;
+                });
+            }).fail(function() {
+                alert('Failed to load modal.');
+                   viewBtn.disabled = true;
+            });
+        });
+    </script>
 </body>
 </html>

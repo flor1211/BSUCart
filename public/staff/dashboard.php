@@ -1,3 +1,9 @@
+<?php
+    session_start();
+
+    include "includes/session.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -89,25 +95,17 @@
 <body>
 
     <?php include 'includes/sidebar.php'; ?>
+    <?php include 'includes/header.php'; ?>
 
-    <header>
-        <div class="menu-toggle">
-            <label for="sidebar-toggle">
-                <i class="bi bi-list"></i>
-            </label>
-        </div>
-
-        <div class="header-icons">
-            <i class="bi bi-search"></i>
-            <i class="bi bi-bookmark"></i>
-            <i class="bi bi-envelope"></i>
-        </div>
-    </header>
 
     <main class="main-content">
+                    <?php 
+                echo "<pre>";
+                print_r($_SESSION);
+                echo "</pre>";
+            ?>
         <div class="page-header d-flex align-items-center">
             <h2 class="mb-0">Dashboard</h2>
-
             <div class="ms-auto d-flex align-items-center gap-2">
                 <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-download"></i><span><strong> Import</strong></span> 
@@ -262,7 +260,7 @@
         document.addEventListener("DOMContentLoaded", function () {
 
             // Fetch data from your PHP endpoint
-            fetch('script.php')
+            fetch('/bsucart/public/staff/script.php')
                 .then(response => response.json())
                 .then(data => {
 

@@ -1,9 +1,14 @@
 <?php
-
+    session_start();
+    include "includes/session.php";
+    
     require_once __DIR__ . '/../../controllers/OrderController.php';
     require_once __DIR__ . '/../../config/helpers.php';
 
-    // $id = $_GET['id'];
+    if ($_GET['id'] == null){
+        header('Location: /bsucart/public/staff/orders.php');
+    }
+
     $id = $_GET['id'];
 
     $controller = new OrderController();

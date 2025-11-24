@@ -13,8 +13,8 @@
       <div class="modal-body p-4">
         <form id="staffForm" method="POST" action="/bsucart/api/admin/staff/addStaff.php">
 
-          <h6 class="fw-bold mb-3 text-secondary">Staff Information</h6>
-          <hr class="mb-4">
+          <h5 class="fw-bold mb-3">Staff Information</h5>
+          <hr class="mb-3">
 
           <div class="row g-3 mb-3">
             <div class="col-md-5">
@@ -49,9 +49,13 @@
       </div>
 
       <!-- Footer -->
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
-        <button type="submit" form="staffForm" class="btn btn-danger btn-sm"><i class="bi bi-person-check-fill me-1"></i>Register Staff</button>
+      <div class="modal-footer bg-light rounded-bottom-4">
+          <button class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+              Cancel
+          </button>
+          <button type="submit" form="staffForm" class="btn btn-danger rounded-pill px-4">
+              <i class="bi bi-person-check-fill me-1"></i> Register Staff
+          </button>
       </div>
 
     </div>

@@ -70,6 +70,29 @@
             }  
         }
 
+        public function refundPayment($orderRef, $amount, $method, $referenceNo){
+            // check if exist 
+            $exist = $this->orderController->fetchOrderbyReference($orderRef);
+            if (!$exist['success']){
+                return ['success' => false, 'message' => 'Failed to process refund. Order not found'];
+            }
+
+            $orderID = $exist['data']['order_id'];
+
+            try {
+                $result = $this->paymentModel->refundPayment($orderID, $amount, $method, $referenceNo);
+
+                if ($result) {
+                    return ['success' => true, 'message' => 'Refund recorded successfully.'];
+                } else {
+                    return ['success' => false, 'message' => 'Failed to record refund.'];
+                }
+
+            } catch (Exception $e) {
+                return ['success' => false, 'message' => 'An error occurred. ' . $e->getMessage()];
+            }  
+        }
+
 
     }
 

@@ -1,3 +1,10 @@
+<?php
+    session_start();
+
+    $message = $_SESSION['message'] ?? "";
+    unset($_SESSION['message']);
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +23,6 @@
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Internal CSS (Combined) -->
     <style>
         body{
             font-family: 'Nunito Sans', sans-serif;
@@ -112,86 +118,124 @@
             color: rgb(220, 53, 68);
         }
     </style>
+
 </head>
 <body>
 
         <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg py-1">
-        <div class="container">
+    <!-- <nav class="navbar navbar-expand-lg py-1">
+        <div class="container bg-danger">
             <a class="navbar-brand nav-link text-white" href="../homepage.php"><i class="bi bi-cart3"></i> BSU Cart</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
         </div>
-    </nav>
+    </nav> -->
 
-<div class="row vh-100 g-0">
+    <div class="row vh-100 g-0">
 
-    <!-- Left Image Section -->
-    <div class="col-lg-6 position-relative d-none d-lg-block">
-        <div class="bg-holder" style="background-image:url('assets/images/LovelyRunner.jpg')"></div>
-    </div>
+        <div class="col-lg-6 position-relative d-none d-lg-block">
+            <div class="bg-holder" style="background-image:url('/bsucart/public/assets/images/bsu background.jpg')"></div>
+        </div>
 
-    <!-- Login Form Section -->
-    <div class="col-lg-6">
-        <div class="row align-items-center justify-content-center h-100 g-0 px-4 px-sm-0">
-            <div class="col col-sm-6 col-lg-7 col-xl-6">
 
-                <div class="text-center mb-5">
-                    <h3 class="fw-bold">Log in</h3>
-                    <p class="text-secondary">Get access to your account.</p>
-                </div>
+        <div class="col-lg-6">
+            <div class="row align-items-center justify-content-center h-100 g-0 px-4 px-sm-0">
+                <div class="col col-sm-6 col-lg-7 col-xl-6">
 
-                <button class="btn btn-custom w-100 mb-3">
-                    <i class='bi bi-google me-2 fs-5'></i>
-                    Log in with Google
-                </button>
-
-                <div class="position-relative">
-                    <hr class="text-secondary-divider">
-                    <div class="divider-content-center">or</div>
-                </div>
-
-                <form action="#">
-                    <div class="input-group mb-3">
-                        <span class="input-group-text"><i class='bx bx-user'></i></span>
-                        <input type="text" class="form-control form-control-lg fs-6" placeholder="Username">
+                    <div class="text-center mb-5">
+                        <h3 class="fw-bold">Log in</h3>
+                        <p class="text-secondary">Staff and Administrator</p>
                     </div>
 
-                    <div class="input-group mb-3">
-                        <span class="input-group-text"><i class='bx bx-lock-alt'></i></span>
-                        <input type="password" class="form-control form-control-lg fs-6" placeholder="Password">
-                    </div>
+                    <!-- <button class="btn btn-custom w-100 mb-3">
+                        <i class='bi bi-google me-2 fs-5'></i>
+                        Log in with Google
+                    </button>
 
-                    <div class="input-group mb-3 d-flex justify-content-between">
-                        <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="formCheck">
-                            <label for="formCheck" class="form-check-label text-secondary"><small>Remember me</small></label>
+                    <div class="position-relative mb-4">
+                        <hr class="text-secondary-divider">
+                        <div class="divider-content-center">or</div>
+                    </div> -->
+
+                    <form id="form" action="/bsucart/api/auth/officelogin.php" method="POST">
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class='bx bx-user'></i></span>
+                            <input type="text" class="form-control form-control-lg fs-6" placeholder="Username" name="username" required>
                         </div>
-                        <div><small><a href="#">Forgot Password?</a></small></div>
+
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"><i class='bx bx-lock-alt'></i></span>
+                            <input type="password" class="form-control form-control-lg fs-6" placeholder="Password" name="password" id="password" required>
+                            <span class="input-group-text" id="togglePassword" style="cursor: pointer;">
+                            <i class="bi bi-eye" id="toggleIcon"></i>
+                        </div>
+
+                        <div class="input-group mb-3 d-flex justify-content-end">
+                            <div><small><a href="#">Forgot Password?</a></small></div>
+                        </div>
+
+                        <button id="loginBtn" class="btn btn-custom btn-lg w-100 mb-3">
+                            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="btnSpinner"></span>
+                            Log In
+                        </button>
+                    </form>
+
+                    <div class="text-center <?php if($message != null) echo 'mb-3' ?>">
+                        <p class="text-center small" style="color:red;">
+                            <?= htmlspecialchars($message) ?>
+                        </p>
                     </div>
 
-                    <button class="btn btn-custom btn-lg w-100 mb-3">Log In</button>
-                </form>
+                    <!-- <div class="text-center">
+                        <small>Don't have an account? <a href="#">Sign Up</a></small>
+                    </div> -->
 
-                <div class="text-center">
-                    <small>Don't have an account? <a href="#">Sign Up</a></small>
                 </div>
-
             </div>
         </div>
+
     </div>
 
-</div>
-
     <!-- FOOTER -->
-    <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
+    <!-- <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
         <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
-    </footer>
+    </footer> -->
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+    <script>
+
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+        const toggleIcon = document.getElementById("toggleIcon");
+        
+        togglePassword.addEventListener("click", () => {
+            const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+            passwordInput.setAttribute("type", type);
+
+            toggleIcon.classList.toggle("bi-eye");
+            toggleIcon.classList.toggle("bi-eye-slash");
+        });
+
+    </script>
+
+    <script>
+        const form = document.querySelector('form');
+        const loginBtn = document.getElementById('loginBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        form.addEventListener('submit', () => {
+            // Disable button to prevent multiple clicks
+            // loginBtn.disabled = true;
+
+            // btnText.classList.add('d-none');
+            btnSpinner.classList.remove('d-none');
+        });
+    </script>
 
 </body>
 </html>

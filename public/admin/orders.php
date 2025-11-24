@@ -2,7 +2,7 @@
 
     session_start();
     
-    // include "includes/session.php";
+    include "includes/session.php";
 
 ?>
 <!DOCTYPE html>
@@ -87,6 +87,19 @@
         .border-start-thick {
             border-left-width: 5px !important;
         }
+
+        
+        .card-body span.status-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1 1 auto;
+            margin-right: 0.5rem;
+        }
+
+        .card-body span.badge {
+            flex: 0 0 auto;
+        }
     </style>
 
 </head>
@@ -117,22 +130,150 @@
         </div>
 
         <div class="content">
+
+            <!-- KPI -->
+            <div class="container-fluid py-3">
+                <div class="row g-3 mb-4">
+
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
+                        <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-primary text-white me-3">
+                                    <i class="bi bi-cart3 fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Orders</h5>
+                                    <h3 class="fw-bold" id="kpi_total_orders">0</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
+                        <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-success text-white me-3">
+                                    <i class="bi bi-currency-dollar fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Revenue</h5>
+                                    <h3 class="fw-bold" id="kpi_total_revenue">0</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
+                        <div class="card shadow border-0 rounded-start border-start border-warning border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-warning text-dark me-3">
+                                    <i class="bi bi-people fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Items</h5>
+                                    <h3 class="fw-bold" id="kpi_total_items">0</h3>
+                                    <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
+                        <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="icon-circle bg-info text-white me-3">
+                                    <i class="bi bi-speedometer2 fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">Total Customers</h5>
+                                    <h3 class="fw-bold" id="kpi_total_customers">0</h3>
+                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row g-2">
+                    <a href="/bsucart/public/admin/orders/pendingOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-warning">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Pending</span>
+                                <span id="totalPending" class="badge bg-warning text-dark fs-6">3</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/admin/orders/approvedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-primary">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text"> Approved</span>
+                                <span id="totalApproved" class="badge bg-primary fs-6">4</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/admin/orders/readytopickupOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-secondary">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Ready to Pickup</span>
+                                <span id="totalReady" class="badge bg-secondary fs-6">2</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/admin/orders/completedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-success">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Completed</span>
+                                <span id="totalClaimed" class="badge bg-success fs-6">3</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/admin/orders/rejectedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-danger">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Rejected</span>
+                                <span id="totalRejected" class="badge bg-danger fs-6">1</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="/bsucart/public/admin/orders/cancelledOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
+                        <div class="card shadow-sm border-3 border-danger">
+                            <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
+                                <span class="status-text">Cancelled</span>
+                                <span id="totalCancelled" class="badge bg-danger fs-6">5</span>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
             <div class="container-fluid p-4">
-                <table id="ordersTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <!-- <th>Image</th> -->
-                            <th>Name</th>
-                            <th>Order Reference</th>
-                            <th>Status</th>
-                            <th>Payment Type</th>
-                            <th>Amount</th>
-                            <th>Order Date</th>
-                            <th>Actions</th> 
-                        </tr>
-                    </thead>
-                </table>
+                <div class="tabele-responsive">
+                    <table id="ordersTable" class="table table-striped table-bordered align-middle" style="width:100%">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <!-- <th>Image</th> -->
+                                <th>Name</th>
+                                <th>Order Reference</th>
+                                <th>Status</th>
+                                <th>Payment Mode</th>
+                                <th>Amount</th>
+                                <th>Order Date</th>
+                                <th>Actions</th> 
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
             </div>
         </div>
     </main>
@@ -155,6 +296,10 @@
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
 
+    <!-- DataTables Responsive JS -->
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
     <!-- File generators -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
@@ -164,17 +309,19 @@
 
         $(document).ready(function() {
             window.ordersTable = $('#ordersTable').DataTable({
+                responsive: true,
                 ajax: {
                     url: '../../api/admin/fetchAdminOrders.php',
                     dataSrc: ''
                 },
                 order: [6, 'desc'],
                 columns: [
-                    {data: 'order_id', orderable: false},
-                    {data: 'fullname', orderable: false},
-                    {data: 'order_reference'},
+                    {data: 'order_id', orderable: false, responsivePriority: 1},
+                    {data: 'fullname', orderable: false, responsivePriority: 3},
+                    {data: 'order_reference', responsivePriority: 4},
                     {
                         data: 'order_status',
+                        responsivePriority: 5,
                         render: function(data, type, row) {
                             let badgeClass = '';
                             switch (data) {
@@ -203,7 +350,8 @@
                         }
                     },
                     {
-                        data: 'type',
+                        data: 'mop',
+                        responsivePriority: 6,
                         render: function(data, type, row) {
                             const formatted = data.charAt(0).toUpperCase() + data.slice(1).toLowerCase();
                             let badgeClass = '';
@@ -220,12 +368,13 @@
                             return `<span class="badge rounded-pill ${badgeClass}">${formatted}</span>`;
                         }
                     },
-                    {data: 'total_amount'},
-                    {data: 'created_at'},
+                    {data: 'total_amount', responsivePriority: 7},
+                    {data: 'created_at', responsivePriority: 8},
                     {
                         data: null,
                         orderable: false,
                         searchable: false,
+                        responsivePriority: 2,
                         render: function(data, type, row) {
                             return `
                                 <button class="btn btn-sm btn-warning me-1 viewOrder" data-id="${row.order_reference}">

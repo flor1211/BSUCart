@@ -1,5 +1,5 @@
 <?php
-  /*
+
     session_start();
 
     require_once __DIR__  . '/../controllers/AuthController.php';
@@ -10,10 +10,19 @@
         'email'     => ''
     ];
 
-    // echo "<pre>";
-    // print_r($_SESSION);
-    // echo "</pre>";
-    */
+    $message = $_SESSION['message'] ?? "";
+    unset($_SESSION['message']);
+
+    $email = $prefill['email'];
+
+    if (strpos($email, "@g.batstate-u.edu.ph") === false) {
+        $message = "Invalid email address. Use BatStateU GSuite account only.";
+        unset($_SESSION);
+        unset($prefill);
+
+    };
+    
+
 ?>
 
 <!DOCTYPE html>
@@ -27,10 +36,22 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="assets/css/signstyles.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/bsucart/public/assets/css/signstyles.css">
 
         <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Toastr.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <!-- SweetAlert -->
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style> 
 
@@ -128,12 +149,12 @@
             color: rgb(220, 53, 68);
         }
 
-  </style>
+    </style>
 
 </head>
 <body>
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg py-1">
+    <!-- <nav class="navbar navbar-expand-lg py-1">
         <div class="container">
             <a class="navbar-brand nav-link text-white" href="../homepage.php"><i class="bi bi-cart3"></i> BSU Cart</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -141,13 +162,13 @@
             </button>
 
         </div>
-    </nav>
+    </nav> -->
 
  <div class="row vh-100 g-0">
 
     <!-- Left Image Section -->
     <div class="col-lg-6 position-relative d-none d-lg-block">
-        <div class="bg-holder" style="background-image:url('assets/images/LovelyRunner.jpg')"></div>
+        <div class="bg-holder" style="background-image:url('/bsucart/public/assets/images/bsu background.jpg')"></div>
     </div>
     <!-- Signup Form Section -->
     <div class="col-lg-6">
@@ -161,17 +182,24 @@
 
                 <?php if (empty($_SESSION['google_signUp'])){ ?>
                   <div class="mb-3">
-                      <a href="../api/auth/googleSignUp.php" class="btn btn-light w-100 border d-flex align-items-center justify-content-center mb-3">
-                          <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" width="30" class="me-2">
-                          Sign Up with Google
-                      </a>
+                    <a href="/bsucart/api/auth/googleSignUp.php" class="btn btn-custom w-100 mb-3 fs-" id="googleSignInBtn">
+                        <i class='bi bi-google me-2 fs-5'></i>
+                        Sign Up with Google
+                        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="btnGoogleSpinner"></span>
+                    </a>
                   </div>
+
+                    <div class="text-center <?php if($message != null) echo 'mb-3' ?>">
+                        <p class="text-center small" style="color:red;">
+                            <?= htmlspecialchars($message) ?>
+                        </p>
+                    </div>
 
                   <div class="text-center">
                       <small>Already have an account? <a href="signIn.php">Log In</a></small>
                   </div>
                 <?php } else if (!empty($_SESSION['google_signUp'])){ ?>
-                    <form action="../api/auth/signup.php" method="POST">
+                    <form action="/bsucart/api/auth/signup.php" method="POST">
                         <div class="input-group mb-3">
                             <span class="input-group-text"><i class='bx bx-user'></i></span>
                             <input type="text" class="form-control" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($prefill['firstname']) ?>" readonly>
@@ -193,17 +221,18 @@
 
                         <div class="input-group mb-3">
                             <span class="input-group-text"><i class='bx bx-id-card'></i></span>
-                            <input type="text" class="form-control" name="srcode" placeholder="SR-Code" required>
+                            <input type="text" class="form-control" name="srcode" placeholder="SR-Code (23-xxxxx)" required>
                         </div>
 
                         <div class="input-group mb-3">
                             <span class="input-group-text"><i class='bx bx-phone'></i></span>
-                            <input type="text" class="form-control" id="mobilenum" name="mobilenum" placeholder="Mobile Number (9xxxxxxxxx)" 
+                            <input type="text" class="form-control" id="mobilenum" name="mobilenum" max-length="10" placeholder="Mobile Number (9xxxxxxxxx)" 
                                 value="<?= htmlspecialchars($_SESSION['mobile'] ?? '') ?>"
                                 <?= (isset($_SESSION['mobile_verified']) && $_SESSION['mobile_verified']) ? 'readonly' : '' ?>
                                 required>
-                            <button class="btn btn-outline-danger" id="verifyMobilebtn" type="button"
-                                style="<?= (isset($_SESSION['mobile_verified']) && $_SESSION['mobile_verified']) ? 'display:none;' : '' ?>">Verify</button>
+                            <button class="btn btn-outline-danger" id="verifyMobilebtn" type="button" style="<?= (isset($_SESSION['mobile_verified']) && $_SESSION['mobile_verified']) ? 'display:none;' : '' ?>">Verify
+                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="verifySpinner"></span> 
+                            </button>
                         </div>
 
                         <div class="divider my-4 position-relative">
@@ -236,15 +265,17 @@
 
             </div>
         </div>
+
+
     </div>
 
 </div>
 
 
     <!-- FOOTER -->
-    <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
+    <!-- <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
         <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
-    </footer>
+    </footer> -->
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
@@ -277,17 +308,41 @@
         });
     </script>
 
+    <script>
+        // Toastr.js
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "2500",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
 
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         const verifyMobileBtn = document.getElementById('verifyMobilebtn');
+        const verifySpinner = document.getElementById('verifySpinner');
 
         verifyMobileBtn.addEventListener('click', async function() {
           const mobileInput = document.getElementById('mobilenum').value.trim();
           if (!mobileInput) {
-            alert('Please enter your mobile number first.');
+            toastr.warning("Please enter your mobile number first.");
             return;
           }
+
+          verifyMobileBtn.disabled = true;
+          verifySpinner.classList.remove('d-none');
 
           try {
             const response = await fetch('../api/auth/signup/sendCode.php', {
@@ -301,11 +356,14 @@
             if (data.success) {
               const mobileModal = new bootstrap.Modal(document.getElementById('verifyMobileModal'));
               mobileModal.show();
+              verifySpinner.classList.add('d-none');
             } else {
-              alert(data.message || 'Failed to send verification code. Please try again.');
+            //   alert(data.message || 'Failed to send verification code. Please try again.');
+              toastr.error(data.message || 'Failed to send verification code. Please try again.');
             }
           } catch (error) {
-            alert('Error sending verification code. Please try again.');
+            toastr.error('Error sending verification code. Please try again.');
+            verifySpinner.classList.add('d-none');
             console.error(error);
           }
         });

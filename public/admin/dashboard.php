@@ -2,7 +2,7 @@
 
     session_start();
     
-    // include "includes/session.php";
+    include "includes/session.php";
 
 ?>
 
@@ -45,6 +45,11 @@
     <?php include "includes/header.php" ?>
     
     <main class="main-content">
+            <?php 
+                echo "<pre>";
+                print_r($_SESSION);
+                echo "</pre>";
+            ?>
         <div class="page-header d-flex align-items-center">
             <h2 class="mb-0">Dashboard</h2>
 

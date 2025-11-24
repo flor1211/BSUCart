@@ -147,6 +147,11 @@
             return $stmt->execute([$orderID, $reason]);
         }
 
+        public function cancelPaidOrder($orderID, $reason){
+            $stmt = $this->conn->prepare("CALL cancelPaidOrder(?, ?)");
+            return $stmt->execute([$orderID, $reason]);
+        }
+
         // ORDER DETAISL
         public function updateOrderPickup($orderID, $date, $note){
             $stmt = $this->conn->prepare("CALL updateOrderPickup(?, ?, ?)");

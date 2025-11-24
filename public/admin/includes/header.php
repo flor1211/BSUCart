@@ -1,19 +1,17 @@
 <header class="d-flex justify-content-between align-items-center p-2 border-bottom bg-light">
-    <!-- Left: Sidebar toggle -->
+
     <div class="menu-toggle d-flex align-items-center">
         <label for="sidebar-toggle" class="mb-0">
             <i class="bi bi-list fs-4"></i>
         </label>
     </div>
 
-    <!-- Center: Clock -->
     <div class="text-center flex-grow-1">
         <span class="fw-semibold" id="working-time">
            ---------- | --:--:-- -- 
         </span>
     </div>
 
-    <!-- Right: Profile + Logout -->
     <div class="d-flex align-items-center gap-3 me-3">
         <!-- Profile -->
         <div class="d-flex align-items-center gap-2">
@@ -24,7 +22,7 @@
         </div>
 
         <!-- Logout -->
-        <a href="/bsucart/api/auth/logout.php" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1">
+        <a href="/bsucart/api/auth/officelogout.php" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1">
             <i class="bi bi-box-arrow-right"></i> Logout
         </a>
     </div>
