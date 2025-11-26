@@ -15,18 +15,20 @@
     <div class="d-flex align-items-center gap-3 me-3">
         <!-- Profile -->
         <div class="d-flex align-items-center gap-2">
-            <img src="/bsucart/public/assets/images/admin/jpcslogo.png" 
-                class="rounded-circle border border-secondary" 
+            <img src="/bsucart/public/assets/images/userprofile.jpg"
+                class="rounded-circle" 
                 width="35" height="35" alt="Profile">
             <span class="fw-semibold"><?= htmlspecialchars($_SESSION['user_fullname'])?></span>
         </div>
 
         <!-- Logout -->
-        <a href="/bsucart/api/auth/officelogout.php" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1">
+        <a id="logoutBtn" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1">
             <i class="bi bi-box-arrow-right"></i> Logout
         </a>
     </div>
 </header>
+
+
 <script>
     function updateClock() {
         const now = new Date();
@@ -55,3 +57,6 @@
     setInterval(updateClock, 1000);
     updateClock();
 </script>
+
+
+

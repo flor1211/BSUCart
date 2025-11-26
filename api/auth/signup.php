@@ -35,38 +35,38 @@
     
         if ($result['success']){
 
-            echo "<script>
-                    let timerInterval;
-                    Swal.fire({
-                    title: 'Verification',
-                    html: '" . $result['message'] ."',
-                    timer: 2000,
-                    timerProgressBar: true,
-                    didOpen: () => {
-                        Swal.showLoading();
-                        const timer = Swal.getPopup().querySelector('b');
-                        timerInterval = setInterval(() => {
-                        timer.textContent = `${Swal.getTimerLeft()}`;
-                        }, 100);
-                    },
-                    willClose: () => {
-                        clearInterval(timerInterval);
-                    }
-                    });
+            // echo "<script>
+            //         let timerInterval;
+            //         Swal.fire({
+            //         title: 'Verification',
+            //         html: '" . $result['message'] ."',
+            //         timer: 2000,
+            //         timerProgressBar: true,
+            //         didOpen: () => {
+            //             Swal.showLoading();
+            //             const timer = Swal.getPopup().querySelector('b');
+            //             timerInterval = setInterval(() => {
+            //             timer.textContent = `${Swal.getTimerLeft()}`;
+            //             }, 100);
+            //         },
+            //         willClose: () => {
+            //             clearInterval(timerInterval);
+            //         }
+            //         });
             
-            </script>";
+            // </script>";
 
             session_destroy();
             session_start();
             $_SESSION['message'] = $result['message'];
-            header("Location: ../../public/signIn.php");
+            header("Location: /bsucart/public/signIn.php");
             exit();
     
         } else {
             session_destroy();
             session_start();
             $_SESSION['message'] = $result['message'];
-            header("Location: ../../public/signIn.php");
+            header("Location: /bsucart/public/signIn.php");
         }
     
     }

@@ -11,10 +11,19 @@
             $this->conn = $db->getConnection();
         }
 
+        public function getStudentPicks(){
+            $stmt = $this->conn->prepare("CALL getStudentPicks()");
+            $stmt->execute();
+            return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+        }
+
         public function createProduct($product) {
             try {
                 // Encode the entire product array as JSON
                 $productJSON = json_encode($product);
+                // echo json_encode($productJSON);
+
+                // exit();
                 $stmt = $this->conn->prepare("CALL createProduct(:productJSON)");
                 $stmt->bindParam(':productJSON', $productJSON, PDO::PARAM_STR);
                 $stmt->execute();
@@ -163,6 +172,13 @@
             $stmt->execute();
             $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
             return $data;
+        }
+
+        public function getAdminProductVariations(){
+            $stmt = $this->conn->prepare("CALL getAdminProductVariations()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;  
         }
 
         public function getProductDetails($id){

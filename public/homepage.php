@@ -12,7 +12,7 @@
   // $_SESSION['user_role'] = 'student';
             
   require_once __DIR__ . '/../controllers/CategoryController.php';
-  // require_once __DIR__ . '/../controllers/ProductController.php';
+  require_once __DIR__ . '/../controllers/ProductController.php';
   require_once __DIR__ . '/../config/helpers.php';
 
   $categoryController = new CategoryController();
@@ -22,6 +22,11 @@
       echo $category['message'];
       return;
   }
+
+  $productController = new ProductController();
+  $product = $productController->fetchStudentPicks();
+
+
 
 
 ?>
@@ -399,42 +404,14 @@
     <section class="students-picks">
       <h3 class="section-title">STUDENTS PICKS</h3>
       <div class="picks-row">
-        <div class="product-card">
-          <a href="product.php?category=notebook" class="category-link" aria-label="Notebook">
-            <img src="assets/images/notebook.jpg" alt="Notebook">
-            <p>Notebook</p>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.php?category=id_lace" class="category-link" aria-label="Notebook">
-            <img src="assets/images/id_lace.jpg" alt="ID Lace">
-            <p>ID Lace</p>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.php?category=uniforvacuum_flask" class="category-link" aria-label="Notebook">
-            <img src="assets/images/vacuum_flask.jpg" alt="Vacuum Flask">
-            <p>Vacuum Flask</p>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.php?category=canvas_bag" class="category-link" aria-label="Notebook">
-            <img src="assets/images/canvas_bag.jpg" alt="Canvas Bag">
-            <p>Canvas Bag</p>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.php?category=customized_mug" class="category-link" aria-label="Notebook">
-            <img src="assets/images/customized_mug.jpg" alt="Customized Mug">
-            <p>Customized Mug</p>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.php?category=mini_fan" class="category-link" aria-label="Notebook">
-            <img src="assets/images/mini_fan.jpg" alt="Mini Fan">
-            <p>Mini Fan</p>
-          </a>
-        </div>
+        <?php foreach($product['data'] as $prod): ?>
+          <div class="product-card">
+            <a href="/bsucart/public/product.php?id=<?= $prod['product_id'] ?>" class="category-link" aria-label="<?= $prod['product_name'] ?>">
+              <img src="<?= image($prod['image']) ?>" alt="<?= $prod['product_name'] ?>">
+              <p><?= $prod['product_name'] ?></p>
+            </a>
+          </div>
+        <?php endforeach; ?>    
       </div>
 
       <div style="text-align:center;">

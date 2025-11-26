@@ -27,6 +27,8 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
     <style>
         .main-content {
             margin-top: 70px;
@@ -65,6 +67,17 @@
             font-size: 1.2rem;
         }
 
+
+
+        #activitylogsTable {
+            width: 100% !important;
+        }
+
+        /* Allow long text to wrap */
+        #activitylogsTable td {
+            white-space: normal !important;
+            word-break: break-word;
+        }
     </style>
 
 </head>
@@ -98,9 +111,9 @@
             <div class="row g-3 mb-1">
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                    <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-primary text-white me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-cart3 fs-3"></i>
                             </div>
                             <div>
@@ -112,9 +125,9 @@
                 </div>
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
+                    <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-success text-white me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-currency-dollar fs-3"></i>
                             </div>
                             <div>
@@ -204,18 +217,28 @@
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
 
+    <!-- DataTables Responsive JS -->
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+
+
     <!-- File generators -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
         
-    <script src="../assets/js/admin.js"></script>
+    <script src="/bsucart/public/assets/js/admin.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
 
     <!-- Display -->
     <script>
         $(document).ready(function() {
             window.studentTable = $('#studentsTable').DataTable({
+                responsive: true,
                 ajax: {
                     url: '../../api/admin/fetchUserStudents.php',
                     dataSrc: ''

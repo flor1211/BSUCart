@@ -58,7 +58,7 @@
                                             $circleClass = 'bg-secondary text-white'; 
                                             $icon = 'bi-credit-card'; 
                                             break;
-                                        case 'Ready to Pickup':
+                                        case 'Ready to Pick Up':
                                             $badgeClass = 'bg-info text-dark';
                                             break;
                                         case 'Completed':
@@ -195,19 +195,14 @@
                                                     <i class="bi bi-receipt"></i> View Receipt
                                                 </button>
                                             </div>
-                                            <div class="col-3">
+                                            <!-- <div class="col-3">
                                                 <button class="btn btn-info w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
-                                                    <i class="bi bi-envelope-arrow-up"></i> Send SMS
+                                                    <i class="bi bi-envelope-arrow-up"></i> Send Email
                                                 </button>
-                                            </div>
+                                            </div> -->
                                             <div class="col-3">
                                                 <button class="btn btn-warning w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected' || $details['pickup_date'] == null) echo "disabled" ?>">
                                                     <i class="bi bi-envelope-arrow-up"></i> Remind
-                                                </button>
-                                            </div>
-                                            <div class="col-3">
-                                                <button class="btn btn-danger w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
-                                                    <i class="bi bi-check2-circle me-1"></i> Ano pa
                                                 </button>
                                             </div>
                                         </div>
@@ -220,21 +215,21 @@
                                                     <i class="bi bi-receipt"></i> View Receipt
                                                 </button>
                                             </div>
-                                            <div class="col-6">
+                                            <!-- <div class="col-6">
                                                 <button class="btn btn-info w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
-                                                    <i class="bi bi-envelope-arrow-up"></i> Send SMS
+                                                    <i class="bi bi-envelope-arrow-up"></i> Send Email
                                                 </button>
-                                            </div>
+                                            </div> -->
                                             <div class="col-6">
                                                 <button class="btn btn-warning w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected' || $details['pickup_date'] == null) echo "disabled" ?>">
                                                     <i class="bi bi-bell"></i> Remind
                                                 </button>
                                             </div>
-                                            <div class="col-6">
+                                            <!-- <div class="col-6">
                                                 <button class="btn btn-danger w-100 h-100 <?php if ($details['order_status'] == 'Completed' || $details['order_status'] == 'Cancelled' || $details['order_status'] == 'Rejected') echo "disabled" ?>">
                                                     <i class="bi bi-check2-circle me-1"></i> Ano pa
                                                 </button>
-                                            </div>
+                                            </div> -->
                                         </div>
                                     <?php endif; ?>
 

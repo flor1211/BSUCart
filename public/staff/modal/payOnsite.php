@@ -90,7 +90,7 @@
         `);
 
         $.ajax({
-            url: '../../api/staff/order/onsitePayment.php',
+            url: '/bsucart/api/staff/order/onsitePayment.php',
             type: 'POST',
             data: {
                 order_reference: orderReference,

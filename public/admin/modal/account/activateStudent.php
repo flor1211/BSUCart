@@ -56,7 +56,7 @@
             `);
 
             $.ajax({
-                url: '/bsucart/api/admin/student/activateStudent.php',
+                url: '/bsucart/api/admin/account/activateStudent.php',
                 type: 'POST',
                 data: { studentID, reason },
                 dataType: 'json',

@@ -230,7 +230,7 @@
                     //     }
                     // },
                     {
-                        data: 'type',
+                        data: 'mop',
                         render: function(data, type, row) {
                             const formatted = data.charAt(0).toUpperCase() + data.slice(1).toLowerCase();
                             let badgeClass = '';

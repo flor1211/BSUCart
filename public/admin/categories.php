@@ -25,12 +25,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
     <!-- TinyMCE CDN -->
-    <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="https://cdn.tiny.cloud/1/o8jecf5tw1u8tgu8z4zw1mvjjgu791kz2j8m9257eykx0jd6/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
     <!-- DataTables css -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    
     <style>
         .main-content {
             margin-top: 70px;
@@ -60,12 +62,12 @@
             <h1 class="mb-0">Categories</h1>
 
             <div class="ms-auto d-flex align-items-center gap-2">
-                <button class="btn btn-outline-dark btn-sm">
+                <!-- <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
                 <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                </button>
+                </button> -->
                 <div class="vr mx-2"></div>
                 <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                     <i class="bi bi-plus-lg"></i><span> Add Category</span>
@@ -120,8 +122,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
-        
-    <script src="../assets/js/admin.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
+    <script src="/bsucart/public/assets/js/admin.js"></script>
 
 
     <!-- Display -->
@@ -244,5 +249,6 @@
         });
     </script>
 
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
 </body>
 </html>

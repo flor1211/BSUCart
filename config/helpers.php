@@ -12,3 +12,24 @@ function image($blob) {
     // fallback placeholder if blob is empty
     return '../public/assets/images/img_placeholder.jpg'; // replace with your placeholder image path
 }
+
+
+// ===============================
+// ALERT FUNCTIONS 
+// ===============================
+
+    function notyfAlert($status, $message) {
+        $_SESSION['alert'] = [
+            'type' => 'notyf',
+            'status' => $status,
+            'message' => $message
+        ];
+    }
+
+    function sweetAlert($status, $message) {
+        $_SESSION['alert'] = [
+            'type' => 'sweetalert',
+            'status' => $status,
+            'message' => $message
+        ];
+    }

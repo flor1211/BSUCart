@@ -11,6 +11,11 @@
             $this->conn = $db->getConnection();
         }
 
+        public function updateProfileMobileNumber($userID, $mobile){
+            $stmt = $this->conn->prepare("CALL updateMobile(?, ?)");
+            return $stmt->execute([$userID, $mobile]);
+        }
+
         public function findbyEmail($email){
             $stmt = $this->conn->prepare("CALL findbyEmail(?)");
             $stmt->execute([$email]);
@@ -32,6 +37,12 @@
         public function findbyID($googleID){
             $stmt = $this->conn->prepare("CALL findbyID(?)");
             $stmt->execute([$googleID]);
+            return $stmt->fetch() ?: null;
+        }
+
+        public function activationCheck($userID){
+            $stmt = $this->conn->prepare("CALL accountActivateCheck(?)");
+            $stmt->execute([$userID]);
             return $stmt->fetch() ?: null;
         }
 

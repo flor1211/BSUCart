@@ -163,6 +163,8 @@
         branding: false
         });
     </script>
+
+    
     
     <!-- Variation --> 
     <script>
@@ -413,7 +415,7 @@
             });
         });
 
-        // Function to open Edit Product Modal (reuse your existing AJAX code)
+        // Function to open Edit Product Modal
         function openEditProductModal(productID) {
             $.ajax({
                 url: '../../api/admin/product/fetchProductDetails.php', 

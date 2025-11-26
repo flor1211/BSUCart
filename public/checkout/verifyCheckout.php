@@ -1,9 +1,9 @@
 <?php
     session_start();
 
-    echo "<pre>";
-    print_r($_SESSION['code']);
-    echo "</pre>";
+    // echo "<pre>";
+    // print_r($_SESSION['code']);
+    // echo "</pre>";
 
 
     if (!isset($_SESSION['message'])){

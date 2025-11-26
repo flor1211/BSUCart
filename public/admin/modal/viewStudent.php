@@ -102,7 +102,7 @@
         </form>
         
         <div class="row g-3 mb-3">
-          <div class="col-12 col-lg-8">
+          <div class="col-12 col-lg-12">
             
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-0 gap-2">
               <h5 class="fw-bold mb-0">Orders</h5>
@@ -160,15 +160,16 @@
               </table>
             </div>
           </div>
-          <div class="col-12 col-lg-4">
+          <div class="col-12 col-lg-12">
             <h5 class="fw-bold text-secondary mb-0">Activity Logs</h5>
             <hr class="mb-2">
             <div class="table-responsive">
               <table class="table table-striped align-middle text-nowrap w-100" id="activitylogsTable">
                   <thead class="table-danger">
                       <tr>
-                          <th>Type</th>
-                          <th>Date/Time</th>
+                          <th>Activity Type</th>
+                          <th>Description</th>
+                          <th>Timestamp</th>
                       </tr>
                   </thead>
                   <tbody></tbody>
@@ -206,7 +207,7 @@
         
         info: false,
           ajax: {
-              url: '/bsucart/api/admin/student/fetchStudentOrders.php',
+              url: '/bsucart/api/admin/account/fetchStudentOrders.php',
               data: {
                   id: '<?= $userID ?>'
               },
@@ -322,6 +323,45 @@
 
   });
 </script>
+
+<!-- Activity Logs Table -->
+<script>
+  $(document).ready(function () {
+
+      window.activitylogsTable = $('#activitylogsTable').DataTable({
+          info: false,
+          responsive: true,
+          scrollX: false,
+          autoWidth: false,
+          ajax: {
+              url: '/bsucart/api/admin/account/fetchUserActivity.php',
+              data: {
+                  id: '<?= $userID ?>'
+              },
+              dataSrc: 'data',
+          },
+          columns: [
+              { data: 'type', orderable: false, responsivePriority: 1},
+              { data: 'activity', orderable: false, responsivePriority: 99},
+              { data: 'created_at', orderable: true, responsivePriority: 2 },
+          ],
+          order: [[2, 'desc']],
+          dom: `
+            <'row mb-1 mt-1 align-items-end'
+                <'col-md-6 d-flex align-items-center gap-2'f>
+            >
+            <'row'<'col-sm-12'tr>>
+            <'row mt-3'
+                <'col-sm-4 mt-2'l>
+                <'col-sm-4 text-center'i>
+                <'col-sm-4 mt-0 text-end'p>
+            >
+          `,
+      });
+
+    });
+</script>
+
 
     <!-- Edit Details --> 
     <script>

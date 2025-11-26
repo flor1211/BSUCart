@@ -2,22 +2,22 @@
 
   <div class="sidebar">
     <div class="sidebar-brand">
-      <div class="brand-flex">
-        <img src="/bsucart/public/assets/images/admin/jpcslogo.png" width="40px" alt="">
+      <!-- <div class="brand-flex">
+        <img src="/bsucart/public/assets/images/rgo-logo.png" width="40px" alt="">
         
         <div class="brand-icons">
           <span class="las la-bell"></span>
           <span class="las la-user-circle"></span>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <div class="sidebar-main">
       <div class="sidebar-user">
-        <img src="/bsucart/public/assets/images/admin/jpcslogo.png" alt="">
+        <img src="/bsucart/public/assets/images/rgo-logo.jpg" alt="">
         <div>
-          <h3>Sir Floro</h3>
-          <span>staff@gmail.com</span>
+          <h3 class="mt-3" ><?= htmlspecialchars($_SESSION['user_fullname']) ?></h3>
+          <span><?= htmlspecialchars($_SESSION['user_email']) ?></span>
         </div>
       </div>
 
@@ -98,13 +98,19 @@
             </a>
           </li>
           <li>
+            <a href="/bsucart/public/staff/productVariations.php">
+              <span class="las la-calendar"></span>
+              All Product Variations
+            </a>
+          </li>
+          <li>
             <a href="/bsucart/public/staff/categories.php">
               <span class="las la-users"></span>
               All Categories
             </a>
           </li>
         </ul>
-        <div class="menu-head">
+        <!-- <div class="menu-head">
           <span>INVENTORY</span>
         </div>
         <ul>
@@ -120,7 +126,7 @@
               Refunds
             </a>
           </li>
-        </ul>
+        </ul> -->
         <!-- <div class="menu-head">
           <span>USERS</span>
         </div>
@@ -144,7 +150,7 @@
             </a>
           </li>
         </ul> -->
-        <div class="menu-head">
+        <!-- <div class="menu-head">
           <span>Reports</span>
         </div>
         <ul>
@@ -154,13 +160,13 @@
               Reports
             </a>
           </li>
-        </ul>
+        </ul> -->
       </div>
 
       <div class="sidebar-user">
-        <div style="margin-top: 10px">
+        <div style="margin-top: 300px">
           <h3>BatStateU Cart</h3>
-          <span>1:00 PM November 6, 2025</span>
+          <span>All Rights Reserved | 2025</span>
         </div>
       </div>
 

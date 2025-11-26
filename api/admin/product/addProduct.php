@@ -6,6 +6,7 @@
 
     $response = $controller->addProduct($_POST, $_FILES);
 
+
     if ($response['success']) {
         $_SESSION['message'] = $response['message'];
         header("Location: ../../../public/admin/products.php");

@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
     <!-- TinyMCE CDN -->
-    <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="https://cdn.tiny.cloud/1/o8jecf5tw1u8tgu8z4zw1mvjjgu791kz2j8m9257eykx0jd6/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
     <!-- Bootstrap CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -28,6 +28,8 @@
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="../assets/css/staff/newstaff.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 
     <style>
         .main-content {
@@ -73,13 +75,13 @@
             <h2 class="mb-0">Categories</h2>
 
             <div class="ms-auto d-flex align-items-center gap-2">
-                <button class="btn btn-outline-dark btn-sm">
+                <!-- <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
                 <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
                 </button>
-                <div class="vr mx-2"></div>
+                <div class="vr mx-2"></div> -->
                 <!-- <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                     <i class="bi bi-plus-lg"></i><span> Add Category</span>
                 </button> -->
@@ -90,60 +92,56 @@
             <div class="row g-3">
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-primary text-white me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-tags fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Total Categories</h5>
                                 <h3 class="fw-bold">0</h3>
-                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-success text-white me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-check-circle fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Active Categories</h5>
                                 <h3 class="fw-bold">0</h3>
-                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-warning text-dark me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-x-circle fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Inactive Categories</h5>
                                 <h3 class="fw-bold">0</h3>
-                                <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>Review</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow-sm border-0 rounded-start border-start border-info border-start-thick">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-info text-white me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-box-seam fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Total Products</h5>
                                 <h3 class="fw-bold">0</h3>
-                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
                             </div>
                         </div>
                     </div>
@@ -196,7 +194,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
         
-    <script src="../assets/js/admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
+    <script src="/bsucart/public/assets/js/admin.js"></script>
+
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
 
 
     <!-- Display -->

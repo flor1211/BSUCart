@@ -1,12 +1,12 @@
 <?php
-/*
-  session_start();
+
+    session_start();
 
     if (isset($_SESSION['forgotPassPAGE']) == true) {
         header("Location: resetPass.php");
         exit();
     }
-*/
+
 ?>
 
 <!DOCTYPE html>
@@ -20,11 +20,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" href="assets/css/signstyles.css">
+    <!-- <link rel="stylesheet" href="/bsucart/public/assets/css/signstyles.css"> -->
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    
     <style>
         body{
             font-family: 'Nunito Sans', sans-serif;
@@ -124,27 +125,6 @@
 </head>
 <body>
 
-    <!-- NAVBAR -->
-<!-- <nav class="navbar navbar-expand-lg py-1">
-    <div class="container">
-        <a class="navbar-brand nav-link text-white" href="../homepage.php">
-            <i class="bi bi-cart3"></i> BSU Cart
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarNav" aria-controls="navbarNav"
-                aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#"> Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#"> About</a></li>
-            </ul>
-        </div>
-    </div>
-</nav> -->
-
 <div class="row vh-100 g-0">
 
     <!-- Left Image Section -->
@@ -199,6 +179,10 @@
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         const verifyEmailBtn = document.getElementById('btnNext');
@@ -206,61 +190,58 @@
       verifyEmailBtn.addEventListener('click', async function() {
         const emailInput = document.querySelector('input[name="Email"]').value.trim();
         if (!emailInput) {
-          alert('Please enter your email first.');
-          return;
+            // alert('Please enter your email first.');
+            notyfAlert('warning', 'Pelase enter your email address first');
+            return;
         }
 
-        let click = 0;
 
         btnNext.disabled = true;
         const originalText = btnNext.innerHTML;
         btnNext.innerHTML = `
-          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-          NEXT
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            NEXT
         `;
-        click = 1;
 
-        if (click == 1){
-            return;
-        }
 
         try {
-          const checkResponse = await fetch('../../api/auth/forgotPass/checkEmail.php', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({ email: emailInput })
-          });
+            const checkResponse = await fetch('/bsucart/api/auth/forgotPass/checkEmail.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ email: emailInput })
+            });
 
-          const checkData = await checkResponse.json();
+            const checkData = await checkResponse.json();
 
-          if (!checkData.success) {
-            alert(checkData.message || 'Email not found.');
-            click = 0;
-            return;
-          }
+            if (!checkData.success) {
+                notyfAlert('error', checkData.message || 'Email not found.');
+                // alert(checkData.message || 'Email not found.');
+                return;
+            }
 
-          const sendResponse = await fetch('../../api/auth/forgotPass/sendCode.php', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({ type: 'email', value: emailInput })
-          });
+            const sendResponse = await fetch('/bsucart/api/auth/forgotPass/sendCode.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ type: 'email', value: emailInput })
+            });
 
-          const sendData = await sendResponse.json();
+            const sendData = await sendResponse.json();
 
-          if (sendData.success) {
-            const emailModal = new bootstrap.Modal(document.getElementById('verifyEmailModal'));
-            emailModal.show();
+            if (sendData.success) {
+                const emailModal = new bootstrap.Modal(document.getElementById('verifyEmailModal'));
+                emailModal.show();
 
-          } else {
-            alert(sendData.message || 'Failed to send verification code. Please try again.');
-          }
+            } else {
+                // alert(sendData.message || 'Failed to send verification code. Please try again.');
+                notyfAlert('error', sendData.message || 'Failed to send verification code. Please try again.');
+            }
         } catch (error) {
-            alert('Error verifying email. Please try again.');
+            // alert('Error verifying email. Please try again.');
+            sweetAlert('error', 'Error verifying email address. Please try again.');
             console.error(error);
         } finally {
             btnNext.disabled = false;
             btnNext.innerHTML = originalText;
-            click = 0;
         }
       });
 
@@ -268,6 +249,6 @@
       });
     </script>
 
-
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
 </body>
 </html>

@@ -29,6 +29,8 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
     <style>
         .main-content {
             margin-top: 70px;
@@ -116,12 +118,12 @@
             <h1 class="mb-0">Orders</h1>
 
             <div class="ms-auto d-flex align-items-center gap-2">
-                <button class="btn btn-outline-dark btn-sm">
+                <!-- <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
                 <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                </button>
+                </button> -->
                 <div class="vr mx-2"></div>
                 <!-- <button class="btn btn-danger btn-sm " data-bs-toggle="modal" data-bs-target="#addProductModal">
                     <i class="bi bi-plus-lg"></i><span> Add Product</span>
@@ -129,16 +131,16 @@
             </div>
         </div>
 
-        <div class="content">
+        <div class="content">   
 
             <!-- KPI -->
             <div class="container-fluid py-3">
                 <div class="row g-3 mb-4">
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
-                        <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-primary text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-cart3 fs-3"></i>
                                 </div>
                                 <div>
@@ -151,9 +153,9 @@
                     </div>
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
-                        <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
+                        <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-success text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-currency-dollar fs-3"></i>
                                 </div>
                                 <div>
@@ -166,9 +168,9 @@
                     </div>
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
-                        <div class="card shadow border-0 rounded-start border-start border-warning border-start-thick">
+                        <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-warning text-dark me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-people fs-3"></i>
                                 </div>
                                 <div>
@@ -181,9 +183,9 @@
                     </div>
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
-                        <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-info text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-speedometer2 fs-3"></i>
                                 </div>
                                 <div>
@@ -199,37 +201,37 @@
 
                 <div class="row g-2">
                     <a href="/bsucart/public/admin/orders/pendingOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
-                        <div class="card shadow-sm border-3 border-warning">
+                        <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text">Pending</span>
-                                <span id="totalPending" class="badge bg-warning text-dark fs-6">3</span>
+                                <span id="totalPending" class="badge bg-danger text-white fs-6">3</span>
                             </div>
                         </div>
                     </a>
 
                     <a href="/bsucart/public/admin/orders/approvedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
-                        <div class="card shadow-sm border-3 border-primary">
+                        <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text"> Approved</span>
-                                <span id="totalApproved" class="badge bg-primary fs-6">4</span>
+                                <span id="totalApproved" class="badge bg-danger fs-6">4</span>
                             </div>
                         </div>
                     </a>
 
                     <a href="/bsucart/public/admin/orders/readytopickupOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
-                        <div class="card shadow-sm border-3 border-secondary">
+                        <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text">Ready to Pickup</span>
-                                <span id="totalReady" class="badge bg-secondary fs-6">2</span>
+                                <span id="totalReady" class="badge bg-danger fs-6">2</span>
                             </div>
                         </div>
                     </a>
 
                     <a href="/bsucart/public/admin/orders/completedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
-                        <div class="card shadow-sm border-3 border-success">
+                        <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text">Completed</span>
-                                <span id="totalClaimed" class="badge bg-success fs-6">3</span>
+                                <span id="totalClaimed" class="badge bg-danger fs-6">3</span>
                             </div>
                         </div>
                     </a>
@@ -283,10 +285,15 @@
     <!-- Modals -->
     <div id="viewOrderModalContainer"></div>
 
+    <script src="/bsucart/public/assets/js/admin.js"></script>
+    
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
 
     <!-- DataTables and Buttons -->
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -305,6 +312,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
         
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
+
     <script>
 
         $(document).ready(function() {
@@ -357,10 +366,10 @@
                             let badgeClass = '';
                             switch (formatted) {
                                 case 'Onsite':
-                                    badgeClass = 'bg-success';
+                                    badgeClass = 'bg-danger';
                                     break;
                                 case 'Online':
-                                    badgeClass = 'bg-primary';
+                                    badgeClass = 'bg-danger bg-opacity-75';
                                     break;
                                 default:
                                     badgeClass = 'bg-secondary';
@@ -441,11 +450,110 @@
 
             $('div.dataTables_filter label').addClass('mb-0 d-flex align-items-center');
             $('div.dataTables_filter input').addClass('form-control form-control-sm ms-2').attr('placeholder', 'Search...');
+                   
+            // Trigger KPI update every time the table redraws
+            window.ordersTable.on('draw', function () {
+                updateKPI();
+                updateStatusCount();
+            });
+       
         });
 
         
     </script>
+    <!-- KPI -->
+    <script>
 
+        function animateCount(element, start, end, duration = 300) {
+            const range = end - start;
+            let startTime = null;
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * range + start);
+
+                element.textContent = value.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        function updateStatusCount(){
+
+            const table = window.ordersTable;
+            const data = table.rows().data();
+
+            // Count orders per status
+            let statusCounts = {
+                "Pending": 0,
+                "Approved": 0,
+                "Ready to Pick Up": 0,
+                "Completed": 0,
+                "Rejected": 0,
+                "Cancelled": 0
+            };
+
+            for (let i = 0; i < data.length; i++) {
+                let status = data[i].order_status;
+
+                if (statusCounts[status] !== undefined) {
+                    statusCounts[status]++;
+                }
+            }
+
+            // Update KPI per status
+            document.getElementById("totalPending").textContent = statusCounts["Pending"];
+            document.getElementById("totalApproved").textContent = statusCounts["Approved"];
+            document.getElementById("totalReady").textContent = statusCounts["Ready to Pick Up"];
+            document.getElementById("totalClaimed").textContent = statusCounts["Completed"]; 
+            document.getElementById("totalRejected").textContent = statusCounts["Rejected"];
+            document.getElementById("totalCancelled").textContent = statusCounts["Cancelled"];
+
+        }
+
+        function updateKPI() {
+            const table = window.ordersTable;
+            const data = table.rows({ filter: 'applied' }).data();
+
+            let totalOrders = data.length;
+            let totalRevenue = 0;
+            let totalItems = 0;
+            let customers = new Set();
+
+            for (let i = 0; i < data.length; i++) {
+                let row = data[i];
+
+                totalRevenue += parseFloat(row.total_amount);
+
+                if (row.items) {
+                    totalItems += parseInt(row.items);
+                }
+
+                customers.add(row.fullname);
+            }
+
+            const elOrders = document.getElementById("kpi_total_orders");
+            const elRevenue = document.getElementById("kpi_total_revenue");
+            const elItems = document.getElementById("kpi_total_items");
+            const elCustomers = document.getElementById("kpi_total_customers");
+
+            animateCount(elOrders, parseInt(elOrders.textContent.replace(/[^0-9]/g, "")), totalOrders);
+            animateCount(elRevenue, parseInt(elRevenue.textContent.replace(/[^0-9]/g, "")), totalRevenue);
+            animateCount(elItems, parseInt(elItems.textContent.replace(/[^0-9]/g, "")), totalItems);
+            animateCount(elCustomers, parseInt(elCustomers.textContent.replace(/[^0-9]/g, "")), customers.size);
+
+            setTimeout(() => {
+                elRevenue.textContent = "₱" + totalRevenue.toLocaleString();
+            }, 500);
+        }
+
+
+    </script>
     <!-- View Order --> 
     <script>
         $(document).on('click', '.viewOrder', function() {

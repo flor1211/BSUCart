@@ -2,22 +2,22 @@
 
   <div class="sidebar">
     <div class="sidebar-brand">
-      <div class="brand-flex">
-        <img src="/bsucart/public/assets/images/admin/jpcslogo.png" width="40px" alt="">
+      <!-- <div class="brand-flex">
+        <img src="/bsucart/public/assets/images/rgo-logo.jpg" width="40px" alt="">
         
         <div class="brand-icons">
           <span class="las la-bell"></span>
           <span class="las la-user-circle"></span>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <div class="sidebar-main">
       <div class="sidebar-user">
-        <img src="/bsucart/public/assets/images/admin/jpcslogo.png" alt="">
-        <div>
-          <h3>Sir Floro</h3>
-          <span>admin@gmail.com</span>
+        <img src="/bsucart/public/assets/images/rgo-logo.jpg" alt="">
+        <div class="mt-3">
+          <h3><?= $_SESSION['user_fullname'] ?></h3>
+          <span><?= $_SESSION['user_email'] ?></span>
         </div>
       </div>
 
@@ -64,6 +64,12 @@
             <a href="/bsucart/public/admin/products.php">
               <span class="las la-calendar"></span>
               All Products
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/admin/productVariations.php">
+              <span class="las la-calendar"></span>
+              All Variations
             </a>
           </li>
           <li>
@@ -117,12 +123,12 @@
           <span>OTHERS</span>
         </div>
         <ul>
-          <li>
+          <!-- <li>
             <a href="/bsucart/public/admin/reports.php">
               <span class="las la-shopping-cart"></span>
               Reports
             </a>
-          </li>
+          </li> -->
           <li>
             <a href="/bsucart/public/admin/logs.php">
               <span class="las la-shopping-cart"></span>
@@ -135,7 +141,7 @@
       <div class="sidebar-user footer">
         <div style="margin-top: 10px">
           <h3>BatStateU Cart</h3>
-          <span>1:00 PM November 6, 2025</span>
+          <span>All Rights Reserved | 2025
         </div>
       </div>
 

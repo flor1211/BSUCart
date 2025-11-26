@@ -2,6 +2,14 @@
     session_start();
 
     include "includes/session.php";
+    require_once __DIR__ . '/../../controllers/KPIController.php';
+
+    $kpiController = new KPIController();
+
+
+    $result = $kpiController->getStaffDahboardKPI();
+    $kpi = $result['data'];
+    
 ?>
 
 <!DOCTYPE html>
@@ -19,6 +27,9 @@
     <link rel="stylesheet" href="../assets/css/staff/newstaff.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
+
     <style>
         .main-content {
             margin-top: 70px;
@@ -55,9 +66,9 @@
         }
 
         .chart-container {
-            flex: 1 1 400px;       /* allow charts to grow/shrink, min width 400px */
-            max-width: 600px;      /* optional: prevent them from getting too wide */
-            height: 300px;         /* fixed height */
+            flex: 1 1 400px;
+            max-width: 600px;
+            height: 300px;
             background: #fff;
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0,0,0,0.05);
@@ -70,7 +81,7 @@
         }
 
         .chart-container h5 {
-            margin: 20px 0 0 0;    /* remove top margin, small bottom margin */
+            margin: 20px 0 0 0;
             text-align: center;
             font-weight: 600;
             line-height: 1.2;
@@ -97,164 +108,168 @@
     <?php include 'includes/sidebar.php'; ?>
     <?php include 'includes/header.php'; ?>
 
-
+        
     <main class="main-content">
-                    <?php 
-                echo "<pre>";
-                print_r($_SESSION);
-                echo "</pre>";
+            <?php 
+                // echo "<pre>";
+                // print_r($result);
+                // echo "</pre>";
             ?>
         <div class="page-header d-flex align-items-center">
             <h2 class="mb-0">Dashboard</h2>
             <div class="ms-auto d-flex align-items-center gap-2">
-                <button class="btn btn-outline-dark btn-sm">
+                <!-- <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
                 <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
                 </button>
-                <div class="vr mx-2"></div>
-                <!-- <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
-                    <i class="bi bi-plus-lg"></i><span> Add Category</span>
-                </button> -->
+                <div class="vr mx-2"></div> -->
             </div>
         </div>
 
         <!-- KPI -->
         <div class="container-fluid py-3">
             <div class="row g-3">
+                <?php 
+                    // echo "<pre>";
+                    // print_r($_SESSION);
+                    // echo "</pre>";
+                ?>
+            <div class="container-fluid py-4">
+                <div class="row g-3">
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
-                            <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-primary text-white me-3">
-                                    <i class="bi bi-currency-dollar fs-3"></i>
-                                </div>
-                                <div>
-                                    <h5 class="card-title mb-1">Total Sales Today</h5>
-                                    <h3 class="fw-bold">₱3,300.00</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    <!-- Pending KPI -->
+                    <div class="col-sm-6 col-md-4 col-lg-2">
+                        <a href="/bsucart/public/admin/orders/pendingOrders.php" class="text-decoration-none">
+                            <div class="card shadow-sm kpi-card border-start border-5 border-warning">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-muted mb-1">Pending</h6>
+                                            <h3 class="fw-bold text-dark" id="totalPending">
+                                                <?= htmlspecialchars($kpi['total_pending']) ?>
+                                            </h3>
+                                        </div>
+                                        <i class="bi bi-clock-history fs-2 text-warning"></i>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
-                            <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-success text-white me-3">
-                                    <i class="bi bi-cart-check fs-3"></i>
-                                </div>
-                                <div>
-                                    <h5 class="card-title mb-1">Total Orders Today</h5>
-                                    <h3 class="fw-bold">27</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    <!-- Approved KPI -->
+                    <div class="col-sm-6 col-md-4 col-lg-2">
+                        <a href="/bsucart/public/admin/orders/approvedOrders.php" class="text-decoration-none">
+                            <div class="card shadow-sm kpi-card border-start border-5 border-primary">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-muted mb-1">Approved</h6>
+                                            <h3 class="fw-bold" id="totalApproved">
+                                                <?= htmlspecialchars($kpi['total_approved']) ?>
+                                            </h3>
+                                        </div>
+                                        <i class="bi bi-check-circle fs-2 text-primary"></i>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
-                            <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-danger text-white me-3">
-                                    <i class="bi bi-x-circle fs-3"></i>
-                                </div>
-                                <div>
-                                    <h5 class="card-title mb-1">Cancelled Orders</h5>
-                                    <h3 class="fw-bold">1</h3>
-                                    <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>Monitor</small>
+                    <!-- Ready KPI -->
+                    <div class="col-sm-6 col-md-4 col-lg-2">
+                        <a href="/bsucart/public/admin/orders/readytopickupOrders.php" class="text-decoration-none">
+                            <div class="card shadow-sm kpi-card border-start border-5 border-info">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-muted mb-1">Ready</h6>
+                                            <h3 class="fw-bold" id="totalReady">
+                                                <?= htmlspecialchars($kpi['total_ready']) ?>
+                                            </h3>
+                                        </div>
+                                        <i class="bi bi-bag-check fs-2 text-info"></i>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-secondary border-start-thick">
-                            <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-secondary text-white me-3">
-                                    <i class="bi bi-hourglass-split fs-3"></i>
-                                </div>
-                                <div>
-                                    <h5 class="card-title mb-1">Pending Orders</h5>
-                                    <h3 class="fw-bold">30</h3>
-                                    <small class="text-warning"><i class="bi bi-arrow-right me-1"></i>Action needed</small>
+                    <!-- Completed KPI -->
+                    <div class="col-sm-6 col-md-4 col-lg-2">
+                        <a href="/bsucart/public/admin/orders/completedOrders.php" class="text-decoration-none">
+                            <div class="card shadow-sm kpi-card border-start border-5 border-success">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-muted mb-1">Completed</h6>
+                                            <h3 class="fw-bold" id="totalClaimed">
+                                                <?= htmlspecialchars($kpi['total_completed']) ?>
+                                            </h3>
+                                        </div>
+                                        <i class="bi bi-check2-all fs-2 text-success"></i>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
-                            <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-warning text-dark me-3">
-                                    <i class="bi bi-people fs-3"></i>
-                                </div>
-                                <div>
-                                    <h5 class="card-title mb-1">Total Customers</h5>
-                                    <h3 class="fw-bold">120</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    <!-- Rejected KPI -->
+                    <div class="col-sm-6 col-md-4 col-lg-2">
+                        <a href="/bsucart/public/admin/orders/rejectedOrders.php" class="text-decoration-none">
+                            <div class="card shadow-sm kpi-card border-start border-5 border-danger">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-muted mb-1">Rejected</h6>
+                                            <h3 class="fw-bold" id="totalRejected">
+                                                <?= htmlspecialchars($kpi['total_rejected']) ?>
+                                            </h3>
+                                        </div>
+                                        <i class="bi bi-x-circle fs-2 text-danger"></i>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-info border-start-thick">
-                            <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-info text-white me-3">
-                                    <i class="bi bi-calendar-week fs-3"></i>
-                                </div>
-                                <div>
-                                    <h5 class="card-title mb-1">Weekly Revenue</h5>
-                                    <h3 class="fw-bold">₱23,900.00</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
-                            <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-info text-white me-3">
-                                    <i class="bi bi-bar-chart-line fs-3"></i>
-                                </div>
-                                <div>
-                                    <h5 class="card-title mb-1">Monthly Revenue</h5>
-                                    <h3 class="fw-bold">₱111,980.00</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
+                    <!-- Cancelled KPI -->
+                    <div class="col-sm-6 col-md-4 col-lg-2">
+                        <a href="/bsucart/public/admin/orders/cancelledOrders.php" class="text-decoration-none">
+                            <div class="card shadow-sm kpi-card border-start border-5 border-secondary">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="text-muted mb-1">Cancelled</h6>
+                                            <h3 class="fw-bold" id="totalCancelled">
+                                                <?= htmlspecialchars($kpi['total_cancelled']) ?>
+                                            </h3>
+                                        </div>
+                                        <i class="bi bi-slash-circle fs-2 text-secondary"></i>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
 
                 </div>
-                <div class="charts-wrapper mt-4">
-                    <!-- Top Row -->
-                    <div class="top-charts d-flex flex-wrap justify-content-center gap-3 mb-4">
-                        <div class="chart-container">
-                            <h5 class="text-center">Top Selling Products</h5>
-                            <canvas id="myChart"></canvas>
-                        </div>
-                        <div class="chart-container">
-                            <h5 class="text-center">Total Sales per Category</h5>
-                            <canvas id="PieChart"></canvas>
-                        </div>
-                    </div>
 
-                    <!-- Bottom Row -->
-                    <div class="bottom-chart d-flex justify-content-center">
-                        <div class="chart-container">
-                            <h5 class="text-center">Weekly Total Sales per Category</h5>
-                            <canvas id="LineChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-        </div>
+            </div>
+
+
+            
+            </div>
         </div>
 
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
+    <script src="/bsucart/public/assets/js/admin.js"></script>
+
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {

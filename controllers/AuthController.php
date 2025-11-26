@@ -29,18 +29,20 @@
             // Check if Google Sign In
             $user = $this->userModel->signIn($srcode);
 
-            // if ($user['user_googleID'] != null) {
-            //     return ['success' => false, 'message' => 'The email is connected to a Google account. Try to sign in with your Google account.'];
-            // } 
-
             if (!$user){
                 return ['success' => false, 'message' => 'Account not found. Try to create an account'];
             }
 
-            
             // Check password
             if (!password_verify($password, $user['user_password'])){
                 return ['success' => false, 'message' => 'Invalid credentials.'];
+            }
+            
+            // Check if activated
+            $activated = $this->userModel->activationCheck($user['user_id']);
+            
+            if (!$activated){
+                return ['success' => false, 'message' => 'This account is currently deactivated. Contact support@bsucart.com for assistance.'];
             }
 
             return ['success' => true, 'user' => ['id' => $user['user_id'], 'role' => $user['user_role']], 'message' => 'sakses'];
@@ -49,20 +51,28 @@
 
         // Office
         public function signInOffice($username, $password){
+            
             // Check if Google Sign In
             $user = $this->userModel->signInOffice($username);
-
 
             if (!$user){
                 return ['success' => false, 'message' => 'Account not found'];
             }
+
 
             // Check password
             if (!password_verify($password, $user['user_password'])){
                 return ['success' => false, 'message' => 'Invalid credentials.'];
             }
 
-            return ['success' => true, 'user' => ['id' => $user['user_id'], 'role' => $user['user_role']], 'message' => 'sakses'];
+            // Check if activated
+            $activated = $this->userModel->activationCheck($user['user_id']);
+            
+            if (!$activated){
+                return ['success' => false, 'message' => 'This account is currently deactivated. Contact support@bsucart.com for assistance.'];
+            }
+
+            return ['success' => true, 'user' => ['id' => $user['user_id'], 'role' => $user['user_role'], 'email' => $user['user_email']],  'message' => 'sakses'];
             
         }
 
@@ -151,6 +161,14 @@
 
                 // Check by GoogleID
                 $user = $this->userModel->findbyGoogleID($googleId);
+
+                // Check if activated
+                $activated = $this->userModel->activationCheck($user['user_id']);
+                
+                if (!$activated){
+                    return ['success' => false, 'message' => 'This account is currently deactivated. Contact support@bsucart.com for assistance.'];
+                }
+
 
                 if ($user) {   
                     $_SESSION['user_id'] = $user['user_id'];

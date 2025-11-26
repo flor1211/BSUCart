@@ -151,9 +151,9 @@
               <table class="table table-striped align-middle text-nowrap w-100" id="activitylogsTable">
                   <thead class="table-danger">
                       <tr>
-                          <th>Type</th>
-                          <th>Action</th>
-                          <th>Date/Time</th>
+                          <th>Activity Type</th>
+                          <th>Description</th>
+                          <th>Timestamp</th>
                       </tr>
                   </thead>
                   <tbody></tbody>
@@ -180,6 +180,44 @@
   document.getElementById('viewStaffModal').addEventListener('hidden.bs.modal', function () {
     this.querySelector('form').reset();
   });
+</script>
+
+<!-- Activity Logs Table -->
+<script>
+  $(document).ready(function () {
+
+      window.activitylogsTable = $('#activitylogsTable').DataTable({
+          info: false,
+          responsive: true,
+          scrollX: false,
+          autoWidth: false,
+          ajax: {
+              url: '/bsucart/api/admin/account/fetchUserActivity.php',
+              data: {
+                  id: '<?= $userID ?>'
+              },
+              dataSrc: 'data',
+          },
+          columns: [
+              { data: 'type', orderable: false, responsivePriority: 1},
+              { data: 'activity', orderable: false, responsivePriority: 99},
+              { data: 'created_at', orderable: true, responsivePriority: 2 },
+          ],
+          order: [[2, 'desc']],
+          dom: `
+            <'row mb-1 mt-1 align-items-end'
+                <'col-md-6 d-flex align-items-center gap-2'f>
+            >
+            <'row'<'col-sm-12'tr>>
+            <'row mt-3'
+                <'col-sm-4 mt-2'l>
+                <'col-sm-4 text-center'i>
+                <'col-sm-4 mt-0 text-end'p>
+            >
+          `,
+      });
+
+    });
 </script>
 
 

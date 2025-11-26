@@ -10,6 +10,16 @@
 
         }
 
+        public function fetchStudentPicks(){
+            $product = $this->productModel->getStudentPicks();
+
+            if (!$product){
+                return ['success' => false, 'message' => 'Failed to get student picks.'];
+            }
+
+            return ['success' => true, 'data' => $product];
+        }
+
         public function addProduct($postData, $fileData) {
             $name = trim($postData['productName'] ?? '');
             $description = trim($postData['productDescription'] ?? '');
@@ -18,6 +28,8 @@
             if (empty($name) || empty($category)) {
                 return ['success' => false, 'message' => 'Product name and category are required.'];
             }
+
+
 
             // Variations
             $variations = [];
@@ -30,6 +42,7 @@
                     ];
                 }
             }
+
 
             // Images to Base64
             $images = [];
@@ -61,7 +74,7 @@
             // DEBUG
             // echo "<pre>";
             // echo "Product array being sent to model:\n";
-            // print_r($productArray);
+            // echo json_encode($productArray);
             // echo "</pre>";
             // exit(); 
 
@@ -229,6 +242,15 @@
             return ['success' => true, 'data' => $products];
         }
 
+        public function fetchAdminProductVariations(){
+            $variations = $this->productModel->getAdminProductVariations();
+
+            if (!$variations) {
+                return ['success' => false, 'message' => 'There is no variations available.'];
+            }
+
+            return ['success' => true, 'data' => $variations];
+        }
 
         public function fetchProductDetails($id) {
             $product = $this->productModel->getProductDetails($id);

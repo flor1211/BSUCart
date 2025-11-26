@@ -3,7 +3,6 @@
     session_start();
     
     include "includes/session.php";
-
 ?>
 
 <!DOCTYPE html>
@@ -24,12 +23,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
     <!-- TinyMCE CDN -->
-    <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="https://cdn.tiny.cloud/1/o8jecf5tw1u8tgu8z4zw1mvjjgu791kz2j8m9257eykx0jd6/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
     <!-- DataTables css -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 
     <style>
         .main-content {
@@ -60,13 +61,6 @@
             <h1 class="mb-0">Products</h1>
 
             <div class="ms-auto d-flex align-items-center gap-2">
-                <button class="btn btn-outline-dark btn-sm">
-                    <i class="bi bi-download"></i><span><strong> Import</strong></span> 
-                </button>
-                <button class="btn btn-outline-dark btn-sm">
-                    <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
-                </button>
-                <div class="vr mx-2"></div>
                 <button class="btn btn-danger btn-sm " data-bs-toggle="modal" data-bs-target="#addProductModal">
                     <i class="bi bi-plus-lg"></i><span> Add Product</span>
                 </button>
@@ -101,17 +95,10 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
 
-
-    <!-- Modals -->
-    <?php include "modal/addProduct.php" ?>
-    <?php include "modal/editProduct.php" ?>
-    <?php include "modal/addCategory.php" ?>
-
-    <?php include "modal/updateStock.php" ?>
-    <?php include "modal/updatePrice.php" ?>
-    <?php include "modal/updateStatus.php" ?>
-
+    <script src="/bsucart/public/assets/js/admin.js"></script>
 
     <!-- DataTables and Buttons -->
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -130,15 +117,25 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
-        
-    <script src="../assets/js/admin.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <?php include __DIR__ . '/../../../config/alerts.php'; ?>
+    <div id="manageProductModalContainer"></div>
+
+    <?php include "modal/addProduct.php" ?>
+    <?php include "modal/addCategory.php" ?>
 
     <script>
         $(document).ready(function() {
+
+            initImageUpload('#addProductModal');
             const table = $('#productsTable').DataTable({
                 responsive: true,
                 ajax: {
-                    url: '../../api/admin/fetchAdminProducts.php',
+                    url: '/bsucart/api/admin/fetchAdminProducts.php',
                     dataSrc: ''
                 },
                 columns: [
@@ -168,7 +165,7 @@
                 ],
                 dom: `
                     <'row mb-3 d-flex align-items-center justify-content-between'
-                        <'col-sm-6 d-flex align-items-center gap-2'f<'categoryFilter'>>
+                        <'col-sm-6 d-flex align-items-center gap-2'f<'categoryFilter'><'stockFilter'>>
                         <'col-sm-6 text-end'B>
                     >
                     <'row'<'col-sm-12'tr>>
@@ -275,175 +272,30 @@
 
     </script>
 
-
     <!-- Edit Product -->
     <script>
-
-        let productID = 0;
-
-        function loadCategories(callback) {
-            const categorySelect = document.getElementById("editproductCategory");
-            fetch("/bsucart/api/admin/fetchCategories.php")
-                .then(res => res.json())
-                .then(data => {
-                    categorySelect.innerHTML = '';
-
-                    const selectOption = document.createElement("option");
-                    selectOption.value = '';
-                    selectOption.disabled = true;
-                    selectOption.selected = true;
-                    selectOption.textContent = 'Select Category';
-                    categorySelect.appendChild(selectOption);
-
-                    // Add fetched categories
-                    if (data.success && data.data.length > 0) {
-                        data.data.forEach(cat => {
-                            const option = document.createElement("option");
-                            option.value = cat.category_id;
-                            option.textContent = cat.category_name;
-                            categorySelect.appendChild(option);
-                        });
-                    }
-
-                    // add "+ Add Category" 
-                    const addOption = document.createElement("option");
-                    addOption.value = "addCategory";
-                    addOption.textContent = "+ Add Category";
-                    categorySelect.appendChild(addOption);
-
-                    if (callback) callback();
-                })
-                .catch(err => {
-                    console.error("Error loading categories:", err);
-                    if (callback) callback();
-                });
-        }
-
         $(document).on('click', '.editProduct', function() {
-            productID = $(this).data('id');
+            const productID = $(this).data('id');
 
-            $.ajax({
-                url: '../../api/admin/product/fetchProductDetails.php',
-                type: 'GET',
-                data: { id: productID },
-                dataType: 'json',
-                success: function(res) {
-                    if (!res.success) {
-                        alert('Product not found.');
-                        return;
-                    }
+            $.get('/bsucart/public/admin/modal/editProduct.php', { id: productID }, function(modalHtml) {
+                $('#manageProductModalContainer').html(modalHtml);
 
-                    const data = res.data;
+                const modalEl = document.getElementById('editProductModal');
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
 
-                    $('#editproductID').val(data.product_id);
-                    $('#editproductName').val(data.product_name);
-                    tinymce.get('editProductDescription').setContent(data.product_description || '');
+                $(modalEl).on('hidden.bs.modal', function() {
+                    $(this).remove();
 
-                    loadCategories(() => {
-                        if(data.category_id){
-                            $('#editproductCategory').val(data.category_id);
-                        }
-                    });
-
-                    const container = $('#editvariationContainer');
-                    container.empty();
-
-                    const variations = data.variations?.data || [];
-
-                    if (variations.length > 0) {
-                        variations.forEach(v => {
-                            const row = `
-                            <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap" data-id="${v.id}">
-                                <div class="flex-grow-1">
-                                    <input type="text" class="form-control shadow-sm" name="variationName[]" value="${v.name}" readonly data-existing="true">
-                                </div>
-                                <div class="flex-grow-2">
-                                    <div class="input-group">
-                                        <input type="number" class="form-control shadow-sm price-input"
-                                            name="variationPrice[]"
-                                            value="${v.price}"
-                                            data-id="${v.id}"
-                                            placeholder="${v.price}"
-                                            required>
-                                        <button type="button" class="btn btn-outline-success update-price-btn"
-                                            data-id="${v.id}">
-                                            <i class="bi bi-arrow-repeat"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="flex-grow-2">
-                                    <div class="input-group">
-                                        <input type="number" class="form-control shadow-sm stock-input"
-                                            name="variationStock[]"
-                                            value="${v.stock}"
-                                            data-id="${v.id}"
-                                            placeholder="${v.stock}"
-                                            required>
-                                        <button type="button" class="btn btn-outline-success update-stock-btn"
-                                            data-id="${v.id}">
-                                            <i class="bi bi-arrow-repeat"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="text-center" style="width: 130px;">
-                                    <div class="form-check form-switch d-flex align-items-center justify-content-center">
-                                        <input class="form-check-input toggle-status-switch shadow-sm"
-                                            type="checkbox"
-                                            id="toggleStatus${v.id}"
-                                            data-status="${v.onsale ? 'active' : 'inactive'}"
-                                            data-id="${v.id}"
-                                            ${v.onsale ? 'checked' : ''}
-                                            data-existing="true">
-                                        <label class="form-check-label ms-2 mt-1 fw-semibold ${v.onsale ? 'text-success' : 'text-secondary'}"
-                                            for="toggleStatus${v.id}">
-                                            ${v.onsale ? 'Active' : 'Inactive'}
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-                            `;
-                            container.append(row);
-                        });
-                    } else {
-                        // if no variations
-                        const emptyRow = `
-                        <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap">
-                            <div class="flex-grow-1">
-                                <input type="text" class="form-control shadow-sm" name="variationName[]" placeholder="Variation name" required>
-                            </div>
-                            <div class="flex-grow-2">
-                                <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
-                            </div>
-                            <div class="flex-grow-2">
-                                <input type="number" class="form-control shadow-sm stock-input" name="variationStock[]" placeholder="0" required>
-                            </div>
-                            <div style="width:50px;">
-                                <button type="button" class="btn btn-danger w-100 remove-variation d-none">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                        `;
-                        container.append(emptyRow);
-                    }
-
-                    $('#editProductModal').modal('show');
-                },
-                error: function(err){
-                    console.error(err);
-                    alert('Failed to fetch product data.');
-                }
+                    $('.modal-backdrop').remove();
+                });
+            }).fail(function() {
+                alert('Failed to load modal.');
             });
         });
     </script>
 
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            initImageUpload("#addProductModal");
-            initImageUpload("#editProductModal");
-        });
-    </script>
 
 
 

@@ -47,8 +47,6 @@
             $_SESSION['code'][$value] = $code;
             $_SESSION['email'] = $value;
 
-
-            
             echo json_encode(['success' => true, 'message' => $send['message']]);
         } else {
             http_response_code(500);

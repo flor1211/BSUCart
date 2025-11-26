@@ -27,6 +27,8 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    
     <style>
         .main-content {
             margin-top: 70px;
@@ -56,7 +58,7 @@
         <div class="page-header d-flex align-items-center">
             <h1 class="mb-0">Logs</h1>
 
-            <div class="ms-auto d-flex align-items-center gap-2">
+            <!-- <div class="ms-auto d-flex align-items-center gap-2">
                 <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
@@ -64,7 +66,7 @@
                     <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
                 </button>
                 <div class="vr mx-2"></div>
-            </div>
+            </div> -->
         </div>
 
         <div class="content">
@@ -79,8 +81,8 @@
                             <th>Type</th>
                             <th>Message</th>
                             <th>Status</th>
-                            <!-- <th>Created at</th> -->
-                            <th>Action</th> 
+                            <th>Created at</th>
+                            <!-- <th>Action</th>  -->
                         </tr>
                     </thead>
                 </table>
@@ -97,8 +99,8 @@
                             <th>Type</th>
                             <th>Message</th>
                             <th>Status</th>
-                            <!-- <th>Created at</th> -->
-                            <th>Action</th> 
+                            <th>Created at</th>
+                            <!-- <th>Action</th>  -->
                         </tr>
                     </thead>
                 </table>
@@ -128,8 +130,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
         
-    <script src="../assets/js/admin.js"></script>
+    <script src="/bsucart/public/assets/js/admin.js"></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
+
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
 
     <!-- Display -->
     <script>
@@ -145,22 +152,22 @@
                     {data: 'type'},
                     {data: 'message'},
                     {data: 'status'},
-                    // {data: 'created_at'},
-                    {
-                        data: null,
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            return `
-                                <button class="btn btn-sm btn-primary me-1 editStudent" data-id="${row.user_id}">
-                                    <i class="bi bi-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-danger deleteStudent" data-id="${row.user_id}">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            `;
-                        }
-                    }
+                    {data: 'created_at'}
+                    // {
+                    //     data: null,
+                    //     orderable: false,
+                    //     searchable: false,
+                    //     render: function(data, type, row) {
+                    //         return `
+                    //             <button class="btn btn-sm btn-primary me-1 editStudent" data-id="${row.user_id}">
+                    //                 <i class="bi bi-pencil"></i>
+                    //             </button>
+                    //             <button class="btn btn-sm btn-danger deleteStudent" data-id="${row.user_id}">
+                    //                 <i class="bi bi-trash"></i>
+                    //             </button>
+                    //         `;
+                    //     }
+                    // }
                 ],
                 dom: `
                     <'row mb-3'
@@ -204,22 +211,22 @@
                     {data: 'type'},
                     {data: 'message'},
                     {data: 'status'},
-                    // {data: 'created_at'},
-                    {
-                        data: null,
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row) {
-                            return `
-                                <button class="btn btn-sm btn-primary me-1 editStudent" data-id="${row.user_id}">
-                                    <i class="bi bi-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-danger deleteStudent" data-id="${row.user_id}">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            `;
-                        }
-                    }
+                    {data: 'created_at'}
+                    // {
+                    //     data: null,
+                    //     orderable: false,
+                    //     searchable: false,
+                    //     render: function(data, type, row) {
+                    //         return `
+                    //             <button class="btn btn-sm btn-primary me-1 editStudent" data-id="${row.user_id}">
+                    //                 <i class="bi bi-pencil"></i>
+                    //             </button>
+                    //             <button class="btn btn-sm btn-danger deleteStudent" data-id="${row.user_id}">
+                    //                 <i class="bi bi-trash"></i>
+                    //             </button>
+                    //         `;
+                    //     }
+                    // }
                 ],
                 dom: `
                     <'row mb-3'

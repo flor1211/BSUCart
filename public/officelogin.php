@@ -23,6 +23,8 @@
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
     <style>
         body{
             font-family: 'Nunito Sans', sans-serif;
@@ -122,17 +124,6 @@
 </head>
 <body>
 
-        <!-- NAVBAR -->
-    <!-- <nav class="navbar navbar-expand-lg py-1">
-        <div class="container bg-danger">
-            <a class="navbar-brand nav-link text-white" href="../homepage.php"><i class="bi bi-cart3"></i> BSU Cart</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-        </div>
-    </nav> -->
-
     <div class="row vh-100 g-0">
 
         <div class="col-lg-6 position-relative d-none d-lg-block">
@@ -148,16 +139,6 @@
                         <h3 class="fw-bold">Log in</h3>
                         <p class="text-secondary">Staff and Administrator</p>
                     </div>
-
-                    <!-- <button class="btn btn-custom w-100 mb-3">
-                        <i class='bi bi-google me-2 fs-5'></i>
-                        Log in with Google
-                    </button>
-
-                    <div class="position-relative mb-4">
-                        <hr class="text-secondary-divider">
-                        <div class="divider-content-center">or</div>
-                    </div> -->
 
                     <form id="form" action="/bsucart/api/auth/officelogin.php" method="POST">
                         <div class="input-group mb-3">
@@ -180,6 +161,15 @@
                             <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="btnSpinner"></span>
                             Log In
                         </button>
+
+                        <div class="text-center mt-2">
+                            <small>
+                                Are you a customer? 
+                                <a href="/bsucart/public/signIn.php" class="fw-semibold">
+                                    Login here
+                                </a>
+                            </small>
+                        </div>
                     </form>
 
                     <div class="text-center <?php if($message != null) echo 'mb-3' ?>">
@@ -188,9 +178,6 @@
                         </p>
                     </div>
 
-                    <!-- <div class="text-center">
-                        <small>Don't have an account? <a href="#">Sign Up</a></small>
-                    </div> -->
 
                 </div>
             </div>
@@ -198,14 +185,12 @@
 
     </div>
 
-    <!-- FOOTER -->
-    <!-- <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
-        <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
-    </footer> -->
-
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
 
         const togglePassword = document.getElementById("togglePassword");
@@ -236,6 +221,8 @@
             btnSpinner.classList.remove('d-none');
         });
     </script>
+
+    <?php include __DIR__ . '/../config/alerts.php'; ?>
 
 </body>
 </html>

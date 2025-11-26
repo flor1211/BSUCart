@@ -15,7 +15,7 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
         <!-- TinyMCE CDN -->
-        <script src="https://cdn.tiny.cloud/1/9y9sgvu4boelofvul63l2fknzx3njz1zgcwzz9dcygqenqmf/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+        <script src="https://cdn.tiny.cloud/1/o8jecf5tw1u8tgu8z4zw1mvjjgu791kz2j8m9257eykx0jd6/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
         <!-- Bootstrap CDN -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -25,6 +25,9 @@
         <!-- DataTables css -->
         <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
         <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
 
         <link rel="stylesheet" href="../assets/css/staff/newstaff.css">
         <style>
@@ -69,13 +72,13 @@
             <h2 class="mb-0">Products</h2>
 
             <div class="ms-auto d-flex align-items-center gap-2">
-                <button class="btn btn-outline-dark btn-sm">
+                <!-- <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-download"></i><span><strong> Import</strong></span> 
                 </button>
                 <button class="btn btn-outline-dark btn-sm">
                     <i class="bi bi-upload"></i><span><strong> Export</strong></span> 
                 </button>
-                <div class="vr mx-2"></div>
+                <div class="vr mx-2"></div> -->
                 <!-- <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                     <i class="bi bi-plus-lg"></i><span> Add Category</span>
                 </button> -->
@@ -86,45 +89,42 @@
             <div class="row g-3">
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-primary text-white me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-box fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Total Products</h5>
                                 <h3 class="fw-bold">0</h3>
-                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Updated</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-success text-white me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-star-fill fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Best-Selling</h5>
                                 <h3 class="fw-bold">3</h3>
-                                <small class="text-success"><i class="bi bi-arrow-up me-1"></i>Highest Sales</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-sm-6 col-md-3">
-                    <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                    <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
-                            <div class="icon-circle bg-warning text-dark me-3">
+                            <div class="icon-circle bg-danger text-white me-3">
                                 <i class="bi bi-exclamation-triangle fs-3"></i>
                             </div>
                             <div>
                                 <h5 class="card-title mb-1">Low Stock Items</h5>
                                 <h3 class="fw-bold">0</h3>
-                                <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>Check inventory</small>
                             </div>
                         </div>
                     </div>
@@ -139,7 +139,6 @@
                             <div>
                                 <h5 class="card-title mb-1">Out of Stock</h5>
                                 <h3 class="fw-bold">0</h3>
-                                <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>Needs restocking</small>
                             </div>
                         </div>
                     </div>
@@ -193,7 +192,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
         
-    <script src="../assets/js/admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
+    <script src="/bsucart/public/assets/js/admin.js"></script>
+
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
 
     <?php include "modal/viewProduct.php" ?>
 
@@ -217,7 +221,7 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-warning me-1 viewProduct" data-id="${row.product_id}">
+                                <button class="btn btn-sm btn-danger me-1 viewProduct" data-id="${row.product_id}">
                                     <i class="bi bi-eye"></i> View More
                                 </button>
                             `;

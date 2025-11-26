@@ -9,6 +9,16 @@
             $this->userModel = new User();
 
         }
+
+        public function updateProfileMobileNumber($userID, $number){
+            $profile = $this->userModel->updateProfileMobileNumber($userID, $number);
+
+            if (!$profile) {
+                return ['success' => false, 'message' => 'Failed to update mobile number.'];
+            }
+
+            return ['success' => true, 'message' => 'Mobile number updated successfully.'];
+        }
         
         public function fetchUserProfile($userID){
             $profile = $this->userModel->getUserProfile($userID);

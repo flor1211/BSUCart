@@ -24,6 +24,8 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
     <style>
         .main-content {
             margin-top: 70px;
@@ -118,9 +120,9 @@
                 <div class="row g-3 mb-4">
 
                     <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-primary text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-cart3 fs-3"></i>
                                 </div>
                                 <div>
@@ -133,9 +135,9 @@
                     </div>
 
                     <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-success text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-currency-dollar fs-3"></i>
                                 </div>
                                 <div>
@@ -148,9 +150,9 @@
                     </div>
 
                     <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-warning text-dark me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-people fs-3"></i>
                                 </div>
                                 <div>
@@ -163,9 +165,9 @@
                     </div>
 
                     <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-info text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-speedometer2 fs-3"></i>
                                 </div>
                                 <div>
@@ -245,6 +247,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
     
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
+    <script src="/bsucart/public/assets/js/admin.js"></script>
+
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
+
     <!-- Online Transactions -->
     <script>
         $(document).ready(function() {

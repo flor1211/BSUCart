@@ -140,7 +140,7 @@
     .status-ready { background: #ff6207ff; color; }
     .status-completed { background: #28a745;}
     .status-cancelled { background: #d50f0fff;}
-   
+    
     .order-item {
       display: flex;
       justify-content: space-between;

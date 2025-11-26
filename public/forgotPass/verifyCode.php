@@ -18,8 +18,6 @@
         </div>
       </form>
 
-
-
       <p class="text-center small m-0">
         Didn't receive the code? <a href="#" id="resendEmail">Resend</a>
       </p>

@@ -9,7 +9,6 @@
 
     $message = $_SESSION['message'] ?? null;
 
-    session_unset();
 
 ?>
 <!DOCTYPE html>
@@ -29,6 +28,8 @@
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 
     <style>
         body{
@@ -129,17 +130,6 @@
 </head>
 <body>
 
-        <!-- NAVBAR -->
-    <!-- <nav class="navbar navbar-expand-lg py-1">
-        <div class="container bg-danger">
-            <a class="navbar-brand nav-link text-white" href="../homepage.php"><i class="bi bi-cart3"></i> BSU Cart</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-        </div>
-    </nav> -->
-
     <div class="row vh-100 g-0">
 
         <div class="col-lg-6 position-relative d-none d-lg-block">
@@ -155,11 +145,6 @@
                         <h3 class="fw-bold">Log In</h3>
                         <p class="text-secondary">Student</p>
                     </div>
-
-                    <!-- <button class="btn btn-custom w-100 mb-3">
-                        <i class='bi bi-google me-2 fs-5'></i>
-                        Log in with Google
-                    </button> -->
 
                     <a href="/bsucart/api/auth/googleSignIn.php" class="btn btn-custom w-100 mb-3" id="googleSignInBtn">
                         <i class='bi bi-google me-2 fs-5'></i>
@@ -187,10 +172,6 @@
                         </div>
 
                         <div class="input-group mb-3 d-flex justify-content-end">
-                            <!-- <div class="form-check">
-                                <input type="checkbox" class="form-check-input" id="formCheck">
-                                <label for="formCheck" class="form-check-label text-secondary"><small>Remember me</small></label>
-                            </div> -->
                             <div><small><a href="/bsucart/public/forgotpass/forgotpass.php">Forgot Password?</a></small></div>
                         </div>
 
@@ -203,6 +184,15 @@
                     <div class="text-center">
                         <small>Don't have an account? <a href="/bsucart/public/signup.php">Sign Up</a></small>
                     </div>
+
+                        <div class="text-center mt-2">
+                            <small>
+                                Are you a staff or administrator? 
+                                <a href="/bsucart/public/officelogin.php" class="fw-semibold">
+                                    Login here
+                                </a>
+                            </small>
+                        </div>  
 
                     <div class="text-center <?php if($message != null) echo 'mb-3' ?>">
                         <p class="text-center small" style="color:red;">
@@ -217,14 +207,13 @@
 
     </div>
 
-    <!-- FOOTER -->
-    <!-- <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
-        <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
-    </footer> -->
 
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
         $(document).ready(function() {
@@ -272,19 +261,9 @@
         });
 
 
-        // const googleBtn = document.getElementById('googleSignInBtn');
-        // const googleSpinner = document.getElementById('btnGoogleSpinner');
-
-        // googleBtn.onclick = function() {
-        //     googleBtn.disabled = true;
-        //     console.log('hey');
-        //     googelBtn.style.backgroundColor = 'red';
-        //     // googleSpinner.classlist.remove('d-none');
-        // };
 
     </script>
 
-
-
+    <?php include __DIR__ . '/../config/alerts.php'; ?>
 </body>
 </html>

@@ -21,6 +21,9 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+
+
     <style>
         .main-content {
             margin-top: 70px;
@@ -103,8 +106,7 @@
 <body>
 
     <!-- Sidebar -->
-    <?php include "includes/sidebar.php" ?>
-
+    <?php include "includes/sidebar.php"; ?>
     <?php include 'includes/header.php'; ?>
 
     <main class="main-content">
@@ -115,9 +117,9 @@
                 <div class="row g-3 mb-4">
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
-                        <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-primary text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-cart3 fs-3"></i>
                                 </div>
                                 <div>
@@ -130,9 +132,9 @@
                     </div>
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
-                        <div class="card shadow border-0 rounded-start border-start border-success border-start-thick">
+                        <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-success text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-currency-dollar fs-3"></i>
                                 </div>
                                 <div>
@@ -145,9 +147,9 @@
                     </div>
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
-                        <div class="card shadow border-0 rounded-start border-start border-warning border-start-thick">
+                        <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-warning text-dark me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-people fs-3"></i>
                                 </div>
                                 <div>
@@ -160,9 +162,9 @@
                     </div>
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
-                        <div class="card shadow border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-info text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-speedometer2 fs-3"></i>
                                 </div>
                                 <div>
@@ -178,37 +180,37 @@
 
                 <div class="row g-2">
                     <a href="/bsucart/public/staff/orders/pendingOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
-                        <div class="card shadow-sm border-3 border-warning">
+                        <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text">Pending</span>
-                                <span id="totalPending" class="badge bg-warning text-dark fs-6">3</span>
+                                <span id="totalPending" class="badge bg-danger text-white fs-6">0</span>
                             </div>
                         </div>
                     </a>
 
                     <a href="/bsucart/public/staff/orders/approvedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
-                        <div class="card shadow-sm border-3 border-primary">
+                        <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text"> Approved</span>
-                                <span id="totalApproved" class="badge bg-primary fs-6">4</span>
+                                <span id="totalApproved" class="badge bg-danger fs-6">0</span>
                             </div>
                         </div>
                     </a>
 
                     <a href="/bsucart/public/staff/orders/readytopickupOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
-                        <div class="card shadow-sm border-3 border-secondary">
+                        <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text">Ready to Pickup</span>
-                                <span id="totalReady" class="badge bg-secondary fs-6">2</span>
+                                <span id="totalReady" class="badge bg-danger fs-6">0</span>
                             </div>
                         </div>
                     </a>
 
                     <a href="/bsucart/public/staff/orders/completedOrders.php" class="col-sm-4 col-md-4 col-lg-2 text-decoration-none">
-                        <div class="card shadow-sm border-3 border-success">
+                        <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text">Completed</span>
-                                <span id="totalClaimed" class="badge bg-success fs-6">3</span>
+                                <span id="totalClaimed" class="badge bg-danger fs-6">0</span>
                             </div>
                         </div>
                     </a>
@@ -217,7 +219,7 @@
                         <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text">Rejected</span>
-                                <span id="totalRejected" class="badge bg-danger fs-6">1</span>
+                                <span id="totalRejected" class="badge bg-danger fs-6">0</span>
                             </div>
                         </div>
                     </a>
@@ -226,7 +228,7 @@
                         <div class="card shadow-sm border-3 border-danger">
                             <div class="card-body px-3 py-2 d-flex justify-content-between align-items-center">
                                 <span class="status-text">Cancelled</span>
-                                <span id="totalCancelled" class="badge bg-danger fs-6">5</span>
+                                <span id="totalCancelled" class="badge bg-danger fs-6">0</span>
                             </div>
                         </div>
                     </a>
@@ -238,7 +240,7 @@
             <div class="container-fluid px-1 py-2">
                 <div class="table-responsive">
                     <table id="ordersTable" class="table table-striped table-bordered align-middle" style="width:100%">
-                        <thead class="table-dark">
+                        <thead class="table-danger">
                             <tr>
                                 <!-- <th>ID</th> -->
                                 <th>Order Reference</th>
@@ -286,6 +288,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
     
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+
+    <script src="/bsucart/public/assets/js/admin.js"></script>
+
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
+
     <script>
 
         $(document).ready(function() {
@@ -331,17 +340,17 @@
                         }
                     },
                     {
-                        data: 'type',
+                        data: 'mop',
                         responsivePriority: 5,
                         render: function(data, type, row) {
                             const formatted = data.charAt(0).toUpperCase() + data.slice(1).toLowerCase();
                             let badgeClass = '';
                             switch (formatted) {
                                 case 'Onsite':
-                                    badgeClass = 'bg-success';
+                                    badgeClass = 'bg-danger';
                                     break;
                                 case 'Online':
-                                    badgeClass = 'bg-primary';
+                                    badgeClass = 'bg-danger bg-opacity-50';
                                     break;
                                 default:
                                     badgeClass = 'bg-secondary';
