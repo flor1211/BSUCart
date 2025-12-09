@@ -152,10 +152,14 @@
                             <span class="input-group-text" id="togglePassword" style="cursor: pointer;">
                             <i class="bi bi-eye" id="toggleIcon"></i>
                         </div>
-
                         <div class="input-group mb-3 d-flex justify-content-end">
-                            <div><small><a href="#">Forgot Password?</a></small></div>
+                            <div><small><a href="/bsucart/public/forgotpass/forgotpass.php">Forgot Password?</a></small></div>
                         </div>
+
+
+                        <!-- <div class="input-group mb-3 d-flex justify-content-end">
+                            <div><small><a href="#">Forgot Password?</a></small></div>
+                        </div> -->
 
                         <button id="loginBtn" class="btn btn-custom btn-lg w-100 mb-3">
                             <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="btnSpinner"></span>

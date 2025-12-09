@@ -1,14 +1,11 @@
 <?php
-
-
     session_start();
+
+    
 
     // echo "<pre>";
     // print_r ($_SESSION);
     // echo "</pre>";
-
-    $message = $_SESSION['message'] ?? null;
-
 
 ?>
 <!DOCTYPE html>
@@ -168,7 +165,7 @@
                             <input type="password" class="form-control" placeholder="Password" name="password" id="password" required>
                             <span class="input-group-text" id="togglePassword" style="cursor: pointer;">
                             <i class="bi bi-eye" id="toggleIcon"></i>
-                    </span>
+                            </span>
                         </div>
 
                         <div class="input-group mb-3 d-flex justify-content-end">
@@ -182,7 +179,7 @@
                     </form>
 
                     <div class="text-center">
-                        <small>Don't have an account? <a href="/bsucart/public/signup.php">Sign Up</a></small>
+                        <small>Don't have an account? <a href="/bsucart/public/signUp.php">Sign Up</a></small>
                     </div>
 
                         <div class="text-center mt-2">
@@ -194,11 +191,11 @@
                             </small>
                         </div>  
 
-                    <div class="text-center <?php if($message != null) echo 'mb-3' ?>">
+                    <!-- <div class="text-center <?php if($message != null) echo 'mb-3' ?>">
                         <p class="text-center small" style="color:red;">
-                            <?= htmlspecialchars($message) ?>
+                            </?= htmlspecialchars($message) ?>
                         </p>
-                    </div>
+                    </div> -->
 
                     
                 </div>
@@ -265,5 +262,8 @@
     </script>
 
     <?php include __DIR__ . '/../config/alerts.php'; ?>
+
+
+
 </body>
 </html>

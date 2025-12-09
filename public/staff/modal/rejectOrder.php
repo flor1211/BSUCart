@@ -63,7 +63,7 @@
         const reason = $('#rejectReason').val().trim();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            notyf.error('Invalid order reference.');
             return;
         }
 
@@ -81,7 +81,7 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Order rejected successfully.');
+                    notyf.success('Order rejected successfully.');
 
                     // Close Cancel modal safely
                     const cancelModalEl = document.getElementById('rejectOrderModal');
@@ -112,13 +112,25 @@
                         window.ordersTable.ajax.reload(null, false);
                     }
                 } else {
-                    alert(response.message || 'Failed to reject the order.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to reject order. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                 }
             },
 
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while rejecting the order.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-x-circle me-1"></i> Confirm Reject');

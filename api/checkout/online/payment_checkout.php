@@ -5,7 +5,6 @@
 
     $controller = new PaymentController();
     
-
     $orderRef = $_SESSION['order_reference'];
     $amount = $_SESSION['total_amount'];
     $description = $_SESSION['order_reference'];

@@ -1,6 +1,9 @@
 <?php
   session_start();
 
+  include "includes/session.php";
+
+
   // echo "<pre>";
   // print_r ($_SESSION);
   // echo "</pre>";
@@ -27,8 +30,6 @@
   // print_r ($items);
   // echo "</pre>";
 
-
-
 ?>
 
 
@@ -44,6 +45,13 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   
   <link rel="stylesheet" href="assets/css/pages.css">
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Notyf -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 
   <style>
     .btn {
@@ -373,7 +381,7 @@
   <!-- NAVBAR -->
   <?php include "includes/topnavbar.php" ?>
 
-  <!-- DESKTOP VIEW -->
+<!-- DESKTOP VIEW -->
 <main class="desktop-cart">
   <div class="cart-container">
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -459,7 +467,6 @@
     </div>
 
     <?php
-      $grandTotal = 0;
       if (!empty($items['data'])):
     ?>
       <div class="cart-summary">
@@ -501,11 +508,11 @@
     </div>
     <div id="mobile-cart-items">
         <?php
-          $grandTotal = 0;
+          $grandTotalMobile = 0;
           if (!empty($items['data'])):
             foreach ($items['data'] as $item): 
                 $total = $item['variation_price'] * $item['quantity'];
-                $grandTotal += $total;
+                $grandTotalMobile += $total;
         ?>
         <!-- Product 1 -->
         <div class="cart-card">
@@ -541,7 +548,7 @@
     </div>
 
     <div class="cart-summary">
-      <p class="grandTotal" ><strong>₱ <?= number_format($grandTotal, 2) ?></strong></p>
+      <p class="grandTotal" ><strong>₱ <?= number_format($grandTotalMobile, 2) ?></strong></p>
       <p>Excl. Handling Charge</p>
     </div>
 
@@ -563,6 +570,19 @@
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+      const notyf = new Notyf({
+          duration: 4000,
+          position: {
+              x: 'right',
+              y: 'top'
+          },
+          ripple: true,
+          dismissible: false
+      });
+  </script>
+
 
   <!-- Update Quantity -->
   <script>
@@ -606,7 +626,7 @@
       });
 
       function updateQuantity(itemId, quantity) {
-        fetch('../api/cart/updateQuantity.php', {  // Adjust path accordingly
+        fetch('../api/cart/updateQuantity.php', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/x-www-form-urlencoded',
@@ -616,8 +636,6 @@
         .then(response => response.json())
         .then(data => {
           if (data.success) {
-
-            console.log('Quantity updated');
             // location.reload(); 
             const container = document.querySelector(`.quantity-selector[data-item-id="${itemId}"]`);
             
@@ -646,12 +664,12 @@
             }
 
           } else {
-            alert('Failed to update quantity: ' + data.message);
+            notyf.error("Failed to update quantity. Try again!");
           }
         })
         .catch(error => {
           console.error('Error:', error);
-          alert('Error updating quantity');
+          notyf.error("An error occured while updating quantity. Try again!");
         });
       }
     });
@@ -680,12 +698,13 @@
               console.log('Item removed');
               location.reload();
             } else {
-              alert('Failed to remove item: ' + data.message);
+              notyf.error("Failed to remove item. Try again!");
+              console.log('Failed to remove item: ' + data.message);
             }
           })
           .catch(error => {
             console.error('Delete error:', error);
-            alert('Error removing item.');
+            notyf.error("An error occured while removing item. Try again!");
           });
         }
       });

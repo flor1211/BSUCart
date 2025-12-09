@@ -140,7 +140,7 @@
             currentData.mobile === originalData.mobile;
 
         if (noChanges) {
-            alert('No changes detected.');
+            notyf.error('No changes detected.');
 
             const modalEl = document.getElementById('editStudentModal');
             const bsModal = bootstrap.Modal.getInstance(modalEl);
@@ -160,9 +160,14 @@
             data: currentData,
             dataType: 'json',
             success: function(response) {
-                if (response.success) {
-                    alert('Student details updated successfully!');
-
+                if (response.success) {                        
+                    Swal.fire({
+                        icon: "success",
+                        title: "Success",
+                        text: response.message || "Student information updated successfully!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                     const modalEl = document.getElementById('editStudentModal');
                     bootstrap.Modal.getInstance(modalEl).hide();
                     $(modalEl).remove();
@@ -178,7 +183,13 @@
                     $('#staffTable').DataTable().ajax.reload(null, false);
                     
                 } else {
-                    alert(response.message || 'Failed to update student.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to update student information.",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                 }
             },
             complete: function() {

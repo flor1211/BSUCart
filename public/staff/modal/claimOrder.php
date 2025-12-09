@@ -58,7 +58,7 @@
         const orderReference = $('#orderReference').text().trim();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            notyf.error('Invalid order reference.');
             return;
         }
 
@@ -75,7 +75,7 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Order successfully claimed.');
+                    notyf.success(response.message || 'Order successfully claimed.');
 
                     // Close Claim modal safely
                     const claimModalEl = document.getElementById('claimOrderModal');
@@ -104,12 +104,24 @@
                         window.ordersTable.ajax.reload(null, false);
                     }
                 } else {
-                    alert(response.message || 'Failed to claim the order.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to confirm claim order. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                 }
             },
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while claiming the order.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-check2-circle me-1"></i> Confirm Claim');

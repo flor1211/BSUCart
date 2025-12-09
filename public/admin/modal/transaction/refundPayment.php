@@ -92,20 +92,18 @@
             const method = $('#manualRefundMethod').val();
             const referenceNo = $('#refundReferenceNo').val();
 
-            console.log({ orderRef, amount, method, referenceNo });
-
             if (!amount || parseFloat(amount) <= 0) {
-                alert('Please enter a valid refund amount.');
+                notyf.error('Please enter a valid refund amount.');
                 return;
             }
 
             if (parseFloat(amount) > parseFloat(originalAmount)) {
-                alert('Refund amount cannot exceed the original amount of ₱' + originalAmount);
+                notyf.error('Refund amount cannot exceed the original amount of ₱' + originalAmount);
                 return;
             }
             
             if (!referenceNo.trim()) {
-                alert('Please provide a refund reference number.');
+                notyf.error('Please provide a refund reference number.');
                 return;
             }
 
@@ -120,8 +118,13 @@
                 dataType: 'json',
                 success: function(response) {
                     if (response.success) {
-                        alert(`Refund recorded successfully!`);
-
+                        Swal.fire({
+                            icon: "success",
+                            title: "Success",
+                            text: response.message || "Refund recorded successfully!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                         const modalEl = document.getElementById('refundModal');
                         bootstrap.Modal.getInstance(modalEl).hide();
                         $(modalEl).remove();
@@ -143,12 +146,24 @@
                         });
                         
                     } else {
-                        alert(response.message || 'Failed to record refund.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to record refund. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                     }
                 },
                 error: function(xhr, status, error) {
                     console.error(error);
-                    alert('Error occurred while processing the request.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 },
                 complete: function() {
                     $btn.prop('disabled', false).html('<i class="bi bi-x-circle me-1"></i> Record Refund');

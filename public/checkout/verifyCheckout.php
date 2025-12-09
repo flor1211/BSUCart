@@ -18,7 +18,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BSU Cart | Product</title>
+    <title>BSU Cart | Checkout</title>
 
     <!-- Bootstrap CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -29,9 +29,13 @@
     
     <link rel="stylesheet" href="../assets/css/pages.css">
 
-    <style> 
+        <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    </style>
+    <!-- Notyf -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
 
 </head>
 <body>
@@ -73,6 +77,18 @@
         </div>
 
     </main>
+
+    <script>
+        const notyf = new Notyf({
+            duration: 2000,
+            position: {
+                x: 'right',
+                y: 'top'
+            },
+            ripple: true,
+            dismissible: false
+        });
+    </script>
 
     <script>
         const resendBtn = document.getElementById("resendCode");
@@ -119,16 +135,22 @@
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                alert("A new verification code has been sent!");
+                notyf.success("A new verification code has been sent!");
                 startCountdown(cooldownSeconds);
                 } else {
-                alert("Failed to resend code: " + data.message);
+                notyf.error("Failed to resend code: " + data.message);
                 resendBtn.disabled = false;
                 resendBtn.textContent = "Resend Code";
                 }
             })
             .catch(() => {
-                alert("An error occurred while resending the code.");
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try again later!",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
                 resendBtn.disabled = false;
                 resendBtn.textContent = "Resend Code";
             });

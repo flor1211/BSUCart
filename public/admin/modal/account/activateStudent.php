@@ -47,7 +47,7 @@
             const reason = $('#activateReason').val();
 
             if (!reason.trim()) {
-                alert('Please provide a reason for activation.');
+                notyf.error('Please provide a reason for activation.');
                 return;
             }
 
@@ -62,7 +62,14 @@
                 dataType: 'json',
                 success: function(response) {
                     if (response.success) {
-                        alert(`Account activated successfully!`);
+                        
+                        Swal.fire({
+                            icon: "success",
+                            title: "Success",
+                            text: response.message || "Account activated successfully!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
 
                         const modalEl = document.getElementById('activateAccountModal');
                         bootstrap.Modal.getInstance(modalEl).hide();
@@ -90,12 +97,24 @@
                         }
                         
                     } else {
-                        alert(response.message || 'Failed to activate account.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to activate account. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                     }
                 },
                 error: function(xhr, status, error) {
                     console.error(error);
-                    alert('Error activating account.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 },
                 complete: function() {
                     $btn.prop('disabled', false).html('<i class="bi bi-x-circle me-1"></i> Activate Account');

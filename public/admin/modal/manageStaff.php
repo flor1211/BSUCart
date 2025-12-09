@@ -130,13 +130,25 @@
                 // Reset form for next input
                 form.reset();
             } else {
-                alert(data.message || 'Failed to register staff.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: data.message || 'Failed to register staff.',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             }
         })
         .catch(err => {
             console.error('Error:', err);
-            alert('Something went wrong.');
-    });
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: "An error occured. Try again later!",
+                timer: 2000,
+                showConfirmButton: false
+            });
+      });
     });
 </script>
 

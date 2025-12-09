@@ -1,8 +1,19 @@
 <?php
   session_start();
+
+  include "includes/session.php";
+
+  // echo "<pre>";
+  // print_r($_SESSION);
+  // echo "</pre>";
   
   unset($_SESSION['google_signUp']);
   unset($_SESSION['message']);
+
+
+  if (isset($_SESSION['buy_now'])){
+    unset($_SESSION['buy_now']);
+  }
 
   // echo "<pre>";
   // print_r ($_SESSION);
@@ -17,11 +28,6 @@
 
   $categoryController = new CategoryController();
   $category = $categoryController->fetchCategorieswithImage();
-
-  if (!$category['success']){
-      echo $category['message'];
-      return;
-  }
 
   $productController = new ProductController();
   $product = $productController->fetchStudentPicks();

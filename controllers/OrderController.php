@@ -91,8 +91,6 @@
                 return ['success' => false, 'message' => 'No items in cart.'];
             }
 
-
-
             try {
                 $result = $this->orderModel->createOrder($userID, $info, $items);
 
@@ -314,7 +312,7 @@
              
         }
 
-        public function payOnsite($reference, $amount){
+        public function payOnsite($reference, $amount, $user){
             // check if exist 
             $exist = $this->fetchOrderbyReference($reference);
             if (!$exist['success']){
@@ -324,13 +322,13 @@
             $orderID = $exist['data']['order_id'];
 
             // update payment details
-            $result = $this->orderModel->payOnsite($orderID, $amount);
+            $result = $this->orderModel->payOnsite($orderID, $amount, $user);
 
             if (!$result){
                 return ['success' => false, 'message' => 'Failed to process onsite payment details'];
             }
 
-            return ['success' => true, 'message' => 'Onsit payment details successfully processed']; 
+            return ['success' => true, 'message' => 'Onsite payment details successfully processed']; 
              
         }
 
@@ -339,7 +337,7 @@
             // check if exist 
             $exist = $this->fetchOrderbyReference($reference);
             if (!$exist['success']){
-                return ['success' => false, 'message' => 'Failed to claim order. Order not found'];
+                return ['success' => false, 'message' => 'Failed to confirm claiming order. Order not found'];
             }
 
             $orderID = $exist['data']['order_id'];
@@ -348,10 +346,10 @@
             $result = $this->orderModel->claimOrder($orderID);
 
             if (!$result){
-                return ['success' => false, 'message' => 'Failed to accept order'];
+                return ['success' => false, 'message' => 'Failed to update order status'];
             }
 
-            return ['success' => true, 'message' => 'Order successfully accepted']; 
+            return ['success' => true, 'message' => 'Order status successfully updated']; 
              
         }
 

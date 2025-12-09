@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg py-1">
   <div class="container">
-    <a class="navbar-brand nav-link text-white" href="homepage.php">
+    <a class="navbar-brand nav-link text-white" href="/bsucart/public/homepage.php">
       <i class="bi bi-cart3"></i> BSU Cart
     </a>
 
@@ -12,7 +12,7 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item">
-          <a class="nav-link" href="./cart.php">
+          <a class="nav-link" href="/bsucart/public/cart.php">
             <i class="bi bi-cart"></i> Cart
           </a>
         </li>
@@ -32,7 +32,6 @@
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="./orders.php"><i class="bi bi-bag"></i> My Orders</a></li>
               <li><a class="dropdown-item" href="./account.php"><i class="bi bi-person"></i> My Profile</a></li>
-              <li><a class="dropdown-item" href="./settings.php"><i class="bi bi-gear"></i> Settings</a></li>
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item text-danger" href="./../api/auth/logout.php"><i class="bi bi-box-arrow-right"></i> Log Out</a></li>
             </ul>

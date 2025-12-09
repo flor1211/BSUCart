@@ -67,7 +67,13 @@ $(document).off('click', '#confirmPickupBtn').on('click', '#confirmPickupBtn', f
     const pickupTime = $('#pickupTime').val();
 
     if (!orderReference) {
-        alert('Invalid order reference.');
+        Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "Invalid order reference. Try again!",
+            timer: 2000,
+            showConfirmButton: false
+        });
         return;
     }
     if (!pickupDate || !pickupTime) {

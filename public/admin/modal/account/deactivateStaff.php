@@ -44,7 +44,7 @@
             const reason = $('#deactivateReason').val();
 
             if (!reason.trim()) {
-                alert('Please provide a reason for deactivation.');
+                notyf.error('Please provide a reason for deactivation.');
                 return;
             }
 
@@ -59,7 +59,7 @@
                 dataType: 'json',
                 success: function(response) {
                     if (response.success) {
-                        alert(response.message || `Account deactivated successfully!`);
+                        notyf.success(response.message || `Account deactivated successfully!`);
                        
                         const modalEl = document.getElementById('deactivateAccountModal');
                         bootstrap.Modal.getInstance(modalEl).hide();
@@ -80,18 +80,30 @@
                                 $('#actionAccountModalContainer').empty();
                             });
                         });
-                        // Refresh the student table if it exists
+
                         if (window.staffTable) {
                             window.staffTable.ajax.reload(null, false);
                         }
 
                     } else {
-                        alert(response.message || 'Failed to deactivate account.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to deactivate account. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                     }
                 },
                 error: function(xhr, status, error) {
                     console.error(error);
-                    alert('Error activating account.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 },
                 complete: function() {
                     $btn.prop('disabled', false).html('<i class="bi bi-x-circle me-1"></i> Deactivate Account');

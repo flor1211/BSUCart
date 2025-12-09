@@ -70,7 +70,7 @@
 
             </div>
 
-            <a href="../orders.php" class="btn btn-outline-danger">Go to My Orders</a>
+            <a href="/bsucart/public/orders.php" class="btn btn-outline-danger">Go to My Orders</a>
         </div>
     </div>
 

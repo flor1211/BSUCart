@@ -120,7 +120,7 @@
           </li>
         </ul> -->
         <div class="menu-head">
-          <span>OTHERS</span>
+          <span>REPORTS</span>
         </div>
         <ul>
           <!-- <li>
@@ -129,6 +129,18 @@
               Reports
             </a>
           </li> -->
+          <li>
+            <a href="/bsucart/public/admin/inventoryreport.php">
+              <span class="las la-shopping-cart"></span>
+              Inventory Flow
+            </a>
+          </li>
+          <li>
+            <a href="/bsucart/public/admin/cashflow.php">
+              <span class="las la-shopping-cart"></span>
+              Cash Flow
+            </a>
+          </li>
           <li>
             <a href="/bsucart/public/admin/logs.php">
               <span class="las la-shopping-cart"></span>

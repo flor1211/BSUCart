@@ -23,15 +23,6 @@
     if (!is_array($response)) {
         $response = ['success' => false, 'message' => 'Unexpected error occurred'];
     }
-
-    // Send Notifications
-    // $email = new EmailController();
-    // $name = $info['firstname'] . ' ' . $info['lastname'];
-    // $email->sendOrderConfirmation($info['email'], $name, $response['data']['order_reference']);
-
-    // $sms = new SMSController();
-    // $sms->sendOrderConfirmation($info['mobile'], $name, $response['data']['order_reference']);
-
-    // Order log - accept by admin
+    
     echo json_encode($response);
     exit();

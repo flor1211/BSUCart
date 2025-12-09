@@ -177,13 +177,25 @@
                 // print_r($totalKPI);
                 // echo "</pre>";
             ?>
-        <div class="page-header d-flex align-items-center">
-            <h2 class="mb-1">Dashboard</h2>
+            <div class="page-header d-flex align-items-center">
+                <h2 class="mb-1">Dashboard</h2>
 
-            <div class="ms-auto d-flex align-items-center gap-2">
-
+                <div class="ms-auto d-flex align-items-center gap-2">
+                    <span id="last-updated">Last updated: </span>
+                </div>
             </div>
-        </div>
+
+            <script>
+                const now = new Date();
+                const options = { 
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true 
+                };
+                const dateString = now.toLocaleString('en-US', options);
+
+                document.getElementById('last-updated').textContent = 'Last updated: ' + dateString;
+            </script>
+
 
         <div class="content px-2 py-0">
             <!-- KPI -->
@@ -299,17 +311,18 @@
                                 <i class="bi bi-bag-check"></i> <strong>Top Selling Products</strong>
                             </h5>
 
-                            <button class="btn btn-outline-success btn-sm me-2">
+                            <!-- <a href="/bsucart/public/admin/productVariations.php" class="btn btn-outline-success btn-sm me-2">
                                 View All
-                            </button>
+                            </a> -->
                         </div>
 
                         <table class="table table-hover align-middle">
                             <thead class="table-light">
                             <tr>
                                 <th>Product</th>
-                                <th>Sold</th>
-                                <th>Revenue</th>
+                                <th class="text-center">Sold</th>
+                                <th class="text-center">Remaining</th>
+                                <th class="text-center">Revenue</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -319,8 +332,9 @@
                                         <strong><?= $product['product_name'] ?></strong><br>
                                         <small class="text-muted"><?= $product['variation_name'] ?></small>
                                     </td>
-                                    <td><?= $product['count'] ?></td>
-                                    <td class="fw-semibold text-success">₱ <?= number_format($product['amount'],2) ?></td>
+                                    <td class="text-center"><?= $product['count'] ?></td>
+                                    <td class="text-center"><?= $product['remaining'] ?></td>
+                                    <td class="fw-semibold text-center text-success">₱ <?= number_format($product['amount'],2) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                             </tbody>
@@ -336,9 +350,9 @@
                                 <i class="bi bi-exclamation-triangle-fill"></i> Inventory Alerts
                             </h5>
 
-                            <button class="btn btn-outline-danger btn-sm me-2">
+                            <a href="/bsucart/public/admin/productVariations.php" class="btn btn-outline-danger btn-sm me-2">
                                 View All
-                            </button>
+                            </a>
                         </div>
 
                         <table class="table table-hover align-middle">

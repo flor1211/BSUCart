@@ -1,4 +1,7 @@
 <?php
+
+    session_start();
+    
     header('Content-Type: application/json');
     require_once __DIR__ . '/../../../controllers/PaymentController.php';
     require_once __DIR__ . '/../../../controllers/SMSController.php';
@@ -22,7 +25,7 @@
     $method = $_POST['method'];
     $referenceNo = $_POST['referenceNo'];
 
-    $response = $controller->refundPayment($orderReference, $amount, $method, $referenceNo);
+    $response = $controller->refundPayment($orderReference, $amount, $method, $referenceNo, $_SESSION['user_fullname']);
 
     if (!is_array($response)) {
         $response = ['success' => false, 'message' => 'Unexpected error occurred'];

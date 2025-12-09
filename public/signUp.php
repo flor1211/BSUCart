@@ -2,26 +2,17 @@
 
     session_start();
 
+    require_once __DIR__ . '/../config/helpers.php';
     require_once __DIR__  . '/../controllers/AuthController.php';
 
-    $prefill = $_SESSION['google_signUp'] ?? [
-        'firstname' => '',
-        'lastname'  => '',
-        'email'     => ''
-    ];
 
-    $message = $_SESSION['message'] ?? "";
-    unset($_SESSION['message']);
+    // echo "<pre>";
+    // print_r($_SESSION['google_signUp']);
+    // echo "</pre>";
 
-    $email = $prefill['email'];
+    // $message = $_SESSION['message'] ?? "";
+    // unset($_SESSION['message']);
 
-    if (strpos($email, "@g.batstate-u.edu.ph") === false) {
-        $message = "Invalid email address. Use BatStateU GSuite account only.";
-        unset($_SESSION);
-        unset($prefill);
-
-    };
-    
 
 ?>
 
@@ -43,14 +34,7 @@
         <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Toastr.js -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-
-    <!-- SweetAlert -->
-    
-    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style> 
@@ -189,11 +173,11 @@
                     </a>
                   </div>
 
-                    <div class="text-center <?php if($message != null) echo 'mb-3' ?>">
+                    <!-- <div class="text-center <?php if($message != null) echo 'mb-3' ?>">
                         <p class="text-center small" style="color:red;">
-                            <?= htmlspecialchars($message) ?>
+                            </?= htmlspecialchars($message) ?>
                         </p>
-                    </div>
+                    </div> -->
 
                   <div class="text-center">
                       <small>Already have an account? <a href="signIn.php">Log In</a></small>
@@ -202,17 +186,17 @@
                     <form action="/bsucart/api/auth/signup.php" method="POST">
                         <div class="input-group mb-3">
                             <span class="input-group-text"><i class='bx bx-user'></i></span>
-                            <input type="text" class="form-control" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($prefill['firstname']) ?>" readonly>
+                            <input type="text" class="form-control" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($_SESSION['google_signUp']['firstname']) ?>" readonly>
                         </div>
 
                         <div class="input-group mb-3">
                             <span class="input-group-text"><i class='bx bx-user'></i></span>
-                            <input type="text" class="form-control" name="lastname" placeholder="Last Name" value="<?= htmlspecialchars($prefill['lastname']) ?>" readonly>
+                            <input type="text" class="form-control" name="lastname" placeholder="Last Name" value="<?= htmlspecialchars($_SESSION['google_signUp']['lastname']) ?>" readonly>
                         </div>
 
                         <div class="input-group mb-3">
                             <span class="input-group-text"><i class='bx bx-envelope'></i></span>
-                            <input type="email" class="form-control" name="email" placeholder="Email" value="<?= htmlspecialchars($prefill['email']) ?>" readonly>
+                            <input type="email" class="form-control" name="email" placeholder="Email" value="<?= htmlspecialchars($_SESSION['google_signUp']['email']) ?>" readonly>
                         </div>
 
                         <div class="divider my-4 position-relative">
@@ -260,6 +244,14 @@
                             <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true" id="signUpSpinner"></span>
                         </button>
 
+                        <div class="text-center mt-2">
+                            <small>
+                                <a href="/bsucart/public/signIn.php" class="fw-semibold">
+                                    Cancel Registration
+                                </a>
+                            </small>
+                        </div>  
+
                     </form>
                 <?php } ?>
 
@@ -271,14 +263,36 @@
 
 </div>
 
-
-    <!-- FOOTER -->
-    <!-- <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">
-        <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
-    </footer> -->
-
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+
+        const notyf = new Notyf({
+            duration: 3500,
+            position: {
+                x: 'right',
+                y: 'top',
+            },
+            ripple: true,
+            dismissible: false
+        });
+
+        function notyfAlert(type, message) {
+            if (type === "success") {
+                notyf.success(message);
+            } else if (type === "error") {
+                notyf.error(message);
+            } else {
+                notyf.open({
+                    type: type,
+                    message: message
+                });
+            }
+        }
+    </script>
 
     <script>
         // New Password toggle
@@ -309,68 +323,79 @@
     </script>
 
     <script>
-        // Toastr.js
-        toastr.options = {
-            "closeButton": false,
-            "debug": false,
-            "newestOnTop": false,
-            "progressBar": false,
-            "positionClass": "toast-top-right",
-            "preventDuplicates": false,
-            "onclick": null,
-            "showDuration": "300",
-            "hideDuration": "1000",
-            "timeOut": "2500",
-            "extendedTimeOut": "1000",
-            "showEasing": "swing",
-            "hideEasing": "linear",
-            "showMethod": "fadeIn",
-            "hideMethod": "fadeOut"
-        }
-    </script>
-
-    <script>
       document.addEventListener('DOMContentLoaded', function() {
         const verifyMobileBtn = document.getElementById('verifyMobilebtn');
         const verifySpinner = document.getElementById('verifySpinner');
 
         verifyMobileBtn.addEventListener('click', async function() {
-          const mobileInput = document.getElementById('mobilenum').value.trim();
-          if (!mobileInput) {
-            toastr.warning("Please enter your mobile number first.");
-            return;
-          }
-
-          verifyMobileBtn.disabled = true;
-          verifySpinner.classList.remove('d-none');
-
-          try {
-            const response = await fetch('../api/auth/signup/sendCode.php', {
-              method: 'POST',
-              headers: {'Content-Type': 'application/json'},
-              body: JSON.stringify({ type: 'mobile', value: mobileInput })
-            });
-
-            const data = await response.json();
-
-            if (data.success) {
-              const mobileModal = new bootstrap.Modal(document.getElementById('verifyMobileModal'));
-              mobileModal.show();
-              verifySpinner.classList.add('d-none');
-            } else {
-            //   alert(data.message || 'Failed to send verification code. Please try again.');
-              toastr.error(data.message || 'Failed to send verification code. Please try again.');
+            const mobileInput = document.getElementById('mobilenum').value.trim();
+            if (!mobileInput) {
+                notyfAlert("error", "Please enter your mobile number first.");
+                return;
             }
-          } catch (error) {
-            toastr.error('Error sending verification code. Please try again.');
-            verifySpinner.classList.add('d-none');
-            console.error(error);
-          }
+
+            if (!/^9\d{9}$/.test(mobileInput)) {
+                notyfAlert("error", "Invalid mobile number.");
+                return;
+            }
+
+            verifyMobileBtn.disabled = true;
+            verifySpinner.classList.remove('d-none');
+
+            try {
+                    const checkMobile = await fetch('/bsucart/api/auth/signup/checkMobile.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ mobile: mobileInput })
+                    });
+
+                    const check = await checkMobile.json();
+
+                    if (check.success) {
+
+                        try {
+                            const response = await fetch('../api/auth/signup/sendCode.php', {
+                                method: 'POST',
+                                headers: {'Content-Type': 'application/json'},
+                                body: JSON.stringify({ type: 'mobile', value: mobileInput })
+                            });
+
+                            const data = await response.json();
+
+                            if (data.success) {
+                                const mobileModal = new bootstrap.Modal(document.getElementById('verifyMobileModal'));
+                                mobileModal.show();
+                                verifySpinner.classList.add('d-none');
+                                verifyMobileBtn.disabled = false;
+                            } else {
+                                notyfAlert("error", data.message || 'Failed to send verification code. Please try again.');
+                            }
+                        } catch (error) {
+                            notyfAlert("error", 'Error sending verification code. Please try again.');
+                            verifySpinner.classList.add('d-none');
+                            verifyMobileBtn.disabled = false;
+                        }
+
+                    } else {
+                        notyfAlert("error", check.message || 'Mobile number already used. Try another one');4
+                        verifySpinner.classList.add('d-none');
+                        verifyMobileBtn.disabled = false;
+                    }
+
+
+            } catch (error) {
+                notyfAlert("error", 'Error verifying mobile number. Try again!');
+                verifySpinner.classList.add('d-none');
+                verifyMobileBtn.disabled = false;
+                console.error(error);
+            }
+
+
         });
       });
     </script>
 
     <?php include 'signup/verifyMobile.php'; ?>
-    
+    <?php require_once __DIR__ . '/../config/alerts.php'; ?>
 </body>
 </html>

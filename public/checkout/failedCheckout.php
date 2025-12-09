@@ -56,7 +56,7 @@
                 <h2 class="mb-2">Order Failed!</h2>
                 <p class="text-muted mb-4">Unfortunately, your order could not be processed. Please try again later.</p>
                 <p style="color: red"><?= $message ?></p>
-            <a href="../account.php" class="btn btn-outline-danger">Go to My Orders</a>
+            <a href="/bsucart/public/orders.php" class="btn btn-outline-danger">Go to My Orders</a>
         </div>
     </div>
 

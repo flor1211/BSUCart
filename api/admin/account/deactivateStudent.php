@@ -1,6 +1,7 @@
 <?php
     header('Content-Type: application/json');
     require_once __DIR__ . '/../../../controllers/AccountController.php';
+    require_once __DIR__ . '/../../../controllers/UserController.php';
     require_once __DIR__ . '/../../../controllers/SMSController.php';
     require_once __DIR__ . '/../../../controllers/EmailController.php';
 
@@ -23,7 +24,21 @@
 
     if (!is_array($response)) {
         $response = ['success' => false, 'message' => 'Unexpected error occurred'];
+        echo json_encode($response);
+        exit();
+  
     }
+
+    // Fetch Account Details
+    $controller = new UserController();
+    $result = $controller->fetchUserProfile($studentID);
+    $details = $result['data'];
+    $to = $details['user_email'];
+    $name =  $details['profile_firstname'] . ' ' . $details['profile_lastname'];
+
+    // Send Notifications
+    $email = new EmailController();
+    $result = $email->deactivateAccount($to, $name, $reason);
 
     // Send Notifications
     // $email = new EmailController();

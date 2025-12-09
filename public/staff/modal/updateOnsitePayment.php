@@ -67,11 +67,11 @@ $(document).off('click', '#confirmPickupBtn').on('click', '#confirmPickupBtn', f
     const pickupTime = $('#pickupTime').val();
 
     if (!orderReference) {
-        alert('Invalid order reference.');
+        notyf.error('Invalid order reference.');
         return;
     }
     if (!pickupDate || !pickupTime) {
-        alert('Please select both a pickup date and time.');
+        notyf.error('Please select both a pickup date and time.');
         return;
     }
 
@@ -90,7 +90,7 @@ $(document).off('click', '#confirmPickupBtn').on('click', '#confirmPickupBtn', f
         dataType: 'json',
         success: function(response) {
             if (response.success) {
-                alert('Pickup date successfully set.');
+                notyf.success('Pickup date successfully set.');
 
                 const pickupModalEl = document.getElementById('setPickupModal');
                 const bsModal = bootstrap.Modal.getInstance(pickupModalEl);
@@ -117,12 +117,24 @@ $(document).off('click', '#confirmPickupBtn').on('click', '#confirmPickupBtn', f
                     window.ordersTable.ajax.reload(null, false);
                 }
             } else {
-                alert(response.message || 'Failed to set pickup date.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: response.message || "Failed to set pick up date. Try again!",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             }
         },
         error: function(xhr, status, error) {
             console.error(error);
-            alert('An error occurred while setting the pickup date.');
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: response.message || "An error occured. Try again!",
+                timer: 2000,
+                showConfirmButton: false
+            });
         },
         complete: function() {
             $btn.prop('disabled', false).html('<i class="bi bi-calendar-check me-1"></i> Confirm Pickup');

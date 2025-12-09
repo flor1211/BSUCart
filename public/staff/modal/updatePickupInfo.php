@@ -78,11 +78,11 @@
         const pickupNote = $('#pickupNote').val();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            notyf.error('Invalid order reference.');
             return;
         }
         if (!pickupDate) {
-            alert('Please select a pickup date');
+            notyf.error('Please select a pickup date');
             return;
         }
 
@@ -101,7 +101,7 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Pickup date successfully set.');
+                    notyf.success('Pickup date successfully set.');
 
                     const pickupModalEl = document.getElementById('setPickupModal');
                     const bsModal = bootstrap.Modal.getInstance(pickupModalEl);
@@ -128,12 +128,24 @@
                         window.ordersTable.ajax.reload(null, false);
                     }
                 } else {
-                    alert(response.message || 'Failed to set pickup date.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to set pick up date.",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                 }
             },
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while setting the pickup date.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-calendar-check me-1"></i> Confirm Pickup');

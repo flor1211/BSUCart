@@ -78,11 +78,17 @@
         const pickupNote = $('#pickupNote').val();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Invalid order reference. Try again!",
+                timer: 2000,
+                showConfirmButton: false
+            });
             return;
         }
         if (!pickupDate) {
-            alert('Please select a pickup date');
+            notyf.error("Select a pickup date.");
             return;
         }
 
@@ -91,7 +97,7 @@
         `);
 
         $.ajax({
-            url: '../../api/admin/order/updatePickup.php',
+            url: '/bsucart/api/admin/order/updatePickup.php',
             type: 'POST',
             data: {
                 order_reference: orderReference,
@@ -101,7 +107,7 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Pickup date successfully set.');
+                    notyf.success(response.message || 'Pickup date successfully set.');
 
                     const pickupModalEl = document.getElementById('setPickupModal');
                     const bsModal = bootstrap.Modal.getInstance(pickupModalEl);
@@ -128,12 +134,24 @@
                         window.ordersTable.ajax.reload(null, false);
                     }
                 } else {
-                    alert(response.message || 'Failed to set pickup date.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: response.message || "Failed to set pickup date. Try again!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             },
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while setting the pickup date.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: response.message || 'An error occurred while setting the pickup date.',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-calendar-check me-1"></i> Confirm Pickup');

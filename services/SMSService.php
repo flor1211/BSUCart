@@ -1,13 +1,12 @@
 <?php
     require __DIR__ . '/../config/env.php';
-    require_once __DIR__ . '/../controllers/LogsController.php';
+    require_once __DIR__ . '/../controllers/SMSController.php';
 
 
 class SMSService {
     private $apiKey;
     private $baseUrl;
     private $sender;
-
     private $log;
 
     public function __construct()
@@ -57,10 +56,8 @@ class SMSService {
             return ['success' => false, 'message' => $error];
         }
 
-
         $log->logSMS($number, $type, $message, "Success");
-
-        $decoded = json_decode($response, true);
+        $decoded = json_decode($response, $response);
         return $decoded ?: ['success' => false, 'message' => 'Invalid JSON response'];
 
     }

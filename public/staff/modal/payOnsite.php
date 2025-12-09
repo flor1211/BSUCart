@@ -75,12 +75,12 @@
 
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            notyf.error('Invalid order reference.');
             return;
         }
 
         if (paymentAmount <= 0 || paymentAmount > totalAmount || paymentAmount < totalAmount) {
-            alert('Please enter a valid payment amount.');
+            notyf.error('Please enter a valid payment amount.');
             return;
         }
 
@@ -100,7 +100,7 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Payment successfully recorded.');
+                    notyf.success(response.message || 'Payment successfully recorded.');
 
                     const modalEl = document.getElementById('onsitePaymentModal');
                     bootstrap.Modal.getInstance(modalEl).hide();
@@ -125,12 +125,24 @@
                         window.ordersTable.ajax.reload(null, false);
                     }
                 } else {
-                    alert(response.message || 'Failed to record payment.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to record payment. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                 }
             },
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while processing the payment.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-cash-stack me-1"></i> Confirm Payment');

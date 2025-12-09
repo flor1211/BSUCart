@@ -1,7 +1,9 @@
 <?php
 
     session_start();
+    include "includes/session.php";
     
+
     require_once __DIR__ . '/../controllers/CategoryController.php';
     require_once __DIR__ . '/../controllers/ProductController.php';
     require_once __DIR__ . '/../config/helpers.php';
@@ -9,24 +11,14 @@
     $categoryController = new CategoryController();
     $category = $categoryController->fetchCategorieswithImage();
 
-    if (!$category['success']){
-        echo $category['message'];
-        return;
-    }
-
     // echo "<pre>";
-    // print_r($category);
+    // print_r($_SESSION);
     // echo"</pre>";
-    // exit();
 
 
     $productController = new ProductController();
     $products = $productController->fetchProductperCategory();
 
-    if (!$products['success']){
-        echo $products['message'];
-        return;
-    }
 
     // Group products by category
     $productsByCategory = [];
@@ -320,43 +312,43 @@
 
 
         <!-- Products per category -->
-<div>
-    <?php foreach ($category['data'] as $cat): ?>
-        <?php $catName = $cat['category_name']; ?>
-        <div class="category-block">
-            <h3><?= htmlspecialchars($catName) ?></h3>
-            <div class="products">
-                <?php if (!empty($productsByCategory[$catName])): ?>
-                    <?php foreach ($productsByCategory[$catName] as $prod): ?>
-                        <?php if (!empty($prod['product_id'])): ?> <!-- 👈 Only show if product exists -->
-                            <div class="product-card" onclick="window.location.href='product.php?id=<?= $prod['product_id'] ?>'">
-                                <img src="<?= image($prod['image']) ?>" alt="<?= htmlspecialchars($prod['product_name']) ?>">
-                                <h4><?= htmlspecialchars($prod['product_name']) ?></h4>
-                                <div class="price-row">
-                                    <p>₱<?= htmlspecialchars($prod['price']) ?></p>
-                                    <?php if ($prod['stock'] == 0): ?>
-                                    <div class="buttons">
-                                        <span>Out of Stock</span>
+        <div>
+            <?php foreach ($category['data'] as $cat): ?>
+                <?php $catName = $cat['category_name']; ?>
+                <div class="category-block">
+                    <h3><?= htmlspecialchars($catName) ?></h3>
+                    <div class="products">
+                        <?php if (!empty($productsByCategory[$catName])): ?>
+                            <?php foreach ($productsByCategory[$catName] as $prod): ?>
+                                <?php if (!empty($prod['product_id'])): ?>
+                                    <div class="product-card" onclick="window.location.href='product.php?id=<?= $prod['product_id'] ?>'">
+                                        <img src="<?= image($prod['image']) ?>" alt="<?= htmlspecialchars($prod['product_name']) ?>">
+                                        <h4><?= htmlspecialchars($prod['product_name']) ?></h4>
+                                        <div class="price-row">
+                                            <p>₱<?= htmlspecialchars($prod['price']) ?></p>
+                                            <?php if ($prod['stock'] == 0): ?>
+                                            <div class="buttons">
+                                                <span>Out of Stock</span>
+                                            </div>
+                                            <?php else : ?>
+                                            <div class="buttons">
+                                                <button class="btn btn-buy">Buy</button>
+                                                <button class="btn btn-cart"><i class="bi bi-cart-plus"></i></button>
+                                            </div>
+                                            <?php endif; ?>
+                                        </div>
                                     </div>
-                                    <?php else : ?>
-                                    <div class="buttons">
-                                        <button class="btn btn-buy">Buy</button>
-                                        <button class="btn btn-cart"><i class="bi bi-cart-plus"></i></button>
-                                    </div>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
+                                <?php else: ?>
+                                    <p style="color: #b30000; font-style: italic;">No Available Products</p>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
                         <?php else: ?>
                             <p style="color: #b30000; font-style: italic;">No Available Products</p>
                         <?php endif; ?>
-                    <?php endforeach; ?>
-                <?php else: ?>
-                    <p style="color: #b30000; font-style: italic;">No Available Products</p>
-                <?php endif; ?>
-            </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
         </div>
-    <?php endforeach; ?>
-</div>
 
 
         

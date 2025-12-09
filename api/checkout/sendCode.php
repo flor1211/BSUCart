@@ -16,6 +16,8 @@
         // Generate 6-digit code
         $code = random_int(100000, 999999);
 
+        $_SESSION['code'][$email] = $code;
+
         $send = $emailController->sendOrderCheckoutVerification($email, $code);
 
         if ($send['success']) {

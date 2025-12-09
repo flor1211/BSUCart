@@ -543,7 +543,7 @@
         const orderReference = $('#orderReference').text().trim();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            notyf.error('Invalid order reference.');
             return;
         }
 
@@ -558,7 +558,7 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Order accepted successfully.');
+                    notyf.success('Order accepted successfully.');
 
                     // Close current modal
                     const oldModal = bootstrap.Modal.getInstance(document.getElementById('viewOrderModal'));
@@ -577,12 +577,24 @@
                     // Reload table if exists
                     if (window.ordersTable) window.ordersTable.ajax.reload(null, false);
                 } else {
-                    alert(response.message || 'Failed to accept the order.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to accept order. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                 }
             },
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while accepting the order.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Accept');

@@ -37,7 +37,7 @@
     const code = codeInput.value.trim();
     const mobileInput = document.getElementById('mobilenum');
     const verifyBtn = document.getElementById('verifyMobilebtn');
-    const errorEl = document.getElementById('verificationcodeMobile');
+    const errorEl = document.getElementById('verificationMobileError');
     errorEl.textContent = '';
 
     if (!code) {
@@ -68,13 +68,13 @@
         verifyBtn.style.display = 'none';
         mobileInput.readOnly = true;
 
-        alert('MObile number verified successfully!');
+        notyfAlert("success", 'Mobile number verified successfully!');
       } else {
         errorEl.textContent = data.message || 'Verification failed. Please try again.';
       }
     } catch (error) {
-      errorEl.textContent = 'Error verifying code. Please try again.';
-      console.error(error);
+        errorEl.textContent = 'Error verifying code. Please try again.';
+        console.error(error);
     }
   });
 

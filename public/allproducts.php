@@ -1,4 +1,10 @@
 <?php
+
+    session_start();
+    include "includes/session.php";
+
+
+
     require_once __DIR__ . '/../controllers/CategoryController.php';
     require_once __DIR__ . '/../controllers/ProductController.php';
     require_once __DIR__ . '/../config/helpers.php';

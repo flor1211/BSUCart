@@ -47,7 +47,7 @@
         </p>
         <p><strong>Address:</strong> Brgy. Maraouy, Lipa City, Batangas</p>
         <p><strong>Phone:</strong> (043) 123-4567</p>
-        <p><strong>Email:</strong> campuscart@batstate-u.edu.ph</p>
+        <p><strong>Email:</strong> batstateunivcart@gmail.com</p>
         </div>
     </div>
 </section>

@@ -1,6 +1,7 @@
 <?php
     header('Content-Type: application/json');
     require_once __DIR__ . '/../../../controllers/OrderController.php';
+    require_once __DIR__ . '/../../../controllers/EmailController.php';
 
     $controller = new OrderController();
 
@@ -24,10 +25,20 @@
 
     $response = $controller->cancelOrder($orderRef, $reason);
     
-
     if (!is_array($response)) {
         $response = ['success' => false, 'message' => 'Unexpected error occurred'];
+        echo json_encode($response);
+        exit();
     }
+
+    $result = $controller->fetchOrderDetails($orderRef);
+    $details = $result['data'];
+    $to = $details['user_email'];
+    $name =  $details['profile_firstname'] . ' ' . $details['profile_lastname'];
+
+    // Send Notifications
+    $email = new EmailController();
+    $result = $email->cancelOrderNotice($to, $name, $orderRef, $reason);
 
     echo json_encode($response);
     exit();

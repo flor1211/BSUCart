@@ -548,7 +548,13 @@
         const orderReference = $('#orderReference').text().trim();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Unable to accept order. Try again!",
+                timer: 2000,
+                showConfirmButton: false
+            });
             return;
         }
 
@@ -557,22 +563,22 @@
         `);
 
         $.ajax({
-            url: '../../api/admin/order/acceptOrder.php',
+            url: '/bsucart/api/admin/order/acceptOrder.php',
             type: 'POST',
             data: { order_reference: orderReference },
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Order accepted successfully.');
+                
+                    notyf.success(response.message || "Order accepted successfully!");
 
-                    // Close current modal
+
                     const oldModal = bootstrap.Modal.getInstance(document.getElementById('viewOrderModal'));
                     if (oldModal) oldModal.hide();
 
                     $('#viewOrderModal').remove();
                     $('.modal-backdrop').remove();
 
-                    // Reload modal
                     $('#viewOrderModalContainer').load('modal/manageOrder.php?id=' + encodeURIComponent(orderReference), function() {
                         const modalEl = document.getElementById('viewOrderModal');
                         const bsModal = new bootstrap.Modal(modalEl);
@@ -581,13 +587,25 @@
 
                     // Reload table if exists
                     if (window.ordersTable) window.ordersTable.ajax.reload(null, false);
+                    
                 } else {
-                    alert(response.message || 'Failed to accept the order.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: response.message || "Unable to accept order.",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             },
-            error: function(xhr, status, error) {
-                console.error(error);
-                alert('An error occurred while accepting the order.');
+            error: function () {
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured while accepting this order. Please try again later.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Accept');
@@ -603,7 +621,7 @@
         const orderRef = $('.order-reference').text().trim();
         const totalAmount = $('.total-amount').text().trim();
 
-        $('#actionModalContainer').load('modal/rejectOrder.php', {
+        $('#actionModalContainer').load('/bsucart/public/admin/modal/rejectOrder.php', {
             order_reference: orderRef,
             total_amount: totalAmount
         }, function() {
@@ -616,7 +634,7 @@
             // Remove modal when hidden
             modalEl.addEventListener('hidden.bs.modal', function() {
                 modalEl.remove();
-            }, { once: true }); // ensure listener runs only once
+            }, { once: true });
         });
     });
 
@@ -628,7 +646,7 @@
         const orderRef = $('.order-reference').text().trim();
         const totalAmount = $('.total-amount').text().trim();
 
-        $('#actionModalContainer').load('modal/cancelOrder.php', {
+        $('#actionModalContainer').load('/bsucart/public/admin/modal/cancelOrder.php', {
             order_reference: orderRef,
             total_amount: totalAmount
         }, function() {
@@ -656,7 +674,7 @@
         const amount = parseFloat(amountText.replace('₱', '').replace(',', ''));
 
 
-        $('#actionModalContainer').load('modal/payOnsite.php', {
+        $('#actionModalContainer').load('/bsucart/public/admin/modal/payOnsite.php', {
             order_reference: orderRef,
             order_note: orderNote,
             total_amount: amount
@@ -681,7 +699,7 @@
         const orderRef = $('.order-reference').text().trim();
         const orderNote = $('.order-note').text().trim();
 
-        $('#actionModalContainer').load('modal/updatePickupInfo.php', {
+        $('#actionModalContainer').load('/bsucart/public/admin/modal/updatePickupInfo.php', {
             order_reference: orderRef,
             order_note: orderNote
         }, function() {
@@ -704,7 +722,7 @@
         const orderRef = $('.order-reference').text().trim();
         const orderNote = $('.order-note').text().trim();
 
-        $('#actionModalContainer').load('modal/claimOrder.php', {
+        $('#actionModalContainer').load('/bsucart/public/admin/modal/claimOrder.php', {
             order_reference: orderRef,
             order_note: orderNote
         }, function() {

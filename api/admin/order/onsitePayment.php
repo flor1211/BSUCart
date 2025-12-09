@@ -1,4 +1,6 @@
 <?php
+    session_start();
+
     header('Content-Type: application/json');
     require_once __DIR__ . '/../../../controllers/OrderController.php';
 
@@ -22,7 +24,7 @@
     $orderRef = $_POST['order_reference'];
     $amount = $_POST['payment_amount'];
 
-    $response = $controller->payOnsite($orderRef, $amount);
+    $response = $controller->payOnsite($orderRef, $amount, $_SESSION['user_fullname']);
 
     if (!is_array($response)) {
         $response = ['success' => false, 'message' => 'Unexpected error occurred'];

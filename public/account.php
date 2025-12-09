@@ -1,5 +1,8 @@
 <?php 
+    
     session_start();
+    
+    include "includes/session.php";
 
     if (!isset($_SESSION['user_id'])) {
         header("Location: signIn.php");

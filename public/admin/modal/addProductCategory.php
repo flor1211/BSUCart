@@ -67,17 +67,24 @@
                       loadProductCategories();
                   }
                   if (document.getElementById('editproductCategory')) {
-                      loadCategories(); // your existing function for edit modal
+                      loadCategories();
                   }
 
-                  alert(data.message || 'Category added successfully!');
+                  notyf.success(data.message || 'Category added successfully!');
+
               } else {
-                  alert(data.message || 'Failed to add category.');
+                  notyf.error(data.message || 'Failed to add category.');
               }
           })
           .catch(err => {
               console.error(err);
-              alert('Error adding category.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try again later!",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
           });
       });
 

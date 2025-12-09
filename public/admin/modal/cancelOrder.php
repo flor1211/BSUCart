@@ -67,7 +67,13 @@
         const reason = $('#cancelReason').val().trim();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Invalid order reference. Try again!",
+                timer: 2000,
+                showConfirmButton: false
+            });
             return;
         }
 
@@ -76,7 +82,7 @@
         `);
 
         $.ajax({
-            url: '../../api/admin/order/cancelOrder.php',
+            url: '/bsucart/api/admin/order/cancelOrder.php',
             type: 'POST',
             data: {
                 order_reference: orderReference,
@@ -85,7 +91,7 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Order cancelled successfully.');
+                    notyf.success(response.message || "Order cancelled successfully.");
 
                     // Close Cancel modal safely
                     const cancelModalEl = document.getElementById('cancelOrderModal');
@@ -120,12 +126,24 @@
                         window.ordersTable.ajax.reload(null, false);
                     }
                 } else {
-                    alert(response.message || 'Failed to cancel the order.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: response.message || "Unable to cancel order.",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             },
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while cancelling the order.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured while cancelling this order. Please try again later.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-x-circle me-1"></i> Confirm Cancel');

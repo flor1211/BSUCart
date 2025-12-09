@@ -58,7 +58,13 @@
         const orderReference = $('#orderReference').text().trim();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Invalid order reference. Try again!",
+                timer: 2000,
+                showConfirmButton: false
+            });
             return;
         }
 
@@ -75,7 +81,14 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Order successfully claimed.');
+
+                    Swal.fire({
+                        icon: "success",
+                        title: "Updated",
+                        text: response.message || "Order successfully claimed.",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
 
                     // Close Claim modal safely
                     const claimModalEl = document.getElementById('claimOrderModal');
@@ -104,12 +117,24 @@
                         window.ordersTable.ajax.reload(null, false);
                     }
                 } else {
-                    alert(response.message || 'Failed to claim the order.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: response.message || "Failed to confirm claiming order.",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             },
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while claiming the order.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured while confirming claiming of this order. Please try again later.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-check2-circle me-1"></i> Confirm Claim');

@@ -136,7 +136,6 @@
             currentData.email === originalData.email;
 
         if (noChanges) {
-            alert('No changes detected.');
 
             const modalEl = document.getElementById('editStaffModal');
             const bsModal = bootstrap.Modal.getInstance(modalEl);
@@ -156,7 +155,13 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Staff details updated successfully!');
+                        Swal.fire({
+                            icon: "success",
+                            title: "Success",
+                            text: response.message || "Staff details updated successfully!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
 
                     const modalEl = document.getElementById('editStaffModal');
                     bootstrap.Modal.getInstance(modalEl).hide();
@@ -173,7 +178,13 @@
                     $('#staffTable').DataTable().ajax.reload(null, false);
 
                 } else {
-                    alert(response.message || 'Failed to update staff.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: response.message || "Failed to update staff information.",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             },
             complete: function() {

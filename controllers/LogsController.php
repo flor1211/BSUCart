@@ -51,5 +51,25 @@
 
             return ['success' => true, 'data' => $logs];
         }
+
+        public function fetchInventoryFlow(){
+            $logs = $this->logsModel->getInventoryFlow();
+
+            if (!$logs) {
+                return ['success' => false, 'message' => 'There is no logs available.'];
+            }
+
+            return ['success' => true, 'data' => $logs];
+        }
+
+        public function fetchCashFlow(){
+            $logs = $this->logsModel->getCashFlow();
+
+            if (!$logs) {
+                return ['success' => false, 'message' => 'There is no logs available.'];
+            }
+
+            return ['success' => true, 'data' => $logs];
+        }
     }
 ?>

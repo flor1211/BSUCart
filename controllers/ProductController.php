@@ -20,7 +20,11 @@
             return ['success' => true, 'data' => $product];
         }
 
+
+
         public function addProduct($postData, $fileData) {
+
+            
             $name = trim($postData['productName'] ?? '');
             $description = trim($postData['productDescription'] ?? '');
             $category = trim($postData['productCategory'] ?? '');
@@ -29,7 +33,12 @@
                 return ['success' => false, 'message' => 'Product name and category are required.'];
             }
 
+            // Check if product exist
+            $exist = $this->productModel->checkProductIfExist($name);
 
+            if ($exist){
+                return ['success' => false, 'message' => 'Product already exist.'];
+            }
 
             // Variations
             $variations = [];
@@ -68,7 +77,8 @@
                 'description' => $description,
                 'category' => $category,
                 'variations' => $variations,
-                'images' => $images
+                'images' => $images,
+                'user_name' => $_SESSION['user_fullname']
             ];
 
             // DEBUG
@@ -103,11 +113,26 @@
                 return ['success' => false, 'message' => 'Product name and category are required.'];
             }
 
+            // Updated Variations
+            $updatedVariations = [];
+            if (!empty($postData['updatedVariations'])) {
+                foreach ($postData['updatedVariations'] as $v) {
+                    $updatedVariations[] = [
+                        'id' => intval($v['id']),
+                        'name'  => trim($v['name']),
+                        'price' => floatval($v['price']),
+                        'stock' => intval($v['stock']),
+                        'onSale' => intval($v['onSale'])
+                    ];
+                }
+            }
+
+
             // Variations
-            $variations = [];
+            $newVariations = [];
             if (!empty($postData['newVariations'])) {
                 foreach ($postData['newVariations'] as $v) {
-                    $variations[] = [
+                    $newVariations[] = [
                         'name'  => trim($v['name']),
                         'price' => floatval($v['price']),
                         'stock' => intval($v['stock'])
@@ -120,7 +145,8 @@
                 'name' => $name,
                 'description' => $description,
                 'category' => $category,
-                'variations' => $variations,
+                'updatedVariations' => $updatedVariations,
+                'newVariations' => $newVariations,
                 // 'images' => $images
             ];
 
@@ -136,6 +162,44 @@
             } catch (Exception $e) {
                 return ['success' => false, 'message' => 'An error occurred. ' . $e->getMessage()];
             }
+        }
+
+        public function updateStock($postData){
+
+            $id = trim($postData['id']);
+            $name = trim($postData['user_name']);
+
+            // Updated Variations
+            $updatedVariations = [];
+            if (!empty($postData['updatedVariations'])) {
+                foreach ($postData['updatedVariations'] as $v) {
+                    $updatedVariations[] = [
+                        'id' => intval($v['id']),
+                        'stock' => intval($v['stock']),
+                        'onSale' => intval($v['onSale'])
+                    ];
+                }
+            }
+
+            $productArray = [
+                'id' => $id,
+                'updatedVariations' => $updatedVariations,
+                'user_name' => $name
+            ];
+
+            // DEBUG
+            // echo "<pre>";
+            // print_r($productArray);
+            // echo "</pre>";
+            // exit;
+
+            try {
+                $result = $this->productModel->updateStock($productArray);
+                return ['success' => true, 'message' => 'Product updated successfully.'];
+            } catch (Exception $e) {
+                return ['success' => false, 'message' => 'An error occurred. ' . $e->getMessage()];
+            }
+  
         }
 
         public function updateProductStockCheckout($cartItems){

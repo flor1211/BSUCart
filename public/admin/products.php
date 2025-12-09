@@ -1,8 +1,16 @@
 <?php
-
+    
     session_start();
     
     include "includes/session.php";
+    require_once __DIR__ . '/../../config/helpers.php';
+
+    if (isset($_SESSION['product_status']) && isset($_SESSION['product_message'])){
+        sweetAlert($_SESSION['product_status'], $_SESSION['product_message']);
+        unset($_SESSION['product_status']);
+        unset($_SESSION['product_message']);
+
+    }
 ?>
 
 <!DOCTYPE html>
@@ -23,14 +31,20 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
 
     <!-- TinyMCE CDN -->
-    <script src="https://cdn.tiny.cloud/1/o8jecf5tw1u8tgu8z4zw1mvjjgu791kz2j8m9257eykx0jd6/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <!-- <script src="https://cdn.tiny.cloud/1/cqwbwm1c610q7i2j8tr6jtvdnq0xw5f12f1qt4ewuwgqmebt/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script> -->
+    <script src="https://cdn.tiny.cloud/1/cqwbwm1c610q7i2j8tr6jtvdnq0xw5f12f1qt4ewuwgqmebt/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
 
     <!-- DataTables css -->
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Notyf -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
 
     <style>
         .main-content {
@@ -95,9 +109,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
-
     <script src="/bsucart/public/assets/js/admin.js"></script>
 
     <!-- DataTables and Buttons -->
@@ -117,13 +128,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+    <?php include __DIR__ . '/../../config/alerts.php'; ?>
     
-    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-
-    <?php include __DIR__ . '/../../../config/alerts.php'; ?>
     <div id="manageProductModalContainer"></div>
+    <div id="editMdalContainer"></div>
 
     <?php include "modal/addProduct.php" ?>
     <?php include "modal/addCategory.php" ?>
@@ -153,14 +162,15 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-primary me-1 editProduct" data-id="${row.product_id}">
-                                    <i class="bi bi-pencil"></i>
+                                <button class="btn btn-sm btn-danger me-1 editProduct" data-id="${row.product_id}">
+                                    <i class="bi bi-pencil"></i> Edit
                                 </button>
-                                <button class="btn btn-sm btn-danger deleteProduct" data-id="${row.product_id}">
-                                    <i class="bi bi-trash"></i>
-                                </button>
+
                             `;
                         }
+                                // <button class="btn btn-sm btn-danger deleteProduct" data-id="${row.product_id}">
+                                //     <i class="bi bi-trash"></i>
+                                // </button>
                     }
                 ],
                 dom: `
@@ -215,6 +225,15 @@
         
     </script>
 
+    <script>
+        const notyf = new Notyf({
+            duration: 2500,
+            position: { x: 'right', y: 'top' },
+            ripple: true,
+            dismissible: false
+        });
+    </script>
+
     <!-- Image Upload -->
     <script>
         function initImageUpload(modalSelector) {
@@ -243,7 +262,7 @@
 
                     const allowedTypes = ["image/jpeg", "image/png"];
                     if (!allowedTypes.includes(file.type)) {
-                        alert("Only JPG, PNG files are allowed.");
+                        notyf.error("Only JPG, PNG files are allowed.");
                         fileInput.value = "";
                         return;
                     }
@@ -276,6 +295,7 @@
     <script>
         $(document).on('click', '.editProduct', function() {
             const productID = $(this).data('id');
+            console.log(productID);
 
             $.get('/bsucart/public/admin/modal/editProduct.php', { id: productID }, function(modalHtml) {
                 $('#manageProductModalContainer').html(modalHtml);
@@ -290,7 +310,13 @@
                     $('.modal-backdrop').remove();
                 });
             }).fail(function() {
-                alert('Failed to load modal.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try to refresh this tab.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             });
         });
     </script>

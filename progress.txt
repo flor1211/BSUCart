@@ -294,3 +294,36 @@ done fixing DATA saves in Order Processing
 
 11/26
     REFACTORED editProduct.php (siraaa)
+
+
+11/27
+    checking
+        google sign Up
+    done
+        number and srcode validation
+
+todo
+    admin reports
+    staff and admin forgot pass (done)
+    stock flow report (done)
+    archive accounts
+    archive Product
+    sms template
+    email template
+        to do:
+            complete order
+            receipt pdf
+    receipt
+    resend code
+
+    (done) re-add stock when cancel or reject
+
+    suggestion:
+        cash flow
+
+12/4
+    captcha
+
+
+
+    

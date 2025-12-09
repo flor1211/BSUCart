@@ -8,7 +8,9 @@
       <p class="text-center small ms-3 me-3 mb-0" id="verificationEmailMessage">
         We have sent a verification code to your email address. Please enter the code below to verify.
       </p>
-
+      <p class="text-center small text-danger mt-2">
+        Code expires in <span id="countdownTimer">05:00</span>
+      </p>
       <form id="verificationEmailForm" method="POST" class="m-3">
         <input type="text" class="form-control mb-4" placeholder="Verification code" name="verificationcode" id="verificationcodeEmail" required>
         
@@ -63,9 +65,17 @@
         const modal = bootstrap.Modal.getInstance(modalEl);
         modal.hide();
 
-        alert('Email verified successfully yay!');
-
-        window.location.href = 'resetPass.php';
+        Swal.fire({
+            icon: 'success',
+            title: 'Email Verified',
+            text: 'Your email has been successfully verified!',
+            timer: 2000,
+            timerProgressBar: true,
+            showConfirmButton: false,
+            allowOutsideClick: false
+        }).then(() => {
+            window.location.href = 'resetPass.php';
+        });
 
       } else {
         errorEl.textContent = data.message || 'Verification failed. Please try again.';
@@ -76,4 +86,68 @@
     }
   });
 
+</script>
+
+<script>
+  let countdownInterval;
+  let timeLeft = 300;
+
+  const timerEl = document.getElementById('countdownTimer');
+  const verifyBtn = document.querySelector('#verificationEmailForm button[type="submit"]');
+  const errorEl = document.getElementById('verificationEmailError');
+  const resendLink = document.getElementById('resendEmail');
+
+  function disableResend() {
+    resendLink.style.pointerEvents = 'none';
+    resendLink.style.opacity = '0.5';
+    resendLink.textContent = 'Resend (wait...)';
+  }
+
+  function enableResend() {
+    resendLink.style.pointerEvents = 'auto';
+    resendLink.style.opacity = '1';
+    resendLink.textContent = 'Resend';
+  }
+
+  function startCountdown() {
+    clearInterval(countdownInterval);
+    timeLeft = 300;
+    verifyBtn.disabled = false;
+    errorEl.textContent = '';
+
+    disableResend();
+
+    countdownInterval = setInterval(() => {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+
+      timerEl.textContent =
+        String(minutes).padStart(2, '0') + ':' +
+        String(seconds).padStart(2, '0');
+
+      if (timeLeft <= 0) {
+        clearInterval(countdownInterval);
+        verifyBtn.disabled = true;
+        errorEl.textContent = 'Verification code expired. Please resend the code.';
+        enableResend(); // ✅ unlock when expired
+      }
+
+      timeLeft--;
+    }, 1000);
+  }
+
+  // Prevent clicking resend before timer ends
+  resendLink.addEventListener('click', function(e){
+    if (timeLeft > 0) {
+      e.preventDefault();
+    }
+  });
+
+  const verifyModal = document.getElementById('verifyEmailModal');
+
+  verifyModal.addEventListener('shown.bs.modal', startCountdown);
+
+  verifyModal.addEventListener('hidden.bs.modal', () => {
+    clearInterval(countdownInterval);
+  });
 </script>

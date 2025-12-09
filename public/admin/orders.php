@@ -29,7 +29,13 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Notyf -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
 
     <style>
         .main-content {
@@ -146,7 +152,6 @@
                                 <div>
                                     <h5 class="card-title mb-1">Total Orders</h5>
                                     <h3 class="fw-bold" id="kpi_total_orders">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -159,9 +164,8 @@
                                     <i class="bi bi-currency-dollar fs-3"></i>
                                 </div>
                                 <div>
-                                    <h5 class="card-title mb-1">Total Revenue</h5>
+                                    <h5 class="card-title mb-1">Total Amount</h5>
                                     <h3 class="fw-bold" id="kpi_total_revenue">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -176,7 +180,6 @@
                                 <div>
                                     <h5 class="card-title mb-1">Total Items</h5>
                                     <h3 class="fw-bold" id="kpi_total_items">0</h3>
-                                    <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -191,7 +194,6 @@
                                 <div>
                                     <h5 class="card-title mb-1">Total Customers</h5>
                                     <h3 class="fw-bold" id="kpi_total_customers">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -282,9 +284,6 @@
 
     <label for="sidebar-toggle" class="overlay"></label>
 
-    <!-- Modals -->
-    <div id="viewOrderModalContainer"></div>
-
     <script src="/bsucart/public/assets/js/admin.js"></script>
     
     <!-- Bootstrap JS -->
@@ -292,8 +291,23 @@
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <script>
+        const notyf = new Notyf({
+            duration: 2000,
+            position: {
+                x: 'right',
+                y: 'top'
+            },
+            ripple: true,
+            dismissible: false
+        });
+    </script>
+
+
+       <!-- Modals -->
+    <div id="viewOrderModalContainer"></div>
 
     <!-- DataTables and Buttons -->
     <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
@@ -312,7 +326,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
         
-    <?php include __DIR__ . '/../../config/alerts.php'; ?>
+
 
     <script>
 
@@ -574,7 +588,13 @@
                     $('#actionModalContainer').empty();
                 });
             }).fail(function() {
-                alert('Failed to load modal.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try to refresh this tab.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             });
         });
     </script>

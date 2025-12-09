@@ -22,7 +22,7 @@
       </div>
 
       <div class="sidebar-menu">
-        <div class="menu-head">
+        <!-- <div class="menu-head">
           <span>Dashboard</span>
         </div>
         <ul>
@@ -32,18 +32,29 @@
               Dashbaord
             </a>
           </li>
-        </ul>
+        </ul> -->
         <div class="menu-head">
-          <span>ORDERS</span>
+          <span>DASHBOARD</span>
         </div>
         <ul>
+          <!-- <li>
+            <a href="/bsucart/public/staff/dashboard.php">
+              <span class="las la-chart-pie"></span>
+              Dashbaord
+            </a>
+          </li> -->
           <li>
             <a href="/bsucart/public/staff/orders.php">
               <span class="las la-shopping-cart"></span>
               All Orders
             </a>
           </li>
-          <!-- <li>
+        </ul>
+        <div class="menu-head">
+          <span>ORDERS</span>
+        </div>
+        <ul>
+          <li>
             <a href="/bsucart/public/staff/orders/pendingOrders.php">
               <span class="las la-envelope"></span>
               Pending Orders
@@ -78,7 +89,7 @@
               <span class="las la-envelope"></span>
               Cancelled Orders
             </a>
-          </li> -->
+          </li>
 
           <!-- <li>
             <a href="orderlogging.php">

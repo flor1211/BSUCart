@@ -5,8 +5,6 @@
     require_once '../../controllers/OrderController.php';
     require_once '../../controllers/CartController.php';
     require_once '../../controllers/ProductController.php';
-    require_once '../../controllers/SMSController.php';
-    require_once '../../controllers/EmailController.php';
 
     header('Content-Type: application/json');
 
@@ -23,7 +21,6 @@
         exit();
     }
 
-    unset($_SESSION['orderInfo']);
 
     if (isset($_SESSION['buy_now'])) {
         $productController = new ProductController();
@@ -83,17 +80,18 @@
         echo json_encode([
             'success' => false,
             'data' => $response ?? null,
-            'redirect' => '../../public/checkout/failedCheckout.php'
+            'redirect' => '../../public/officelogin.php'
         ]);
         
         exit();
     }
 
     $_SESSION['order_reference'] = $response['data']['order_reference'] ?? null;
+    $_SESSION['orderInfo']['date'] = $response['data']['order_date'] ?? null;
 
     // Update Product Stocks
-    $productController = new ProductController(); 
-    $update = $productController->updateProductStockCheckout($items);
+    // $productController = new ProductController(); 
+    // $update = $productController->updateProductStockCheckout($items);
 
     // Clear cart or remove buy_now flag
     if (isset($_SESSION['buy_now'])) {
@@ -102,17 +100,11 @@
         $cartController->clearCartItems($userID);
     }
 
-    // Send Notifications
-    $email = new EmailController();
-    $name = $info['firstname'] . ' ' . $info['lastname'];
-    $email->sendOrderConfirmation($info['email'], $name, $response['data']['order_reference']);
-
-    // $sms = new SMSController();
-    // $sms->sendOrderConfirmation($info['mobile'], $name, $response['data']['order_reference']);
+    // $sendReceipt = include 'sendReceipt.php';
 
     echo json_encode([
         'success' => true,
-        'redirect' => '../../public/checkout/successCheckout.php'
+        'redirect' => '/bsucart/api/checkout/sendReceipt.php'
     ]);
 
     exit();

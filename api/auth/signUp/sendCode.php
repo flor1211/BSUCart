@@ -7,6 +7,7 @@
     require_once '../../../controllers/EmailController.php';
     require_once '../../../controllers/SMSController.php';
 
+
     // Only accept POST requests
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         http_response_code(405);
@@ -70,12 +71,15 @@
             if (!isset($_SESSION['code'])) {
                 $_SESSION['code'] = [];
             }
-            $_SESSION['code'][$value] = $code;
 
+            $_SESSION['code'][$value] = $code;
             echo json_encode(['success' => true, 'message' => $send['message']]);
+            
         } else {
+
             http_response_code(500);
             echo json_encode(['success' => false, 'message' => $send['message']]);   
+            
         }
     } else {
         http_response_code(400);

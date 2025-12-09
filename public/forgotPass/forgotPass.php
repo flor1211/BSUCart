@@ -1,8 +1,9 @@
 <?php
 
     session_start();
+    require_once __DIR__ . '/../../config/helpers.php';
 
-    if (isset($_SESSION['forgotPassPAGE']) == true) {
+    if (isset($_SESSION['forgotPassPAGE'])) {
         header("Location: resetPass.php");
         exit();
     }
@@ -34,13 +35,13 @@
 
         a {
             text-decoration: none;
-            color: rgb(220, 53, 680);
+            color: rgb(220, 53, 68);
             transition: color 0.3s ease;
         }
 
         a:hover {
             text-decoration: underline;
-            color: rgb(220, 53, 680);
+            color: rgb(220, 53, 68);
         }
 
         .btn {
@@ -150,10 +151,10 @@
                                placeholder="23-xxxxx@g.batstate-u.edu.ph" 
                                name="Email" 
                                id="email" 
-                               required>
+                               >
                     </div>
 
-                    <button type="submit" class="btn btn-custom btn-lg w-100 mb-3" id="btnNext">
+                    <button class="btn btn-custom btn-lg w-100 mb-3" id="btnNext">
                         NEXT
                     </button>
                 </form>
@@ -182,71 +183,110 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
     <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const verifyEmailBtn = document.getElementById('btnNext');
 
-      verifyEmailBtn.addEventListener('click', async function() {
-        const emailInput = document.querySelector('input[name="Email"]').value.trim();
-        if (!emailInput) {
-            // alert('Please enter your email first.');
-            notyfAlert('warning', 'Pelase enter your email address first');
-            return;
+        const notyf = new Notyf({
+            duration: 3500,
+            position: {
+                x: 'right',
+                y: 'top',
+            },
+            ripple: true,
+            dismissible: false
+        });
+
+        function notyfAlert(type, message) {
+            if (type === "success") {
+                notyf.success(message);
+            } else if (type === "error") {
+                notyf.error(message);
+            } else {
+                notyf.open({
+                    type: type,
+                    message: message
+                });
+            }
+        }
+
+        function sweetAlert(type, message, title = '') {
+            const config = {
+                icon: type,
+                title: title || (type.charAt(0).toUpperCase() + type.slice(1)),
+                text: message,
+                showConfirmButton: true,
+                confirmButtonColor: '#d33'
+            };
+            Swal.fire(config);
         }
 
 
-        btnNext.disabled = true;
-        const originalText = btnNext.innerHTML;
-        btnNext.innerHTML = `
-            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-            NEXT
-        `;
+    </script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const verifyEmailBtn = document.getElementById('btnNext');
 
-
-        try {
-            const checkResponse = await fetch('/bsucart/api/auth/forgotPass/checkEmail.php', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ email: emailInput })
-            });
-
-            const checkData = await checkResponse.json();
-
-            if (!checkData.success) {
-                notyfAlert('error', checkData.message || 'Email not found.');
-                // alert(checkData.message || 'Email not found.');
+        verifyEmailBtn.addEventListener('click', async function(e) {
+            e.preventDefault();
+            const emailInput = document.querySelector('input[name="Email"]').value.trim();
+            if (!emailInput) {
+                // alert('Please enter your email first.');
+                notyfAlert('error', 'Pelase enter your email address first');
                 return;
             }
 
-            const sendResponse = await fetch('/bsucart/api/auth/forgotPass/sendCode.php', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ type: 'email', value: emailInput })
-            });
 
-            const sendData = await sendResponse.json();
+            verifyEmailBtn.disabled = true;
+            const originalText = verifyEmailBtn.innerHTML;
+            verifyEmailBtn.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                NEXT
+            `;
 
-            if (sendData.success) {
-                const emailModal = new bootstrap.Modal(document.getElementById('verifyEmailModal'));
-                emailModal.show();
 
-            } else {
-                // alert(sendData.message || 'Failed to send verification code. Please try again.');
-                notyfAlert('error', sendData.message || 'Failed to send verification code. Please try again.');
+            try {
+                const checkResponse = await fetch('/bsucart/api/auth/forgotPass/checkEmail.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ email: emailInput })
+                });
+
+                const checkData = await checkResponse.json();
+
+                if (!checkData.success) {
+                    notyfAlert('error', checkData.message || 'Email not found.');
+                    // alert(checkData.message || 'Email not found.');
+                    return;
+                }
+
+                const sendResponse = await fetch('/bsucart/api/auth/forgotPass/sendCode.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ type: 'email', value: emailInput })
+                });
+
+                const sendData = await sendResponse.json();
+
+                if (sendData.success) {
+                    const emailModal = new bootstrap.Modal(document.getElementById('verifyEmailModal'));
+                    emailModal.show();
+
+                } else {
+                    // alert(sendData.message || 'Failed to send verification code. Please try again.');
+                    notyfAlert('error', sendData.message || 'Failed to send verification code. Please try again.');
+                }
+            } catch (error) {
+                // alert('Error verifying email. Please try again.');
+                notyfAlert('error', 'Error verifying email address. Please try again.');
+                console.error(error);
+            } finally {
+                verifyEmailBtn.disabled = false;
+                verifyEmailBtn.innerHTML = originalText;
             }
-        } catch (error) {
-            // alert('Error verifying email. Please try again.');
-            sweetAlert('error', 'Error verifying email address. Please try again.');
-            console.error(error);
-        } finally {
-            btnNext.disabled = false;
-            btnNext.innerHTML = originalText;
-        }
-      });
+        });
 
 
-      });
+        });
     </script>
 
     <?php include __DIR__ . '/../../config/alerts.php'; ?>

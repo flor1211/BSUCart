@@ -186,6 +186,12 @@
             <h5 class="card-title fw-bold mb-3">Personal Information</h5>
             <div class="row g-3">
 
+            <?php 
+              // echo "<pre>";
+              // print_r($_SESSION);
+              // echo "</pre>";
+            ?>
+
               <!-- First Name -->
               <div class="col-md-6">
                 <label for="firstName" class="form-label">First Name</label>
@@ -254,50 +260,6 @@
           <div class="card-body custom-body">
             <h5 class="card-title fw-bold mb-3">Additional Note / Instruction <i>(optional)</i></h5>
             <div class="row g-3">
-
-              <!-- Date Picker -->
-              <!-- <div class="col-md-6">
-                <label for="pickupDate" class="form-label">Select Date</label>
-                <div class="input-group">
-                  <span class="input-group-text bg-light"><i class="bi bi-calendar-event"></i></span>
-                  <input type="text" id="pickupDate" class="form-control flatpickr-date" name="date" 
-                        placeholder="Choose a date" required>
-                  <div class="invalid-feedback">Please select a pick-up date.</div>
-                </div>
-              </div> -->
-
-              <!-- Time Picker -->
-              <!-- <div class="col-md-6">
-                <label for="pickupTime" class="form-label">Select Time</label>
-                <div class="input-group">
-                  <span class="input-group-text bg-light"><i class="bi bi-clock"></i></span>
-                  <select id="pickupTime" class="form-select" name="time" required>
-                    <option value="">Choose a time</option>
-                    Morning Options
-                    <option value="08:00:00">8:00 AM</option>
-                    <option value="08:30:00">8:30 AM</option>
-                    <option value="09:00:00">9:00 AM</option>
-                    <option value="09:30:00">9:30 AM</option>
-                    <option value="10:00:00">10:00 AM</option>
-                    <option value="10:30:00">10:30 AM</option>
-                    <option value="11:00:00">11:00 AM</option>
-                    <option value="11:30:00">11:30 AM</option>
-
-                    Afternoon Options
-                    <option value="12:00:00">12:00 PM</option>
-                    <option value="12:30:00">12:30 PM</option>
-                    <option value="13:00:00">1:00 PM</option>
-                    <option value="13:30:00">1:30 PM</option>
-                    <option value="14:00:00">2:00 PM</option>
-                    <option value="14:30:00">2:30 PM</option>
-                    <option value="15:00:00">3:00 PM</option>
-                    <option value="15:30:00">3:30 PM</option>
-                    <option value="16:00:00">4:00 PM</option>
-
-                  </select>
-                  <div class="invalid-feedback">Please select a pick-up time.</div>
-                </div>
-              </div> -->
 
               <!-- Notes -->
               <div class="col-12">
@@ -390,9 +352,15 @@
                 <span class="visually-hidden">Loading...</span>
               </div>
             </button>
-
+              <!-- Cancel Checkout Link -->
+              <div class="text-center mt-3">
+                  <a href="/bsucart/api/checkout/unsetCheckout.php" class="text-danger fw-semibold text-decoration-none fs-7">
+                      <i class="bi bi-x-circle me-1"></i> Cancel Checkout
+                  </a>
+              </div>
           </div>
         </div>
+
 
 
       </div>

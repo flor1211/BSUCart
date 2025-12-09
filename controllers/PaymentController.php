@@ -1,4 +1,5 @@
 <?php
+
     require_once __DIR__ . '/../services/PayMongoService.php';
     require_once __DIR__ . '/../models/Payment.php';
     require_once __DIR__ . '/../controllers/OrderController.php';
@@ -57,7 +58,7 @@
             $orderID = $exist['data']['order_id'];
             
             try {
-                $result = $this->paymentModel->saveOnlinePayment($orderID, $data);
+                $result = $this->paymentModel->saveOnlinePayment($orderID, $data, $_SESSION['user_fullname']);
 
                 if ($result) {
                     return ['success' => true, 'message' => 'Payment updated successfully.'];
@@ -70,7 +71,7 @@
             }  
         }
 
-        public function refundPayment($orderRef, $amount, $method, $referenceNo){
+        public function refundPayment($orderRef, $amount, $method, $referenceNo, $user){
             // check if exist 
             $exist = $this->orderController->fetchOrderbyReference($orderRef);
             if (!$exist['success']){
@@ -80,7 +81,7 @@
             $orderID = $exist['data']['order_id'];
 
             try {
-                $result = $this->paymentModel->refundPayment($orderID, $amount, $method, $referenceNo);
+                $result = $this->paymentModel->refundPayment($orderID, $amount, $method, $referenceNo, $user);
 
                 if ($result) {
                     return ['success' => true, 'message' => 'Refund recorded successfully.'];

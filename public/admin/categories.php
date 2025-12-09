@@ -33,6 +33,13 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Notyf -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
     <style>
         .main-content {
             margin-top: 70px;
@@ -123,9 +130,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
-
     <script src="/bsucart/public/assets/js/admin.js"></script>
 
 
@@ -158,9 +162,6 @@
                             return `
                                 <button class="btn btn-sm btn-primary me-1 editCategory" data-id="${row.category_id}">
                                     <i class="bi bi-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-danger deleteCategory" data-id="${row.category_id}">
-                                    <i class="bi bi-trash"></i>
                                 </button>
                             `;
                         }
@@ -231,7 +232,13 @@
                 dataType: 'json',
                 success: function(res) {
                     if (!res.success) {
-                        alert('Category not found.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: "An error occured. Category not found.",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                         return;
                     }
                     const data = res.data;
@@ -243,7 +250,13 @@
                 },
                 error: function(err){
                     console.error(err);
-                    alert('Failed to fetch product data.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Failed to fetch data",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             });
         });

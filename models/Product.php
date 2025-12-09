@@ -37,11 +37,34 @@
             }
         }
 
+        public function checkProductIfExist($name){
+            $stmt = $this->conn->prepare("CALL checkProductIfExist(?)");
+            $stmt->execute([$name]);
+            return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+        }
+
         public function updateProduct($product) {
             try {
                 // Encode the entire product array as JSON
                 $productJSON = json_encode($product);
                 $stmt = $this->conn->prepare("CALL updateProduct(:productJSON)");
+                $stmt->bindParam(':productJSON', $productJSON, PDO::PARAM_STR);
+                $stmt->execute();
+
+                $stmt->closeCursor();
+
+                return true;
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                return false;
+            }
+        }
+
+        public function updateStock($product){
+            try {
+                // Encode the entire product array as JSON
+                $productJSON = json_encode($product);
+                $stmt = $this->conn->prepare("CALL updateStock(:productJSON)");
                 $stmt->bindParam(':productJSON', $productJSON, PDO::PARAM_STR);
                 $stmt->execute();
 

@@ -11,8 +11,6 @@
 
         $payment = $_SESSION['orderInfo']['payment'] ?? null;
 
-        $date = date('Y-m-d', strtotime($_SESSION['orderInfo']['date']));
-        $_SESSION['orderInfo']['date'] = $date;
 
         // Check stocks
         if ($payment === 'onsite') {

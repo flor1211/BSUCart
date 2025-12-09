@@ -70,7 +70,7 @@
         verifyBtn.style.display = 'none';
         emailInput.readOnly = true;
 
-        alert('Email verified successfully!');
+        notyf.success('Email verified successfully!');
       } else {
         errorEl.textContent = data.message || 'Verification failed. Please try again.';
       }

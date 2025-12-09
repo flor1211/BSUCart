@@ -114,9 +114,9 @@
 
     <main class="main-content">
         <div class="content">
-            <h2>Transactions</h2>
+            <h2 class="pb-2">Transactions</h2>
             <!-- KPI -->
-            <div class="container-fluid py-3">
+            <!-- <div class="container-fluid py-3">
                 <div class="row g-3 mb-4">
 
                     <div class="col-sm-6 col-md-3">
@@ -128,7 +128,6 @@
                                 <div>
                                     <h5 class="card-title mb-1">Total Orders</h5>
                                     <h3 class="fw-bold" id="kpi_total_orders">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -143,7 +142,6 @@
                                 <div>
                                     <h5 class="card-title mb-1">Total Revenue</h5>
                                     <h3 class="fw-bold" id="kpi_total_revenue">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -158,7 +156,6 @@
                                 <div>
                                     <h5 class="card-title mb-1">Total Items</h5>
                                     <h3 class="fw-bold" id="kpi_total_items">0</h3>
-                                    <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -173,7 +170,6 @@
                                 <div>
                                     <h5 class="card-title mb-1">Total Customers</h5>
                                     <h3 class="fw-bold" id="kpi_total_customers">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -181,7 +177,7 @@
 
                 </div>
 
-            </div>
+            </div> -->
 
             <h4>Online Transaction</h4>
             <div class="container-fluid px-1 py-2">
@@ -253,6 +249,18 @@
     <script src="/bsucart/public/assets/js/admin.js"></script>
 
     <?php include __DIR__ . '/../../config/alerts.php'; ?>
+
+    <script>
+        const notyf = new Notyf({
+            duration: 2000,
+            position: {
+                x: 'right',
+                y: 'top'
+            },
+            ripple: true,
+            dismissible: false
+        });
+    </script>
 
     <!-- Online Transactions -->
     <script>
@@ -528,7 +536,13 @@
                     $('#actionModalContainer').empty();
                 });
             }).fail(function() {
-                alert('Failed to load modal.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try to refresh this tab.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             });
         });
     </script>

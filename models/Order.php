@@ -158,9 +158,9 @@
             return $stmt->execute([$orderID, $date, $note]);
         }
 
-        public function payOnsite($orderID, $amount){
-            $stmt = $this->conn->prepare("CALL payOnsite(?, ?)");
-            return $stmt->execute([$orderID, $amount]);
+        public function payOnsite($orderID, $amount, $user){
+            $stmt = $this->conn->prepare("CALL payOnsite(?, ?, ?)");
+            return $stmt->execute([$orderID, $amount, $user]);
         }
 
         public function claimOrder($orderID){

@@ -30,7 +30,7 @@
                 $_SESSION['user_fullname'] = $profile['data']['profile_firstname'] . " " . $profile['data']['profile_lastname'];
 
                 $logActivity = new UserActivityLogs();
-                $logActivity->logLogin($profile['data']['user_id'], "User logged in (" . $_SERVER['HTTP_USER_AGENT'] . ").");
+                $logActivity->logLogin($result['user']['id'], "User logged in (" . $_SERVER['HTTP_USER_AGENT'] . ").");
 
                 sweetAlert('success', $result['message']);
                 header("Location: /bsucart/public/homepage.php");

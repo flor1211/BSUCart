@@ -40,6 +40,12 @@
             return $stmt->fetch() ?: null;
         }
 
+        public function findbyNumber($mobile){
+            $stmt = $this->conn->prepare("CALL findbyNumber(?)");
+            $stmt->execute([$mobile]);
+            return $stmt->fetch() ?: null;
+        }
+
         public function activationCheck($userID){
             $stmt = $this->conn->prepare("CALL accountActivateCheck(?)");
             $stmt->execute([$userID]);
@@ -55,6 +61,7 @@
             $stmt = $this->conn->prepare("CALL createAccountGoogle(?, ?, ?, ?, ?, ?, ?)");
             return $stmt->execute([$srcode, $lname, $fname, $email, $mobile, $googleID, $password]);
         }
+
 
 
         // Log In

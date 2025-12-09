@@ -8,21 +8,21 @@
 
     $controller = new ProductController();
     $result = $controller->fetchProductDetails($id);
-    $details = $result['data'];
+    $details = $result['data'] ?? [];
 
     $result = $controller->fetchProductImagebyId($id);
-    $image = $result['data']['data'];
+    $image = $result['data']['data'] ?? [];
 
-    $result = $controller->fetchProductVariationsbyId($id);
-    $variations = $result['data'];
+    $resultVariations = $controller->fetchAdminProductVariationsbyId($id);
+    $variations = $resultVariations['data'] ?? [];
 
 ?>
 <!-- Edit Product Modal -->
 <div class="modal fade" id="editProductModal" data-bs-keyboard="false" data-bs-backdrop="static" tabindex="-1" aria-labelledby="editProductModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-xl">
-        <div class="modal-content">
+        <div class="modal-content ">
         
-        <div class="modal-header">
+        <div class="modal-header bg-danger text-white">
             <h5 class="modal-title" id="editProductModalLabel">Edit Product</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
@@ -40,17 +40,17 @@
     
                     <?php 
                         // echo "<pre>";
-                        // print_r($variations);
+                        // print_r($details);
                         // echo "</pre>";
 
                     ?>
                         <!-- Column 1 -->
                         <div class="col-md-7">
-                            <input type="number" class="form-control shadow-sm d-none" name="editproductID" id="editproductID" value="<?= htmlspecialchars($details['product_id']) ?>" readonly>
+                            <input type="number" class="form-control shadow-sm d-none" name="editproductID" id="editproductID" value="<?= $details['product_id'] ?>" readonly>
                             <!-- Name -->
                             <div class="mb-3">
                                 <label for="editproductName" class="form-label fw-semibold">Name</label>
-                                <input type="text" class="form-control shadow-sm" name="editproductName" id="editproductName" value="<?= htmlspecialchars($details['product_name']) ?>" placeholder="Enter product name" required>
+                                <input type="text" class="form-control shadow-sm" name="editproductName" id="editproductName" value="<?= $details['product_name'] ?>" placeholder="Enter product name" required>
                             </div>
 
                             <!-- Description -->
@@ -142,7 +142,7 @@
                             <div class="col-2">Price</div>
                             <div class="col-2 me-2">Stock</div>
                             <div class="col-2 ms-4">Adjust Stock</div>
-                            <div class="col-1 ms-3">Action</div>
+                            <div class="col-1 ms-3">On Sale</div>
                         </div>
 
                     <div id="editvariationContainer">
@@ -306,13 +306,13 @@
 
             /* ================= VARIATIONS ================= */
             const existingVariations = <?= json_encode($variations ?? []) ?>;
-            const editvariationContainer = document.getElementById("editvariationContainer");
+            const container = document.getElementById("editvariationContainer");
 
             function renderExistingVariations() {
-                editvariationContainer.innerHTML = '';
+                container.innerHTML = '';
 
                 if (!existingVariations.length) {
-                    editvariationContainer.innerHTML = `
+                    container.innerHTML = `
                         <div class="text-muted fst-italic mb-2">No variations available</div>
                     `;
                     return;
@@ -320,54 +320,70 @@
 
                 existingVariations.forEach(variation => {
                     const row = document.createElement("div");
-                    row.classList.add("mb-3", "g-3", "variation-row", "row", "align-items-center");
+                    row.classList.add("mb-3", "g-2", "variation-row", "row", "align-items-center", "flex-nowrap");
 
                     row.innerHTML = `
-                            <div class="col-4">
-                                <input type="hidden" name="existingVariationId[]" value="${variation.id}">
-                                <input type="text" class="form-control shadow-sm"
-                                    name="variationName[]" value="${variation.name}" required>
+                        <div class="col-4">
+                            <input type="hidden" name="existingVariationId[]" value="${variation.id}">
+                            <input type="text" class="form-control shadow-sm"
+                                name="variationName[]" value="${variation.name}" data-existing="1" 
+                                required>
+                        </div>
+
+                        <div class="col-2">
+                        <input type="text" class="form-control shadow-sm"
+                            name="variationPrice[]" value="${variation.price}" data-existing="1"
+                            oninput="
+                                // Remove everything except digits and dot
+                                this.value = this.value.replace(/[^0-9.]/g,'');
+                                // Only allow one dot
+                                const parts = this.value.split('.');
+                                if(parts.length > 2) {
+                                    this.value = parts[0] + '.' + parts[1];
+                                }
+                            "
+                            required>
+
+                        </div>
+
+                        <div class="col-2 me-2">
+                            <input type="number" class="form-control shadow-sm"
+                                name="variationStock[]" value="${variation.stock}" data-existing="1" readonly>
+                        </div>
+
+                        <div class="col-2 d-flex align-items-center gap-2 border-start ps-3">
+                            <input type="number"
+                                class="form-control shadow-sm"
+                                name="newStock[]"
+                                value="0"
+                                min="0"
+                                min="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required"
+                                style="width:80px;">
+
+                            <button type="button" class="btn btn-success btn-sm qty-plus">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+
+                            <button type="button" class="btn btn-danger btn-sm qty-minus">
+                                <i class="bi bi-dash-lg"></i>
+                            </button>
+                        </div>
+
+                        <div class="col-2 d-flex justify-content-center">
+                            <div class="form-check form-switch">
+                                <input type="hidden" name="onSale[]" value="0">
+                                <input class="form-check-input on-sale-toggle" 
+                                    type="checkbox"
+                                    name="onSale[]"
+                                    value="1" 
+                                    ${variation.onsale == 1 ? 'checked' : ''}>
                             </div>
-
-                            <div class="col-2">
-                                <input type="number" class="form-control shadow-sm"
-                                    name="variationPrice[]" value="${variation.price}" required>
-                            </div>
-
-                            <div class="col-2 me-2">
-                                <input type="number" class="form-control shadow-sm"
-                                    name="variationStock[]" value="${variation.stock}" readonly>
-                            </div>
-
-                            <div class="col-2 d-flex align-items-center gap-2 border-start ps-3">
-                                <input type="number"
-                                    class="form-control shadow-sm"
-                                    name="newStock[]"
-                                    value="0"
-                                    style="width:80px;">
-
-                                <button type="button" class="btn btn-success btn-sm qty-plus">
-                                    <i class="bi bi-plus-lg"></i>
-                                </button>
-
-                                <button type="button" class="btn btn-danger btn-sm qty-minus">
-                                    <i class="bi bi-dash-lg"></i>
-                                </button>
-                            </div>
-
-                            <div class="col-1 ms-5">
-                                <button type="button" class="btn btn-danger remove-variation">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </div>
-
+                        </div>
                     `;
+
 
                     editvariationContainer.appendChild(row);
 
-                    row.querySelector(".remove-variation").addEventListener("click", () => {
-                        row.remove();
-                    });
                 });
             }
     
@@ -407,13 +423,13 @@
             /* ================= VALIDATION ================= */
 
             if (isNaN(adjustValue) || adjustValue <= 0) {
-                alert("Please enter a valid quantity greater than 0.");
+                notyf.error("Please enter a valid quantity greater than 0.");
                 adjustInput.focus();
                 return;
             }
 
             if (type === "subtract" && adjustValue > currentStock) {
-                alert("Cannot subtract more than the available stock.");
+                notyf.error("Cannot subtract more than the available stock.");
                 adjustInput.focus();
                 return;
             }
@@ -454,6 +470,7 @@
 
             // Update stock display in form
             currentStockInput.value = updatedStock;
+            currentStockInput.classList.add('border-warning');
 
             // Reset adjustment input
             adjustInput.value = 0;
@@ -520,61 +537,83 @@
         $(document).on('submit', '#editproductForm', function(e) {
             e.preventDefault();
 
+            const formData = new FormData(this);
             const name = $('#editproductName').val().trim();
             const category = $('#editproductCategory').val();
             const description = tinymce.get('editProductDescription').getContent();
 
-            if (!name || !category) {
-                alert('Product name and category are required.');
+            if (!name || !category) {            
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Missing Information',
+                    text: 'Product name and category are required.',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+
                 return;
             }
 
+            const updatedVariations = [];
             const newVariations = [];
-            $('#editvariationContainer .variation-row').each(function() {
+
+            $('#editvariationContainer .variation-row').each(function(){
                 const nameInput = $(this).find('input[name="variationName[]"]');
-                if(!nameInput.attr('data-existing')){
-                    const price = $(this).find('input[name="variationPrice[]"]').val();
-                    const stock = $(this).find('input[name="variationStock[]"]').val();
-                    newVariations.push({
-                        name: nameInput.val(),
-                        price,
-                        stock
-                    });
-                }
+                const price = $(this).find('input[name="variationPrice[]"]').val();
+                const stock = $(this).find('input[name="variationStock[]"]').val();
+                const onSale = $(this).find('.on-sale-toggle').is(':checked') ? 1 : 0;
+
+
+            if(nameInput.attr('data-existing')){
+                updatedVariations.push({
+                id: $(this).find('input[name="existingVariationId[]"]').val(),
+                name: nameInput.val(),
+                price,
+                stock,
+                onSale
+            });
+            } else {
+                newVariations.push({ name: nameInput.val(), price, stock });
+            }
             });
 
-            const formData = new FormData(this);
+
             formData.append('data', JSON.stringify({
                 id: $('#editproductID').val(),
                 name,
                 category,
                 description,
+                updatedVariations,
                 newVariations
             }));
 
             $.ajax({
                 url: '/bsucart/api/admin/product/updateProduct.php',
-                type: 'POST',
+                method: 'POST',
                 data: formData,
                 processData: false,
                 contentType: false,
-                success: function(res){
-                    try {
-                        const json = (typeof res === 'string') ? JSON.parse(res) : res;
-                        if(json.success){
-                            alert(json.message);
-                            location.reload();
-                        } else {
-                            alert('Update failed: ' + (json.message || 'Unknown error'));
-                        }
-                    } catch(err){
-                        console.error('Invalid JSON:', res);
-                        alert('Error processing response.');
-                    }
+                success: res => {
+                    const json = typeof res === 'string' ? JSON.parse(res) : res;
+                    
+                    Swal.fire({
+                        icon: json.success ? 'success' : 'error',
+                        title: json.success ? 'Success' : 'Error',
+                        text: json.message,
+                        timer: 2000,
+                        showConfirmButton: false
+                    }).then(() => {
+                        if(json.success) location.reload();
+                    });
                 },
-                error: function(err){
-                    console.error(err);
-                    alert('Network or server error.');
+                error: () => {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Server Error',
+                        text: 'Something went wrong. Please try again later.',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             });
 

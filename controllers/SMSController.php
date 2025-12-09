@@ -27,4 +27,13 @@
 
             return $this->smsService->send($number, $type, $message);
         }
+
+        public function orderCompleted($number, $name, $orderReference){
+            $type = "Order Completed";
+            $message = "Good day," . ($name ? " {$name}" : "") . "!\n"
+                    . "Order completed. Order Reference: " . $orderReference . ".\n"
+                    . "Thank you for shopping!";
+                    
+            return $this->smsService->send($number, $type, $message);
+        }
     }

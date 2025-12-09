@@ -67,7 +67,7 @@
         const reason = $('#cancelReason').val().trim();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            notyf.error('Invalid order reference.');
             return;
         }
 
@@ -85,7 +85,7 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Order cancelled successfully.');
+                    notyf.success('Order cancelled successfully.');
 
                     // Close Cancel modal safely
                     const cancelModalEl = document.getElementById('cancelOrderModal');
@@ -120,12 +120,24 @@
                         window.ordersTable.ajax.reload(null, false);
                     }
                 } else {
-                    alert(response.message || 'Failed to cancel the order.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "Failed to cancel order. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                 }
             },
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while cancelling the order.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-x-circle me-1"></i> Confirm Cancel');

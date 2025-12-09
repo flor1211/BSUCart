@@ -88,7 +88,7 @@
             </div>
         </div>
 
-        <div class="container-fluid py-3">
+        <!-- <div class="container-fluid py-3">
             <div class="row g-3">
 
                 <div class="col-sm-6 col-md-3">
@@ -148,7 +148,7 @@
                 </div>
 
             </div>
-        </div>
+        </div> -->
 
         <div class="content">
             <div class="container-fluid p-4">
@@ -159,6 +159,7 @@
                             <th>Image</th>
                             <th>Category Name</th>
                             <th>No. of Products</th>
+                            <th>Sold Items</th>
                             <th>Created at</th>
                         </tr>
                     </thead>
@@ -224,6 +225,14 @@
                     },
                     {data: 'category_name', responsivePriority:3},
                     {data: 'products', responsivePriority:4},
+                    {
+                        data: 'total_sales',
+                        responsivePriority: 5,
+                        render: function(data) {
+                            return (data === null || data === '' ? 0 : data);
+                        }
+                    },
+
                     {data: 'created_at', responsivePriority:5},
                 ],
                 dom: `

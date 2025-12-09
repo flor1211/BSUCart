@@ -82,7 +82,7 @@
     
     <main class="main-content">
         <div class="page-header d-flex align-items-center">
-            <h1 class="mb-0">Product Variations</h1>
+            <h2 class="mb-0">Product Variations</h2>
 
             <div class="ms-auto d-flex align-items-center gap-2">
                 <!-- <button class="btn btn-outline-dark btn-sm">
@@ -100,7 +100,7 @@
 
         <div class="content">
 
-            <div class="container-fluid py-3">
+            <!-- <div class="container-fluid py-3">
                 <div class="row g-3 mb-4">
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
@@ -160,7 +160,7 @@
                     </div>
 
                 </div>
-            </div>
+            </div> -->
 
             <div class="container-fluid p-4">
                 <table id="productsTable" class="table table-striped table-bordered align-middle" style="width:100%">
@@ -215,6 +215,7 @@
     <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
 
+    <div id="manageProductModalContainer"></div>
 
     <?php include __DIR__ . '/../../config/alerts.php'; ?>
 
@@ -228,6 +229,7 @@
                     dataSrc: ''
                 },
                 columns: [
+
                     {data: 'variation_id', responsivePriority: 1, orderable: false},
                     {data: 'category_name', responsivePriority: 2, orderable: false} ,
                     {data: 'product_name', responsivePriority: 3, orderable: false},
@@ -243,11 +245,9 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-danger me-1 restockVariation" data-id="${row.variation_id}">
-                                    <i class="bi bi-pencil"></i>
-                                </button>
-                                <button class="btn btn-sm btn-danger viewInfo" data-id="${row.variation_id}">
-                                    <i class="bi bi-trash"></i>
+
+                                <button class="btn btn-sm btn-danger viewInfo" data-id="${row.product_id}">
+                                    <i class="bi bi-eye"></i>
                                 </button>
                             `;
                         }
@@ -310,6 +310,33 @@
     </script>
 
 
+    <script>
+        $(document).on('click', '.viewInfo', function() {
+            const productID = $(this).data('id');
 
+            $.get('/bsucart/public/admin/modal/editProduct.php', { id: productID }, function(modalHtml) {
+                $('#manageProductModalContainer').html(modalHtml);
+
+                const modalEl = document.getElementById('editProductModal');
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
+
+                $(modalEl).on('hidden.bs.modal', function() {
+                    $(this).remove();
+
+                    $('.modal-backdrop').remove();
+                });
+            }).fail(function() {
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try to refresh this tab.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            });
+        });
+    </script>
+    
 </body>
 </html>

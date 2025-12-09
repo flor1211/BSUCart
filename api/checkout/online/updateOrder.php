@@ -54,7 +54,7 @@
             "net_amount" => $payment['net_amount'] / 100,
             "status" => $paymentStatus,
             "paid_at" => $payment['paid_at'],
-            "raw_response" => $data,
+            "raw_response" => $data
 
         ];
         // print_r($payment);
@@ -81,7 +81,6 @@
             $orderController->cancelOrder($payment['metadata']['order_reference'], "Payment failed");
         }
 
-
         echo json_encode([
             'success' => false, 
             'redirect' => '../../public/checkout/failedCheckout.php'
@@ -103,14 +102,10 @@
         $_SESSION['message'] = "Payment failed.";
         echo json_encode([
             'success' => false,
-            'redirect' => '../../public/checkout/failedCheckout.php'
+            'redirect' => '../../public/checkout/failedPaymentCheckout.php'
         ]);
         exit();
     }
-    // Update Product Stocks
-    $productController = new ProductController(); 
-    $update = $productController->updateProductStockCheckout($_SESSION['items']);
-    unset($_SESSION['items']);
 
     // Clear cart or remove buy_now flag
     if (isset($_SESSION['buy_now'])) {
@@ -119,25 +114,13 @@
         $cartController = new CartController();
         $cartController->clearCartItems($userID);
     }
-    
-    
-    $info = $_SESSION['orderInfo'];
 
-    //Send Notifications
-    $email = new EmailController();
-    $name = $info['firstname'] . ' ' . $info['lastname'];
-    $resultEmail = $email->sendOrderConfirmation($info['email'], $name, $payment['metadata']['order_reference']);
-    
-    // $sms = new SMSController();
-    // $resultSMS = $sms->sendOrderConfirmation($info['mobile'], $name, $payment['metadata']['order_reference']);
-    unset($_SESSION['orderInfo']);
-    
+
     echo json_encode([
         'success' => true,
-        'redirect' => '../../public/checkout/successCheckout.php'
+        'redirect' => '/bsucart/api/checkout/sendReceipt.php'
     ]);
 
     exit();
-
 
 ?>

@@ -16,15 +16,15 @@
             return $stmt->execute([$orderID, $session, $url]);
         }
 
-        public function saveOnlinePayment($orderID, $payment) {
+        public function saveOnlinePayment($orderID, $payment, $user) {
             try {
                 // Encode the entire payment array as JSON
                 $paymentJSON = json_encode($payment);
 
-                $stmt = $this->conn->prepare("CALL saveOnlinePayment(:orderID, :paymentJSON)");
+                $stmt = $this->conn->prepare("CALL saveOnlinePayment(:orderID, :paymentJSON, :user)");
                 $stmt->bindParam(':orderID', $orderID, PDO::PARAM_INT);
                 $stmt->bindParam(':paymentJSON', $paymentJSON, PDO::PARAM_STR);
-
+                $stmt->bindParam(':user', $user, PDO::PARAM_STR);
                 $stmt->execute();
                 $stmt->closeCursor();
 
@@ -35,13 +35,14 @@
             }
         }
 
-        public function refundPayment($orderID, $amount, $method, $referenceNo) {
+        public function refundPayment($orderID, $amount, $method, $referenceNo, $user) {
             try {
-                $stmt = $this->conn->prepare("CALL refundPayment(:orderID, :amount, :method, :referenceNo)");
+                $stmt = $this->conn->prepare("CALL refundPayment(:orderID, :amount, :method, :referenceNo, :user)");
                 $stmt->bindParam(':orderID', $orderID, PDO::PARAM_INT);
                 $stmt->bindParam(':amount', $amount);
                 $stmt->bindParam(':method', $method, PDO::PARAM_STR);
                 $stmt->bindParam(':referenceNo', $referenceNo, PDO::PARAM_STR);
+                $stmt->bindParam(':user', $user, PDO::PARAM_STR);
 
                 $stmt->execute();
                 $stmt->closeCursor();

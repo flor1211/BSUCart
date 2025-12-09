@@ -116,11 +116,11 @@
                         </div>
                         <div class="flex-grow-2">
                             <label class="form-label fw-semibold">Price</label>
-                            <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
+                            <input type="text" class="form-control shadow-sm" name="variationPrice[]"  placeholder="0.00" oninput="this.value = this.value.replace(/[^0-9.]/g, ''); this.value = this.value.replace(/(\..*)\./g, '$1');" required>
                         </div>
                         <div class="flex-grow-2">
                             <label class="form-label fw-semibold">Stock</label>
-                            <input type="number" class="form-control shadow-sm" name="variationStock[]" placeholder="0" required>
+                            <input type="number" class="form-control shadow-sm" name="variationStock[]" step="0.01" min="0" placeholder="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
                         </div>
                         <div style="width: 50px;">
                             <button type="button" class="btn btn-danger w-100 remove-variation d-none">
@@ -180,10 +180,10 @@
                     <input type="text" class="form-control shadow-sm" name="variationName[]" placeholder="Variation name" required>
                 </div>
                 <div class="flex-grow-2">
-                    <input type="number" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00" required>
+                    <input type="text" class="form-control shadow-sm" name="variationPrice[]" placeholder="0.00"  required>
                 </div>
                 <div class="flex-grow-2">
-                    <input type="number" class="form-control shadow-sm" name="variationStock[]" placeholder="0" required>
+                    <input type="number" class="form-control shadow-sm" name="variationStock[]" min="0" placeholder="0" oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
                 </div>
                 <div style="width: 50px;">
                     <button type="button" class="btn btn-danger w-100 remove-variation">
@@ -305,7 +305,6 @@
             addProductModal.show(); // reopen Add Product modal
         });
 
-        // Only reset form if modal was closed normally (not for switching)
         addProductModalEl.addEventListener("hidden.bs.modal", function () {
             if (!switchingToCategory) {
             this.querySelector("form").reset();
@@ -352,12 +351,10 @@
                                         suggestionBox.innerHTML = '';
                                         suggestionBox.classList.remove('show');
 
-                                        // Close Add Product Modal
                                         const addModalEl = document.getElementById('addProductModal');
                                         const addModal = bootstrap.Modal.getInstance(addModalEl) || new bootstrap.Modal(addModalEl);
                                         addModal.hide();
 
-                                        // Open Edit Product Modal with selected product ID
                                         const productID = product.product_id;
                                         openEditProductModal(productID);
                                     });
@@ -380,102 +377,47 @@
                 }
             });
 
-            // Handle keyboard navigation
-            input.addEventListener("keydown", function(e) {
-                const items = suggestionBox.querySelectorAll(".dropdown-item");
-                if (!items.length) return;
-
-                let index = Array.from(items).findIndex(item => item.classList.contains("active"));
-
-                if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    if (index >= 0) items[index].classList.remove("active");
-                    index = (index + 1) % items.length;
-                    items[index].classList.add("active");
-                } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    if (index >= 0) items[index].classList.remove("active");
-                    index = (index - 1 + items.length) % items.length;
-                    items[index].classList.add("active");
-                } else if (e.key === "Enter") {
-                    e.preventDefault();
-                    if (index >= 0) {
-                        input.value = items[index].textContent;
-                        suggestionBox.innerHTML = '';
-                        suggestionBox.classList.remove('show');
-
-                        const productID = data.data[index].product_id;
-                        const addModalEl = document.getElementById('addProductModal');
-                        const addModal = bootstrap.Modal.getInstance(addModalEl) || new bootstrap.Modal(addModalEl);
-                        addModal.hide();
-
-                        openEditProductModal(productID);
-                    }
-                }
-            });
         });
 
-        // Function to open Edit Product Modal
+
+    </script>
+
+    <script>
         function openEditProductModal(productID) {
-            $.ajax({
-                url: '../../api/admin/product/fetchProductDetails.php', 
-                type: 'GET',
-                data: { id: productID },
-                dataType: 'json',
-                success: function(res) {
-                    if (res.success) {
-                        $('#editproductID').val(res.data.product_id);
-                        $('#editproductName').val(res.data.product_name);
-                        tinymce.get('editProductDescription').setContent(res.data.product_description);
+            $.get('/bsucart/public/admin/modal/editProduct.php', { id: productID }, function(modalHtml) {
 
-                        loadCategories(); // your category loader
-                        setTimeout(() => {
-                            $('#editproductCategory').val(res.data.category_id);
-                        }, 200);
+                $('#manageProductModalContainer').html(modalHtml);
 
-                        const container = $('#editvariationContainer');
-                        container.empty();
-                        const variations = res.data.variations?.data || [];
-                        
-                        if (variations.length > 0) {
-                            variations.forEach((v) => {
-                                const row = `
-                                <div class="variation-row d-flex align-items-end gap-3 mb-3 flex-nowrap" data-id="${v.id}">
-                                    <div class="flex-grow-1">
-                                        <input type="text" class="form-control shadow-sm" name="variationName[]" value="${v.name}" placeholder="${v.name}" readonly data-existing="true">
-                                    </div>
-                                    <div class="flex-grow-2">
-                                        <div class="input-group">
-                                            <input type="number" class="form-control shadow-sm price-input" name="variationPrice[]" value="${v.price}" data-id="${v.id}" placeholder="${v.price}" required>
-                                            <button type="button" class="btn btn-outline-success update-price-btn" data-id="${v.id}" data-existing="true"><i class="bi bi-arrow-repeat"></i></button>
-                                        </div>
-                                    </div>
-                                    <div class="flex-grow-2">
-                                        <div class="input-group">
-                                            <input type="number" class="form-control shadow-sm stock-input" name="variationStock[]" value="${v.stock}" data-id="${v.id}" placeholder="${v.stock}" required>
-                                            <button type="button" class="btn btn-outline-success update-stock-btn" data-id="${v.id}" data-existing="true"><i class="bi bi-arrow-repeat"></i></button>
-                                        </div>
-                                    </div>
-                                    <div class="text-center" style="width:130px;">
-                                        <div class="form-check form-switch d-flex align-items-center justify-content-center">
-                                            <input class="form-check-input toggle-status-switch shadow-sm" type="checkbox" id="toggleStatus${v.id}" data-status="${v.onsale ? 'active' : 'inactive'}" data-id="${v.id}" ${v.onsale ? 'checked' : ''} data-existing="true">
-                                            <label class="form-check-label ms-2 mt-1 fw-semibold ${v.onsale ? 'text-success' : 'text-secondary'}" for="toggleStatus${v.id}">${v.onsale ? 'Active' : 'Inactive'}</label>
-                                        </div>
-                                    </div>
-                                </div>
-                                `;
-                                container.append(row);
-                            });
-                        }
-                        $('#editProductModal').modal('show');
-                    } else {
-                        alert('Product not found.');
+                setTimeout(() => {
+                    const modalEl = document.getElementById('editProductModal');
+
+                    if (!modalEl) {
+                        console.error("Edit modal not found.");
+                        return;
                     }
-                },
-                error: function(err) {
-                    console.error(err);
-                    alert('Error fetching product data.');
-                }
+
+                    const bsModal = new bootstrap.Modal(modalEl, {
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+
+                    bsModal.show();
+
+                    modalEl.addEventListener('hidden.bs.modal', () => {
+                        modalEl.remove();
+                        document.querySelectorAll('.modal-backdrop').forEach(b => b.remove());
+                    });
+
+                }, 100);
+            }).fail(() => {
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try to refresh this tab.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             });
         }
+
     </script>

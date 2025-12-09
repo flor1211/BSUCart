@@ -71,7 +71,7 @@
             </div> 
 
             <div class="col-12 col-md-12 col-lg-2 d-flex flex-row flex-lg-column flex-wrap gap-2">
-
+              <span class="text-center f-semibold">Action</span>
               <button type="button" class="btn btn-primary btn-sm" id="editDetails">
                 <i class="bi bi-pencil me-1"></i> Edit Details
               </button>
@@ -86,6 +86,7 @@
                 </button>
               <?php }?>
 
+<!--          
               <button type="button" class="btn btn-info btn-sm text-dark">
                 <i class="bi bi-envelope me-1"></i> Send Message
               </button>
@@ -93,6 +94,7 @@
               <button type="button" class="btn btn-danger btn-sm">
                 <i class="bi bi-archive me-1"></i> Archive
               </button>
+-->
 
             </div>
 
@@ -459,7 +461,13 @@
                     $('#actionModalContainer').empty();
                 });
             }).fail(function() {
-                alert('Failed to load modal.');
+              Swal.fire({
+                  icon: "error",
+                  title: "Error",
+                  text: "An error occured. Try to refresh this tab.",
+                  timer: 2000,
+                  showConfirmButton: false
+              });
             });
         });
     </script>

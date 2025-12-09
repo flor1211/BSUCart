@@ -146,6 +146,7 @@
                     url: '../../api/admin/logs/fetchSMSLogs.php',
                     dataSrc: ''
                 },
+                order: [[5, 'desc']],
                 columns: [
                     {data: 'sms_id'},
                     {data: 'recipient'},
@@ -205,6 +206,7 @@
                     url: '../../api/admin/logs/fetchEmailLogs.php',
                     dataSrc: ''
                 },
+                order: [[5, 'desc']],
                 columns: [
                     {data: 'email_id'},
                     {data: 'recipient'},

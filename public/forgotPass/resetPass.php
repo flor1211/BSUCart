@@ -206,7 +206,8 @@
     <!-- Bootstrap CDN -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> 
     <script>
       
         // New Password toggle
@@ -266,15 +267,33 @@
 
           const data = await response.json();
 
-          if (data.success) {
-            alert("Password reset successfully!");
-            window.location.href = "../signIn.php";
-          } else {
-            errorEl.textContent = data.message || "Failed to reset password.";
-          }
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Reset Password',
+                    text: 'Password reset successfully!',
+                    timer: 2000,
+                    timerProgressBar: true,
+                    showConfirmButton: false,
+                    allowOutsideClick: false
+                }).then(() => {
+                    window.location.href = "/bsucart/public/signIn.php";
+                });
+
+            } else {
+                errorEl.textContent = data.message || "Failed to reset password.";
+            }
         } catch (err) {
           console.error(err);
-          errorEl.textContent = "Error resetting password. Please try again.";
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Error',
+                    text: 'Error resetting password. Please try again.',
+                    timer: 2000,
+                    timerProgressBar: true,
+                    showConfirmButton: false,
+                    allowOutsideClick: false
+                });
         } finally {
           resetBtn.disabled = false;
           resetBtn.innerHTML = "Save Password";

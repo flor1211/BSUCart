@@ -1,17 +1,19 @@
 <?php
 
     session_start();
-
+    
+    require_once __DIR__ . '/../../config/helpers.php';
     require_once __DIR__  .'/../../controllers/AuthController.php';
+    require_once __DIR__  .'/../../controllers/UserController.php';
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 
-
         $auth = new AuthController();
+        $user = new UserController();
+
 
         $googleSignUp = $_SESSION['google_signUp']['google_id'] ?? null;
 
-        // if ($googleSignUp){
             $srcode = $_POST['srcode'];
             $lname = $_SESSION['google_signUp']['lastname'];
             $fname = $_SESSION['google_signUp']['firstname'];
@@ -19,53 +21,29 @@
             $mobile = $_POST['mobilenum'];
             $googleID = $_SESSION['google_signUp']['google_id'];
             $password = $_POST['confirmpassword'];
-        
+
+            $exist = $user->findSRCODE($srcode);
+            if (!$exist['success']){
+                $result = ['success' => false, 'message' => $exist['message']];
+                exit();
+            }
+
             $result = $auth->signUpGoogle($srcode, $lname, $fname, $email, $mobile, $googleID, $password);
-
-        // } else {
-        //     $srcode = $_POST['srcode'];
-        //     $password = $_POST['password'];
-        //     $lname = $_POST['lastname'];
-        //     $fname = $_POST['firstname'];
-        //     $email = $_POST['email'];
-        //     $mobile = $_POST['mobilenum'];
-
-        //     $result = $auth->signUp($srcode, $password, $lname, $fname, $email, $mobile);
-        // }
     
         if ($result['success']){
 
-            // echo "<script>
-            //         let timerInterval;
-            //         Swal.fire({
-            //         title: 'Verification',
-            //         html: '" . $result['message'] ."',
-            //         timer: 2000,
-            //         timerProgressBar: true,
-            //         didOpen: () => {
-            //             Swal.showLoading();
-            //             const timer = Swal.getPopup().querySelector('b');
-            //             timerInterval = setInterval(() => {
-            //             timer.textContent = `${Swal.getTimerLeft()}`;
-            //             }, 100);
-            //         },
-            //         willClose: () => {
-            //             clearInterval(timerInterval);
-            //         }
-            //         });
-            
-            // </script>";
-
             session_destroy();
             session_start();
-            $_SESSION['message'] = $result['message'];
+            sweetAlert("success", $result['message']);
+            // $_SESSION['message'] = $result['message'];
             header("Location: /bsucart/public/signIn.php");
             exit();
     
         } else {
             session_destroy();
             session_start();
-            $_SESSION['message'] = $result['message'];
+            // $_SESSION['message'] = $result['message'];
+            sweetAlert("error", $result['message']);
             header("Location: /bsucart/public/signIn.php");
         }
     

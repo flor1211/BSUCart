@@ -1,6 +1,9 @@
 <?php
     session_start();
 
+    include "includes/session.php";
+
+
     require_once __DIR__ . '/../controllers/OrderController.php';
     require_once __DIR__ . '/../config/helpers.php';
 
@@ -198,11 +201,8 @@
             $colActions = $statusCount > 4 ? 'col-12' : 'col-4';
         ?>
 
-
-        <!-- TWO MAIN COLUMNS -->
         <div class="row g-3 mb-4">
 
-            <!-- LEFT SIDE (60%) -->
             <div class="col-12 col-lg-7 d-flex flex-column gap-3">
                 <!-- Order Products -->
                 <div class="card shadow-sm">

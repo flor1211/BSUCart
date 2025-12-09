@@ -94,7 +94,7 @@
 
                     <div class="row g-2">
 
-                        <div class="col-12 col-xl-8">
+                        <div class="col-12">
                             <div class="row g-2">
 
                                 <!-- Student Info -->
@@ -291,7 +291,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-xl-4">
+                        <!-- <div class="col-12 col-xl-4">
                             <div class="card shadow-sm h-100">
                                 <div class="card-body">
                                     <h6 class="fw-bold mb-3">PayMongo Raw Response</h6>
@@ -318,7 +318,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> -->
 
                     </div>
 
@@ -352,6 +352,10 @@
 
             const bsModal = new bootstrap.Modal(modalEl);
             bsModal.show();
+
+            if (window.OnlinePaymentTable) {
+                window.OnlinePaymentTable.ajax.reload(null, false);
+            }
 
             modalEl.addEventListener('hidden.bs.modal', function() {
                 modalEl.remove();

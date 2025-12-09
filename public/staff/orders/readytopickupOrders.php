@@ -106,60 +106,56 @@
                 <div class="row g-3">
 
                     <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-primary text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-cart3 fs-3"></i>
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Orders</h5>
                                     <h3 class="fw-bold" id="kpi_total_orders">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>12% since last week</small>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-success border-start-thick">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-success text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-currency-dollar fs-3"></i>
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Cost</h5>
                                     <h3 class="fw-bold" id="kpi_total_cost">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>8% since last week</small>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-warning border-start-thick">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-warning text-dark me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-box-seam fs-3"></i>
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Items</h5>
                                     <h3 class="fw-bold" id="kpi_total_items">0</h3>
-                                    <small class="text-danger"><i class="bi bi-arrow-down me-1"></i>3% since last week</small>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-sm-6 col-md-3">
-                        <div class="card shadow-sm border-0 rounded-start border-start border-primary border-start-thick">
+                        <div class="card shadow-sm border-0 rounded-start border-start border-danger border-start-thick">
                             <div class="card-body d-flex align-items-center">
-                                <div class="icon-circle bg-info text-white me-3">
+                                <div class="icon-circle bg-danger text-white me-3">
                                     <i class="bi bi-people fs-3"></i>
                                 </div>
                                 <div>
                                     <h5 class="card-title mb-1">Total Customers</h5>
                                     <h3 class="fw-bold" id="kpi_total_customers">0</h3>
-                                    <small class="text-success"><i class="bi bi-arrow-up me-1"></i>18% since last week</small>
                                 </div>
                             </div>
                         </div>
@@ -257,9 +253,6 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-danger me-1 claimOrder" data-id="${row.order_reference}">
-                                    <i class="bi bi-box-seam"></i> Claim
-                                </button>
                                 <button class="btn btn-sm btn-warning me-1 viewOrder" data-id="${row.order_reference}">
                                     <i class="bi bi-eye"></i> View More
                                 </button>
@@ -447,7 +440,13 @@
                 });
 
             }).fail(function() {
-                alert('Failed to load modal.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
             });
         });
     </script>

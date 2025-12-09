@@ -81,9 +81,9 @@
                 </button>
               <?php }?>
 
-              <button type="button" class="btn btn-danger btn-sm">
+              <!-- <button type="button" class="btn btn-danger btn-sm">
                 <i class="bi bi-archive me-1"></i> Archive
-              </button>
+              </button> -->
 
             </div>
 
@@ -317,7 +317,13 @@
                     $('#actionModalContainer').empty();
                 });
             }).fail(function() {
-                alert('Failed to load modal.');
+              Swal.fire({
+                  icon: "error",
+                  title: "Error",
+                  text: "An error occured. Try to refresh this tab.",
+                  timer: 2000,
+                  showConfirmButton: false
+              });
             });
         });
     </script>

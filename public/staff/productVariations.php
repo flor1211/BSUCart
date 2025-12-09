@@ -100,7 +100,7 @@
 
         <div class="content">
 
-            <div class="container-fluid py-3">
+            <!-- <div class="container-fluid py-3">
                 <div class="row g-3 mb-4">
 
                     <div class="col-sm-12 col-md-6 col-lg-6 col-xl-3">
@@ -160,12 +160,13 @@
                     </div>
 
                 </div>
-            </div>
+            </div> -->
 
             <div class="container-fluid p-4">
                 <table id="productsTable" class="table table-striped table-bordered align-middle" style="width:100%">
                     <thead class="table-dark">
                         <tr>
+                            <th>ID</th>
                             <th>ID</th>
                             <!-- <th>Image</th> -->
                             <th>Category</th>
@@ -174,8 +175,8 @@
                             <th>Stock</th>
                             <th>Sold</th>
                             <th>Price</th>
-                            <th>Created at</th>
-                            <!-- <th>Actions</th>  -->
+                            <!-- <th>Created at</th> -->
+                            <th>Actions</th> 
                         </tr>
                     </thead>
                 </table>
@@ -187,7 +188,8 @@
     <label for="sidebar-toggle" class="overlay"></label>
 
 
-    
+    <div id="manageProductModalContainer"></div>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -216,7 +218,43 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
 
 
-    <?php include __DIR__ . '/../../config/alerts.php'; ?>
+    <script>
+
+        const notyf = new Notyf({
+            duration: 3000,
+            position: {
+                x: 'right',
+                y: 'top',
+            },
+            ripple: true,
+            dismissible: false
+        });
+
+        function notyfAlert(type, message) {
+            if (type === "success") {
+                notyf.success(message);
+            } else if (type === "error") {
+                notyf.error(message);
+            } else {
+                notyf.open({
+                    type: type,
+                    message: message
+                });
+            }
+        }
+
+        function sweetAlert(type, title, message, timer = 2000) {
+            Swal.fire({
+                icon: type,
+                title: title,
+                text: message,
+                showConfirmButton: false, 
+                timer: timer, 
+                timerProgressBar: true
+            });
+        }
+
+    </script>
 
     <script>
         $(document).ready(function() {
@@ -228,6 +266,7 @@
                     dataSrc: ''
                 },
                 columns: [
+                    {data: 'product_id', visible: false, searchable: false},
                     {data: 'variation_id', responsivePriority: 1, orderable: false},
                     {data: 'category_name', responsivePriority: 2, orderable: false} ,
                     {data: 'product_name', responsivePriority: 3, orderable: false},
@@ -235,23 +274,20 @@
                     {data: 'variation_stock', responsivePriority: 5},
                     {data: 'total_sold', responsivePriority: 6},
                     {data: 'variation_price', responsivePriority: 7},
-                    {data: 'created_at', responsivePriority: 8}
-                    // {
-                    //     data: null,
-                    //     responsivePriority: 1,
-                    //     orderable: false,
-                    //     searchable: false,
-                    //     render: function(data, type, row) {
-                    //         return `
-                    //             <button class="btn btn-sm btn-danger me-1 restockVariation" data-id="${row.variation_id}">
-                    //                 <i class="bi bi-pencil"></i>
-                    //             </button>
-                    //             <button class="btn btn-sm btn-danger viewInfo" data-id="${row.variation_id}">
-                    //                 <i class="bi bi-trash"></i>
-                    //             </button>
-                    //         `;
-                    //     }
-                    // }
+                    // {data: 'created_at', responsivePriority: 8},
+                    {
+                        data: null,
+                        responsivePriority: 1,
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row) {
+                            return `
+                                <button class="btn btn-sm btn-danger viewInfo" data-id="${row.product_id}">
+                                    <i class="bi bi-eye"></i> View More
+                                </button>
+                            `;
+                        }
+                    }
                 ],
                 dom: `
                     <'row mb-3 d-flex align-items-center justify-content-between'
@@ -285,14 +321,14 @@
             `);
 
             $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
-                let stock = parseInt(data[4]) || 0;
+                let stock = parseInt(data[5]) || 0;
                 let filter = $('#stockLevelFilter').val();
 
                 if (filter === "") return true;
 
-                if (filter === "low" && stock <= 5) return true;
-                if (filter === "medium" && stock > 5 && stock <= 20) return true;
-                if (filter === "high" && stock > 20) return true;
+                if (filter === "low" && stock <= 20) return true;
+                if (filter === "medium" && stock > 20 && stock <= 50) return true;
+                if (filter === "high" && stock > 50) return true;
 
                 return false;
             });
@@ -309,7 +345,36 @@
         
     </script>
 
+    <!-- View Info -->
+    <script>
+        $(document).on('click', '.viewInfo', function() {
+            const productID = $(this).data('id');
 
+            $.get('/bsucart/public/staff/modal/editProduct.php', { id: productID }, function(modalHtml) {
+                $('#manageProductModalContainer').html(modalHtml);
+
+                const modalEl = document.getElementById('editProductModal');
+                const bsModal = new bootstrap.Modal(modalEl);
+                bsModal.show();
+
+                $(modalEl).on('hidden.bs.modal', function() {
+                    $(this).remove();
+
+                    $('.modal-backdrop').remove();
+                });
+            }).fail(function() {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "An error occured. Try again later!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+            });
+        });
+    </script>
 
 </body>
 </html>
+
+

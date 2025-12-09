@@ -68,7 +68,7 @@
         verifyBtn.style.display = 'none';
         mobileInput.readOnly = true;
 
-        alert('MObile number verified successfully!');
+        notyf.success('Mobile number verified successfully!');
       } else {
         errorEl.textContent = data.message || 'Verification failed. Please try again.';
       }

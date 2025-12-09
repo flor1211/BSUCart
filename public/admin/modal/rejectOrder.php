@@ -63,7 +63,13 @@
         const reason = $('#rejectReason').val().trim();
 
         if (!orderReference) {
-            alert('Invalid order reference.');
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Invalid order reference. Try again!",
+                timer: 2000,
+                showConfirmButton: false
+            });
             return;
         }
 
@@ -81,13 +87,13 @@
             dataType: 'json',
             success: function(response) {
                 if (response.success) {
-                    alert('Order rejected successfully.');
+                    notyf.success(response.message || "Order rejected successfully.");
 
                     // Close Cancel modal safely
                     const cancelModalEl = document.getElementById('rejectOrderModal');
                     const bsCancel = bootstrap.Modal.getInstance(cancelModalEl);
                     if (bsCancel) bsCancel.hide();
-                    $(cancelModalEl).remove(); // remove modal from DOM
+                    $(cancelModalEl).remove();
 
                     // Reload main viewOrderModal safely
                     const orderRef = response.order_reference || orderReference;
@@ -111,14 +117,26 @@
                     if (window.ordersTable) {
                         window.ordersTable.ajax.reload(null, false);
                     }
-                } else {
-                    alert(response.message || 'Failed to reject the order.');
+                }  else {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: response.message || "Unable to reject order.",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             },
 
             error: function(xhr, status, error) {
                 console.error(error);
-                alert('An error occurred while rejecting the order.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured while rejecting this order. Please try again later.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
             },
             complete: function() {
                 $btn.prop('disabled', false).html('<i class="bi bi-x-circle me-1"></i> Confirm Reject');

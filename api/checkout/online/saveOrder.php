@@ -85,6 +85,7 @@
 
     $_SESSION['items'] = $items;
     $_SESSION['order_reference'] = $response['data']['order_reference'] ?? null;
+    $_SESSION['orderInfo']['date'] = $response['data']['order_date'] ?? null;
     $_SESSION['total_amount'] = $response['data']['total_amount'] ?? null;
     header("Location: payment_checkout.php");
 

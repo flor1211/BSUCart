@@ -279,8 +279,8 @@
                         searchable: false,
                         render: function(data, type, row) {
                             return `
-                                <button class="btn btn-sm btn-primary me-1 viewStudent" data-id="${row.user_id}">
-                                    <i class="bi bi-pencil"></i>
+                                <button class="btn btn-sm btn-danger me-1 viewStudent" data-id="${row.user_id}">
+                                    <i class="bi bi-pencil"></i> View
                                 </button>
                             `;
                         }
@@ -433,7 +433,13 @@
                     viewBtn.disabled = false;
                 });
             }).fail(function() {
-                alert('Failed to load modal.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try to refresh this tab.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
                    viewBtn.disabled = true;
             });
         });

@@ -35,5 +35,19 @@
             $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
             return $data;
         }
+
+        public function getInventoryFlow(){
+            $stmt = $this->conn->prepare("CALL getInventoryFlow()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
+
+        public function getCashFlow(){
+            $stmt = $this->conn->prepare("CALL getCashFlow()");
+            $stmt->execute();
+            $data = $stmt->fetchAll(PDO::FETCH_ASSOC) ?: null;
+            return $data;
+        }
     }
 ?>

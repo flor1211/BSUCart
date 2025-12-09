@@ -16,11 +16,22 @@
     $productDescription = $input['description'];
     $productCategory = $input['category'];
     $newVariations = $input['newVariations'] ?? [];
+    $updatedVariations = $input['updatedVariations'] ?? [];
 
     if (!$productID || !$productName || !$productCategory) {
         echo json_encode(['success' => false, 'message' => 'Product name and category are required']);
         exit;
-    }
+    }   
+    
+    // echo "<pre>";
+    // print_r($productID);
+    // print_r($productName);
+    // print_r($productDescription);
+    // print_r($productCategory);
+    // print_r($updatedVariations);
+    // print_r($newVariations);
+    // echo "</pre>";
+    // exit;
 
 
     $controller = new ProductController();
@@ -29,10 +40,10 @@
         'name' => $productName,
         'description' => $productDescription,
         'category' => $productCategory,
+        'updatedVariations' => $updatedVariations,
         'newVariations' => $newVariations
     ]);
 
     echo json_encode($response);
     exit;
 
-    ?>

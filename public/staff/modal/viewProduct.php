@@ -268,7 +268,7 @@
             const description = tinymce.get('editProductDescription').getContent();
 
             if (!name || !category) {
-                alert('Product name and category are required.');
+                notyf.error('Product name and category are required.');
                 return;
             }
 
@@ -305,19 +305,38 @@
                     try {
                         const json = (typeof res === 'string') ? JSON.parse(res) : res;
                         if(json.success){
-                            alert(json.message);
+                            notyf.success(json.message);
                             location.reload();
                         } else {
-                            alert('Update failed: ' + (json.message || 'Unknown error'));
+                            Swal.fire({
+                                icon: "error",
+                                title: "Error",
+                                text: json.message || "Failed to update product. Try again!",
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+                            console.log('Update failed: ' + (json.message || 'Unknown error'));
                         }
                     } catch(err){
                         console.error('Invalid JSON:', res);
-                        alert('Error processing response.');
+                        Swal.fire({
+                            icon: "error",
+                            title: "Error",
+                            text: response.message || "An error occured. Try again!",
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
                     }
                 },
                 error: function(err){
                     console.error(err);
-                    alert('Network or server error.');
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: response.message || "An error occured. Try again!",
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
                 }
             });
 

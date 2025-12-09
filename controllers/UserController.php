@@ -10,6 +10,27 @@
 
         }
 
+        public function findNumber($mobile){
+            $exist = $this->userModel->findbyNumber($mobile);
+
+            if ($exist) {
+                return ['success' => false, 'message' => 'Mobile number already used. Try another number.'];
+            }
+
+            return ['success' => true];
+        }
+
+        
+        public function findSRCODE($srcode){
+            $exist = $this->userModel->findbySRCODE($srcode);
+
+            if ($exist) {
+                return ['success' => false, 'message' => 'SRCode already registered.'];
+            }
+
+            return ['success' => true];
+        }
+
         public function updateProfileMobileNumber($userID, $number){
             $profile = $this->userModel->updateProfileMobileNumber($userID, $number);
 

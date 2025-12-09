@@ -2,6 +2,9 @@
 
   session_start();
 
+  include "includes/session.php";
+
+
   require_once __DIR__ . '/../controllers/ProductController.php';
   require_once __DIR__ . '/../config/helpers.php';
 
@@ -39,12 +42,12 @@
 
   $variationData = $controller->fetchProductVariationsbyId($_GET['id']);
 
-  if (!$variationData['success']) {
-      echo "No variations";
-      return;
-  }
+  // if (!$variationData['success']) {
+  //     echo "No variations";
+  //     return;
+  // }
 
-  $variations = $variationData['data'];
+  $variations = $variationData['data'] ?? [];
 
   // echo "<pre>";
   // print_r ($variations);
@@ -70,6 +73,16 @@
     
     <link rel="stylesheet" href="assets/css/signstyles.css">
     <link rel="stylesheet" href="assets/css/pages.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Notyf -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
 
     <style> 
       main {
@@ -636,6 +649,35 @@
         <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
     </footer>
 
+    <!-- Bootstrap CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        const notyf = new Notyf({
+            duration: 2000,
+            position: {
+                x: 'right',
+                y: 'top',
+            },
+            ripple: true,
+            dismissible: false
+        });
+
+        function notyfAlert(type, message) {
+            if (type === "success") {
+                notyf.success(message);
+            } else if (type === "error") {
+                notyf.error(message);
+            } else {
+                notyf.open({
+                    type: type,
+                    message: message
+                });
+            }
+        }
+    </script>
+
     <script>
       document.addEventListener('DOMContentLoaded', function () {
         const varBtns = document.querySelectorAll('.var-btn');
@@ -719,12 +761,12 @@
         let selectedVar = document.querySelector('.var-btn.active');
         let stock = selectedVar.dataset.stock;
         if (value <= 0) {
-          alert("Quantity must be at least 1");
+          notyf.error("Quantity must be at least 1");
           qty.value = 1;
         }
 
         if (value > parseInt(stock)){
-          alert("No enough stocks");
+          notyf.error("No enough stocks.");
           qty.value = 1;
         }
       }
@@ -746,11 +788,9 @@
             const quantityField = document.getElementById('quantity');
 
             if (!selectedVariation) {
-              alert('Please select a variation.');
+              notyfAlert('error', 'Please select a variation.');
               return;
             }
-
-
             const variationId = selectedVariation.dataset.id;
 
             fetch('../api/cart/addToCart.php', {
@@ -766,15 +806,15 @@
             .then(response => response.json())
             .then(data => {
                   if (data.success) {
-                    alert(data.message || 'Item added to cart!');
+                    notyfAlert("success", data.message || 'Item added to cart!');
                   } else {
-                    alert(data.message || 'Failed to add to cart.');
+                    notyfAlert("error", data.message || 'Failed to add to cart.');
                     quantityField.value = 1;
                   }
                 })
                 .catch(error => {
                   console.error('Error:', error);
-                  alert(error || 'Failed to add to cart.');
+                  notyfAlert("error", error || 'Failed to add to cart.');
                 });
               });
             });
@@ -793,7 +833,7 @@
           const quantity = document.getElementById('quantity').value;
 
           if (!selectedVariation) {
-            alert('Please select a variation first.');
+            notyfAlert('error', 'Please select a variation first.');
             return;
           }
 
@@ -817,12 +857,12 @@
             if (data.success && data.redirect) {
               window.location.href = data.redirect;
             } else {
-              alert(data.message || 'Something went wrong. Please try again.');
+              notyfAlert("error", data.message || 'Something went wrong. Please try again.');
             }
           })
           .catch(error => {
             console.error('Error:', error);
-            alert('Unable to proceed. Try again later.');
+            notyfAlert("error", 'Unable to proceed. Try again later.');
             buyNowBtn.disabled = false;
             buySpinner.classList.add('d-none');
           });
@@ -831,8 +871,7 @@
 
     </script>
 
-    <!-- Bootstrap CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
+    <?php include __DIR__ . '/../config/alerts.php'; ?>
 </body>
 </html>

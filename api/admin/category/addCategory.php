@@ -12,7 +12,7 @@
         
         if ($response['success']) {
             $_SESSION['message'] = $response['message'];
-            header("Location: ../../public/admin/categories.php");
+            header("Location: /bsucart/public/admin/categories.php");
             exit();
         } 
     } else {

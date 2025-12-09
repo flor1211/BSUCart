@@ -32,6 +32,14 @@
         <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Notyf -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
+
     <style> 
 
        body{
@@ -175,7 +183,6 @@
                         <input type="text" class="form-control form-control-lg fs-6" name="firstname" placeholder="First Name" value="<?= htmlspecialchars($prefill['firstname']) ?>" readonly>
                     </div>
 
-
                     <!-- Last Name -->
                     <div class="input-group mb-3">
                         <span class="input-group-text"><i class='"bi bi-person'></i></span>
@@ -228,8 +235,19 @@
         <p class="mb-0">&copy; 2025 BSU Cart. All rights reserved.</p>
     </footer>
 
+    <script>
+        const notyf = new Notyf({
+            duration: 2000,
+            position: {
+                x: 'right',
+                y: 'top'
+            },
+            ripple: true,
+            dismissible: false
+        });
+    </script>
     <!-- Bootstrap CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdealivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 
     <script>
       document.addEventListener('DOMContentLoaded', function() {
@@ -238,7 +256,13 @@
         verifyMobileBtn.addEventListener('click', async function() {
           const mobileInput = document.getElementById('mobilenum').value.trim();
           if (!mobileInput) {
-            alert('Please enter your mobile number first.');
+            notyf.error('Please enter your mobile number first.');
+            return;
+          }
+
+          let verified = <?php $_SESSION['mobile_verified'] ?>;
+          if (verified != "0"){
+            notyf.error('Please verify your mobile number');
             return;
           }
 
@@ -255,10 +279,16 @@
               const mobileModal = new bootstrap.Modal(document.getElementById('verifyMobileModal'));
               mobileModal.show();
             } else {
-              alert(data.message || 'Failed to send verification code. Please try again.');
+              notyf.error(data.message || 'Failed to send verification code. Please try again.');
             }
           } catch (error) {
-            alert('Error sending verification code. Please try again.');
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: "An error occured. Try again later!",
+                timer: 2000,
+                showConfirmButton: false
+            });
             console.error(error);
           }
         });

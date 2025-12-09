@@ -28,7 +28,13 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Notyf -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+
 
     <style>
         .main-content {
@@ -134,7 +140,7 @@
                     </div>
                 </div>
 
-                <div class="col-sm-6 col-md-3">
+                <!-- <div class="col-sm-6 col-md-3">
                     <div class="card shadow border-0 rounded-start border-start border-danger border-start-thick">
                         <div class="card-body d-flex align-items-center">
                             <div class="icon-circle bg-danger text-white me-3">
@@ -146,7 +152,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
             </div>
 
@@ -185,6 +191,16 @@
     <div id="viewAccountModalContainer"></div>
     <div id="actionAccountModalContainer"></div>
 
+    <script>
+        const notyf = new Notyf({
+            duration: 2500,
+            position: { x: 'right', y: 'top' },
+            ripple: true,
+            dismissible: false
+        });
+    </script>
+
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -204,9 +220,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
         
     <script src="/bsucart/public/assets/js/admin.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>  
 
     <?php include __DIR__ . '/../../config/alerts.php'; ?>
 
@@ -372,7 +385,13 @@
                     viewBtn.disabled = false;
                 });
             }).fail(function() {
-                alert('Failed to load modal.');
+                Swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "An error occured. Try to refresh this tab.",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
                    viewBtn.disabled = true;
             });
         });
