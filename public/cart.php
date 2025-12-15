@@ -561,7 +561,7 @@
 </main>
 
   <!-- Botton Navbar -->
-  <?php include "includes/botnavbar.php" ?>
+  <!-- <?php include "includes/botnavbar.php" ?> -->
 
   <!-- FOOTER -->
   <footer class="footer text-white mt-auto d-flex justify-content-center align-items-center">

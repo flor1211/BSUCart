@@ -1,0 +1,15 @@
+BatStateU Cart: Digital Ordering and Sales Monitoring System of BatStateU Resource Generation Office (RGO) Lipa Campus
+
+## Description
+The Integrated Digital Ordering and Sales Monitoring System is a web-based application designed for the Resource Generation Office (RGO) of Batangas State University – Lipa Campus. The system aims to replace manual order processing and sales tracking with an automated, transparent, and efficient digital platform.
+
+Currently, RGO relies heavily on manual processes despite having an online appointment system. This results in delayed order processing, inaccurate sales records, difficulty in monitoring inventory, and lack of real-time financial insights. These issues negatively affect customer satisfaction and hinder effective decision-making.
+
+This system enables student to digitally order school merchandise (such as uniforms, ID laces, and other items), while administrators can monitor orders, inventory, and sales performance in real time through interactive reports and dashboards.
+
+## Integrations
+1. Google Sign-In authentication
+2. Online payments via PayMongo
+3. SMS and Email notifications (OTP, order updates, receipts)
+4. Real-time sales and inventory reports using Chart.js
+5. Data and export (Excel/CSV/PDF)

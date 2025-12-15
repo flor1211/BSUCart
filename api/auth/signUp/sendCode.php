@@ -78,8 +78,7 @@
         } else {
 
             http_response_code(500);
-            echo json_encode(['success' => false, 'message' => $send['message']]);   
-            
+            echo json_encode(['success' => false]);   
         }
     } else {
         http_response_code(400);

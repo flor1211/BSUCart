@@ -3,26 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BSU Cart</title>
+    <title>BatStateU Cart</title>
 
-        <!-- Bootstrap CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <script>
+        setTimeout(function () {
+            window.location.href = "public/homepage.php";
+        }, 3000);
+    </script>
+
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fa;
+            flex-direction: column;
+        }
+
+        .logo {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 <body>
-    <a class="btn btn-secondary" href="public/signIn.php">Sign In</a>
-    <a class="btn btn-danger" href="public/forgotPass/forgotPass.php">Forgot Password</a>
 
-    <a class="btn btn-success" href="public/signUp.php">Sign Up</a>
+    <div class="text-center">
 
-    <a class="btn btn-dark" href="public/homepage.php">Homepage</a>
-    <a class="btn btn-warning" href="public/product.php">Products</a>
-    <a class="btn btn-primary" href="public/cart.php">Cart</a>
+        <img src="public/assets/images/BSU-Logo.webp" alt="BSU Cart Logo" class="logo">
 
-    <a class="btn btn-secondary" href="public/admin/dashboard.php">Admin</a>
-    <a class="btn btn-danger" href="public/staff/dashboard.php">Staff</a>
+        <h4>Welcome to BatStateU Cart</h4>
+        <div>
+            <p class="text-muted">Please wait</p>
+            <div class="spinner-border text-danger mb-3" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
 
+    </div>
 
 </body>
 </html>

@@ -279,7 +279,9 @@
               const mobileModal = new bootstrap.Modal(document.getElementById('verifyMobileModal'));
               mobileModal.show();
             } else {
-              notyf.error(data.message || 'Failed to send verification code. Please try again.');
+              notyf.error("Failed to send verification code. Please try again.");
+                verifyMobileBtn.disabled = false;
+                
             }
           } catch (error) {
             Swal.fire({
@@ -290,6 +292,8 @@
                 showConfirmButton: false
             });
             console.error(error);
+                verifyMobileBtn.disabled = false;
+
           }
         });
       });
